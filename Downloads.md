@@ -5,6 +5,8 @@ Here you can download directly the following parts of the Souliss project
 * Souliss framework
 * SoulissApp for Android
 * Souliss binding for openHAB
+* ZozOT cloud Android application
+* NodoSouliss, automatic sketch generator
 
 ## Souliss, networking framework
 
