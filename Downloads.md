@@ -20,27 +20,10 @@ You can download the library via [Google Drive folder](https://drive.google.com/
 
 *Description* | *Name* | *Link*
 ---|---|---
-Actual stable release | Souliss Alpha 6.1.4 | [Download](https://drive.google.com/folderview?id=0BzyjHRwlzov4SmFkUXNNcFJ0LTg&usp=sharing#list)
-Next release | Souliss Friariello | [View Code](https://github.com/souliss/souliss/tree/v7.0-friariello.1)
+Actual stable release | Souliss v7.0.3 | [Download](https://drive.google.com/folderview?id=0BzyjHRwlzov4SmFkUXNNcFJ0LTg&usp=sharing#list)
+Older release | Souliss Alpha | [Download](https://drive.google.com/folderview?id=0BzyjHRwlzov4SHFmVm9lTmhPVUU&usp=sharing#list)
 
 Please refer to the [hardware supported board](Supported Hardware Platform) or ask on the [Community](Community) for more details. Once downloaded, a starting point if you are a beginner is [the first upload guide](Your First Upload) and the [getting started guide](GettingStartedwithSouliss).
-
-#### Older Release
-
-As legacy option you can download an older release, please note by default no support is available for older release.
-
-*Description* | *State* | *Link* 
----|---|---
-Stable release | Previous than actual | [Download](https://drive.google.com/folderview?id=0BzyjHRwlzov4SHFmVm9lTmhPVUU&usp=sharing#list)
-
-#### Custom Release 
-
-As general approach custom release is a reduced Souliss that fits only a subset of needs, for example to support a single type of hardware. These are generally older than the last stable release.
-
-
-*Description* | *Link* 
----|---
-Stable custom release | [Download](https://drive.google.com/folderview?id=0BzyjHRwlzov4Ul9PTl9mcFhYOHc&usp=sharing#list)
 
 ## SoulissApp for Android ##
 
@@ -48,17 +31,21 @@ The [SoulissApp](SoulissApp) code is available as opensource and can be download
 
 You can download the binary and install them directly into your smartphone via *Play Store* or use an older release:
 
-*Description* | *State* | *Link* 
+*Description* | *Name* | *Link* 
 ---|---|---
-Stable release | Actual from PlayStore | [Download](https://play.google.com/store/apps/details?id=it.angelic.soulissclient)
-Older release | Previous than actual | [Download](https://drive.google.com/folderview?id=0BzyjHRwlzov4dmxZb3ozaWNzOVE&usp=sharing#list)
+Stable release | SoulissApp 1.5.1 | [Download from PlayStore](https://play.google.com/store/apps/details?id=it.angelic.soulissclient)
+Older release | Previous than actual | [Download Binaries](https://drive.google.com/folderview?id=0BzyjHRwlzov4dmxZb3ozaWNzOVE&usp=sharing#list)
 
 ## openHAB Binding for Souliss ##
 
 The source code is available as opensource from the [Git Repository](https://github.com/souliss/bindingopenhab)
 
-You can download the binaries from the [Google Drive](https://drive.google.com/folderview?id=0BzyjHRwlzov4WlgtSG0tejJ3aE0&usp=sharing) folder.
-Once the binding will be approved by the openHAB team, you will found it into the list of official plugins.
+The binaries are distributed togheter with openHAB v.1.7 or greater or directly from our [Google Drive](https://drive.google.com/folderview?id=0BzyjHRwlzov4WlgtSG0tejJ3aE0&usp=sharing) folder. 
+
+*Description* | *Name* | *Link* 
+---|---|---
+Stable release | Bundled with openHAB v.1.7 | Not yet available
+All other release | Available as binaries  | [Download Binaries](https://drive.google.com/folderview?id=0BzyjHRwlzov4dmxZb3ozaWNzOVE&usp=sharing#list)
 
 ## ZozOT for Android ##
 
@@ -76,4 +63,4 @@ The Configuration Tools build sample configuration code for Souliss, refer to th
 
 *Tool Description* | *Name* | *Compatibility* | *Link*
 ---|---|---|---
-Automatic sketch generator | NodoSouliss | Souliss Alpha 6.1.x | [Download](https://drive.google.com/folderview?id=0BzyjHRwlzov4OHpxdGRjSzlULTA&usp=sharing&tid=0BzyjHRwlzov4QU5fZ242X1BsbHc#list)
+Automatic sketch generator | NodoSouliss | Souliss v7 | Not yet available

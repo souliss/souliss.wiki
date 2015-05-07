@@ -1,11 +1,10 @@
 * [Introduction](Home)
 * Getting started
   * [Getting Started](Getting Started with Souliss ) 
-  * [Quick Configuration](QuickConfiguration) 
+  * [Configuration](Framework Configuration) 
   * [Your first upload](Your First Upload)
-  * [Use Arduino Eth Library](Arduino Ethernet Library) 
+  * [Addressing](Addressing) 
   * [SoulissApp](SoulissApp) 
-  * [Speak Easy Coding](SpeakEasy)
 * Build your Souliss
   * [Gateway](Gateway)
   * [Add Nodes](Add Nodes)
@@ -18,10 +17,10 @@
   * [Examples](Examples) 
   * [Range Extender](example Radio range extender)
   * [Analog Values](Analog Values)
+  * [openHAB Example](openHAB Example)
 * [Hardware](Supported Hardware Platform)
 * [User Interfaces](User Interfaces)
-* Interfaces
-  * [Introduction](Interfaces)
+* [Interfaces](Interfaces)
   * [HTTP/XML](XML Interface)
   * [openHAB Binding](openHAB Binding)
   * [Modbus TCP/IP and RTU](InteractModbus)
@@ -29,14 +28,14 @@
 * Cloud
   * [ZozOt OpenEnergyMonitor](ZozOt OpenEnergyMonitor)
 * Hacks
-  * [Souliss and RCSwitch](ss_RCSwitch)
+  * [Souliss and RCSwitch](Use RCSwitch)
   * [Remote RC Switches](Distributed RC Switches)
   * [Wireless with Ciseco XRF Modules](USARTComunicationWithCisecoXRFModule)
 * Advanced
   * [Data Structure](Data Structure)
   * [Network Architectures](Supported Network Architecture) 
   * [Data Sniffing](Data Sniffing)
-  * [Migration Paths](Migration Paths) 
+  * [Update Paths](Update Paths) 
   * [Troubleshoot Souliss](TroubleShootSouliss)
   * [Troubleshoot SoulissApp](TroubleShootSoulissApp)
   * [Build SoulissApp](Build SoulissApp)
