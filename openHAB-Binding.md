@@ -47,7 +47,7 @@ souliss:NODE_INDEX=134
 #SERVERPORT - Leave empty for casual port
 souliss:SERVERPORT=
 
-#time in mills
+#time in mills - min 50
 souliss:REFRESH_DBSTRUCT_TIME=600000
 souliss:REFRESH_SUBSCRIPTION_TIME=120000
 souliss:REFRESH_HEALTY_TIME=60000
