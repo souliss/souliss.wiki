@@ -86,7 +86,7 @@ define your own items and add to the end of each line of definition
 
 where Typicals can be T11, T12, T13, T16, T1A, T22, T31, T51, T52, T53, T57, D98, D99 (more will be supported in the future)
 
-```
+```C
  Parameter   |            Description                                               | Range         |
 -------------+----------------------------------------------------------------------+---------------+
  nodeID      | Is the ID of the node, the first node listed in your !SoulissApp 	| 1 - 254       |
