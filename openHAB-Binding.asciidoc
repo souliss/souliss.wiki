@@ -77,7 +77,7 @@ NODE_NUMBERS has to be set as the number of nodes that build your souliss networ
 Define your Souliss deployment inside openHAB. To do this, you'll have to statically _map_ your device inside openHAB environment.
 
 ```C
-Edit *.\openhab\configurations\items\defaultSitemap.items*
+Edit *.\openhab\configurations\items\default.items*
 ```
 
 define your own items and add to the end of each line of definition
@@ -86,13 +86,27 @@ define your own items and add to the end of each line of definition
 
 where Typicals can be T11, T12, T13, T16, T1A, T22, T51, T52, T53, T57, D98, D99 (more will be supported in the future)
 
-| Parameter | Description | Range |
-|---|---|---|
-| nodeID | Is the ID of the node, the first node listed in your !SoulissApp has nodeID 1, increase for your further nodes | 1 - 254 |
-| slot | Is the slot where your Typical is located, this is defined in the sketch loaded in your node | 1 - 254 |
-| bit | Is used only for Typicals that works bitwise as T1A | 1 - 8 |
-
-An example of the *.items* configuration files is below, consider that openHAB has its own syntax for the configuration files.
+```
+ Parameter   |            Description                                               | Range         |
+-------------+----------------------------------------------------------------------+---------------+
+ nodeID      | Is the ID of the node, the first node listed in your !SoulissApp 	| 1 - 254       |
+ 			 |    has nodeID 1, increase for your further nodes    				    |               |
+ slot        | Is the slot where your Typical is located, this is defined in 		| 1 - 254       |
+			 |    the sketch loaded in your node 									| 		        |
+ bit         | Is used only for Typicals that works bitwise as T1A                  |  1 - 8        |
+ useOfSlot   | Is used only for Typicals that works as T31					        | heating       |
+																		    	"   | cooling       |
+																				"   | measured      |
+																				"   | settpoint     |
+																				"   | setasmeasured |
+																				"   | heatingcooling|
+																				"   | fanoff        |
+																				"   | fanautomode   |
+																				"   | fanhight      |
+																				"   | fanmed        |
+																				"   | fanlow        |
+																				"   | shutdown		|
+-------------+----------------------------------------------------------------------+---------------+
 
 ```C
 Switch LuceSogg	"LuceSogg" (GF_Soggiorno, TechnicView_Node0) {souliss="T11:0:6", autoupdate=false}
