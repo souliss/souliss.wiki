@@ -38,9 +38,10 @@ souliss:SECURE_SEND_TIMEOUT_TO_REQUEUE=5000
 souliss:SECURE_SEND_TIMEOUT_TO_REMOVE_PACKET=30000
 ```
 
+# EXAMPLE T11
 ## Sitemap
 
-Define your sitemap as follow, this will build a ligh siwtch a two items with health and last data access.
+Define your sitemap as follow, this will build a light switch a two items with health and last data access.
 
 ```java
 sitemap default label="Main Menu"
@@ -73,3 +74,51 @@ String TIMESTAMP_Nodo0 "Update Node 0 [%1$td.%1$tm.%1$tY %1$tk:%1$tM:%1$tS]" <ke
 
 If you have configured correctly Souliss and openHAB, you can see and control the switch from the openHAB interface
 ![](https://github.com/souliss/wiki-images/blob/master/examples/openHAB_example.png?raw=true)
+
+# EXAMPLE T22
+
+## Sitemap
+Define your sitemap as follow, this will build a garage door controller a two items (T11 and T22) with health and last data access for two nodes.
+```java
+sitemap default label="Main Menu"
+{
+Frame label="Souliss - Garage Door" {
+ Switch item=SimpleLight label="SimpleLight"
+ Switch item=GarageDoor label="GarageDoor"
+ 
+ Text item=HEALTHNodo0 icon="icon16x16"
+ Text item=TIMESTAMP_Nodo0 icon="icon16x16"
+ 
+ Text item=HEALTHNodo1 icon="icon16x16"
+ Text item=TIMESTAMP_Nodo1 icon="icon16x16"
+ }
+}
+```
+
+# Items
+
+```java
+Group All
+Group All
+Group grp1 (All)
+Group Diagnostic (All)
+Group TechnicView_Node0 (All)
+Group TechnicView_Node1 (All)
+ 
+Rollershutter GarageDoor "GarageDoor" (grp1, TechnicView_Node1) {souliss="T22:1:0", autoupdate="false"}
+Switch SimpleLight "SimpleLight" <switch> (grp1, TechnicView_Node1) {souliss="T11:1:1", autoupdate="false"}
+ 
+Number HEALTHNodo0 "Health Node 0 [%1d]" <keyring> (Diagnostic, TechnicView_Node0, Health) {souliss="D98:0:998"}
+String TIMESTAMP_Nodo0 "Update Node 0 [%1$td.%1$tm.%1$tY %1$tk:%1$tM:%1$tS]" <keyring> (Diagnostic, TechnicView_Node0) {souliss="D99:0:999"}
+ 
+Number HEALTHNodo1 "Health Node 1 [%1d]" <keyring> (Diagnostic, TechnicView_Node1, Health) {souliss="D98:1:998"}
+String TIMESTAMP_Nodo1 "Update Node 1 [%1$td.%1$tm.%1$tY %1$tk:%1$tM:%1$tS]" <keyring> (Diagnostic, TechnicView_Node1) {souliss="D99:1:999"}
+```
+
+## The Result
+
+If you have configured correctly Souliss and openHAB, you can see and control the switch from the openHAB interface
+![](https://github.com/souliss/wiki-images/blob/master/examples/openHAB_example-GarageDoor.png?raw=true)
+
+
+
