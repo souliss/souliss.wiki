@@ -38,7 +38,7 @@ souliss:SECURE_SEND_TIMEOUT_TO_REQUEUE=5000
 souliss:SECURE_SEND_TIMEOUT_TO_REMOVE_PACKET=30000
 ```
 
-# EXAMPLE T11
+# Example for T11
 ## Sitemap
 
 Define your sitemap as follow, this will build a light switch a two items with health and last data access.
@@ -75,7 +75,7 @@ String TIMESTAMP_Nodo0 "Update Node 0 [%1$td.%1$tm.%1$tY %1$tk:%1$tM:%1$tS]" <ke
 If you have configured correctly Souliss and openHAB, you can see and control the switch from the openHAB interface
 ![](https://github.com/souliss/wiki-images/blob/master/examples/openHAB_example.png?raw=true)
 
-# EXAMPLE T22
+# Example for T22
 
 ## Sitemap
 Define your sitemap as follow, this will build a garage door controller a two items (T11 and T22) with health and last data access for two nodes.
@@ -119,6 +119,68 @@ String TIMESTAMP_Nodo1 "Update Node 1 [%1$td.%1$tm.%1$tY %1$tk:%1$tM:%1$tS]" <ke
 
 If you have configured correctly Souliss and openHAB, you can see and control the switch from the openHAB interface
 ![](https://github.com/souliss/wiki-images/blob/master/examples/openHAB_example-GarageDoor.png?raw=true)
+
+
+# Example for T31
+
+## Sitemap
+Define your sitemap as follow, this will build a thermostat.
+
+```java
+﻿sitemap default label="Main Menu"
+{
+	
+Frame label="Thermostat" {
+		Setpoint item=Temperature_2F_Living_SP step=0.5 minValue=10 maxValue=30
+		Text item=Temperature_GF_Soggiorno 
+		Switch item=setasmeasured mappings=[ON="Set"] 
+		Switch item=heating_cooling label="Mode" mappings=[ON="Heating", OFF="Cooling"]
+		Switch item=fan_auto_mode label= "Fan Auto Mode" mappings=[ON="Auto", OFF="Manual"]  
+		Switch item=fan_off label="Fan Off" mappings=[OFF="Set"] 
+		Switch item=fan_low label="Fan Low" mappings=[ON="Set"] 
+		Switch item=fan_med label="Fan Med" mappings=[ON="Set"] 
+		Switch item=fan_high label="Fan High" mappings=[ON="Set"]
+		Text item=heating
+		Text item=cooling
+		Switch item=power mappings=[ON="Power Off"]
+	}	
+}
+```
+
+# Items
+
+```java
+Group All
+
+Group TechnicView_Node0 	(All)
+Group TechnicView_Node1 	(All)
+Group TechnicView_Node2 	(All)
+Group TechnicView_Node3 	(All)
+
+Group Diagnostic 	(All)
+Group Health (All)
+
+Number HEALTHNodo1_GF_Servizio "Health Nodo 1 [%1d]" <keyring> (Diagnostic, TechnicView_Node0, Health) {souliss="D98:0:998"}
+Number HEALTHNodo2_GF_Servizio "Health Nodo 2 [%1d]" <keyring> (Diagnostic, TechnicView_Node1, Health, T31) {souliss="D98:1:998"}
+
+String TIMESTAMP_Nodo1_GF_Servizio "Aggiorn.Nodo1 [%1$td.%1$tm.%1$tY %1$tk:%1$tM:%1$tS]" <keyring> (Diagnostic, TechnicView_Node0) {souliss="D99:0:999"}
+String TIMESTAMP_Nodo2_GF_Servizio "Aggiorn.Nodo2 [%1$td.%1$tm.%1$tY %1$tk:%1$tM:%1$tS]" <keyring> (Diagnostic, TechnicView_Node1, T31) {souliss="D99:1:999"}
+
+Number Temperature_GF_Soggiorno 	"Temperature [%.1f °C]"	<temperature> (T31, TechnicView_Node0) {souliss="T31:1:0:measured", autoupdate="false"}
+Number Temperature_2F_Living_SP	"Temp Set Point [%.1f °C]" 	<temperature> (T31, TechnicView_Node0) {souliss="T31:1:0:setpoint"}
+Switch setasmeasured "Set as measured" <temperature> (T31, TechnicView_Node0) {souliss="T31:1:0:setasmeasured"}
+
+Switch heating_cooling "Heating Mode" (T31, TechnicView_Node0) {souliss="T31:1:0:heatingcooling", autoupdate="false"}
+
+Switch heating "Heating" <fire>  (T31, TechnicView_Node0) {souliss="T31:1:0:heating"}
+Switch cooling "Cooling" <climate> (T31, TechnicView_Node0) {souliss="T31:1:0:cooling"}
+Switch fan_off "Fan Off" (T31, TechnicView_Node0) {souliss="T31:1:0:fanoff", autoupdate="false"}
+Switch fan_low "Fan Low" (T31, TechnicView_Node0) {souliss="T31:1:0:fanlow", autoupdate="false"}
+Switch fan_med "Fan Med" (T31, TechnicView_Node0) {souliss="T31:1:0:fanmed", autoupdate="false"}
+Switch fan_high "Fan High" (T31, TechnicView_Node0) {souliss="T31:1:0:fanhigh", autoupdate="false"}
+Switch fan_auto_mode "Fan Auto Mode" (T31, TechnicView_Node0) {souliss="T31:1:0:fanautomode", autoupdate="false"}
+Switch power "Power" (T31, TechnicView_Node0) {souliss="T31:1:0:power", autoupdate="false}
+```
 
 
 
