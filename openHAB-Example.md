@@ -144,6 +144,13 @@ Frame label="Thermostat" {
 		Text item=cooling
 		Switch item=power mappings=[ON="Power Off"]
 	}	
+Frame label="Diagnostic" {
+	Text item=HEALTHNodo0 icon="icon16x16"
+	Text item=TIMESTAMP_Nodo0 icon="icon16x16"
+ 
+	Text item=HEALTHNodo1 icon="icon16x16"
+	Text item=TIMESTAMP_Nodo1 icon="icon16x16"
+ }
 }
 ```
 
@@ -160,11 +167,11 @@ Group TechnicView_Node3 	(All)
 Group Diagnostic 	(All)
 Group Health (All)
 
-Number HEALTHNodo1_GF_Servizio "Health Nodo 1 [%1d]" <keyring> (Diagnostic, TechnicView_Node0, Health) {souliss="D98:0:998"}
-Number HEALTHNodo2_GF_Servizio "Health Nodo 2 [%1d]" <keyring> (Diagnostic, TechnicView_Node1, Health, T31) {souliss="D98:1:998"}
-
-String TIMESTAMP_Nodo1_GF_Servizio "Aggiorn.Nodo1 [%1$td.%1$tm.%1$tY %1$tk:%1$tM:%1$tS]" <keyring> (Diagnostic, TechnicView_Node0) {souliss="D99:0:999"}
-String TIMESTAMP_Nodo2_GF_Servizio "Aggiorn.Nodo2 [%1$td.%1$tm.%1$tY %1$tk:%1$tM:%1$tS]" <keyring> (Diagnostic, TechnicView_Node1, T31) {souliss="D99:1:999"}
+Number HEALTHNodo0 "Health Node 0 [%1d]" <keyring> (Diagnostic, TechnicView_Node0, Health) {souliss="D98:0:998"}
+String TIMESTAMP_Nodo0 "Update Node 0 [%1$td.%1$tm.%1$tY %1$tk:%1$tM:%1$tS]" <keyring> (Diagnostic, TechnicView_Node0) {souliss="D99:0:999"}
+ 
+Number HEALTHNodo1 "Health Node 1 [%1d]" <keyring> (Diagnostic, TechnicView_Node1, Health) {souliss="D98:1:998"}
+String TIMESTAMP_Nodo1 "Update Node 1 [%1$td.%1$tm.%1$tY %1$tk:%1$tM:%1$tS]" <keyring> (Diagnostic, TechnicView_Node1) {souliss="D99:1:999"}
 
 Number Temperature_GF_Soggiorno 	"Temperature [%.1f °C]"	<temperature> (T31, TechnicView_Node0) {souliss="T31:1:0:measured", autoupdate="false"}
 Number Temperature_2F_Living_SP	"Temp Set Point [%.1f °C]" 	<temperature> (T31, TechnicView_Node0) {souliss="T31:1:0:setpoint"}
