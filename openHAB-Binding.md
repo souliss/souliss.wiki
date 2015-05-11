@@ -39,7 +39,7 @@ Add at the bottom:
 # Souliss  
 # 
 # For ITEM defination in file .item 
-#{souliss#<Typical>:<nodeID>:<slot>:[<bit>]}
+#{souliss#<Typical>:<nodeID>:<slot>:[<bit>|<useOfSlot>]}
 
 souliss:IP_LAN=192.168.1.105
 souliss:USER_INDEX=71
@@ -102,7 +102,7 @@ slot        | Is the slot where your Typical is located, this is defined in the 
 			|																	"   | fanhight      
 			|																	"   | fanmed        
 			|																	"   | fanlow        
-			|																	"   | shutdown		
+			|																	"   | power		
 			
 
 			
@@ -128,7 +128,7 @@ Switch fan_low "Fan Low" (T31, TechnicView_Node0) {souliss="T31:1:0:fanlow", aut
 Switch fan_med "Fan Med" (T31, TechnicView_Node0) {souliss="T31:1:0:fanmed", autoupdate="false"}
 Switch fan_high "Fan High" (T31, TechnicView_Node0) {souliss="T31:1:0:fanhigh", autoupdate="false"}
 Switch fan_auto_mode "Fan Auto Mode" (T31, TechnicView_Node0) {souliss="T31:1:0:fanautomode", autoupdate="false"}
-Switch shutdown "Shutdown" (T31, TechnicView_Node0) {souliss="T31:1:0:shutdown"}
+Switch power "Power Off" (T31, TechnicView_Node0) {souliss="T31:1:0:power"}
 ```
 
 ### Service Typicals  
