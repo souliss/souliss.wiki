@@ -9,17 +9,17 @@ Edit your Edit .\openhab\configurations\openhab.cfg file as follow, use the IP a
 In this case, using [SoulissApp](SoulissApp) you can quickly see the IP address of your board in the main menu, because the Android application is able to retrieve the address automatically directly from the board.
 
 ```java
-#######################################################################################
-#####                        Binding configurations                               #####
-#######################################################################################
+#############################################################################
+#####                 Binding configurations                            #####
+#############################################################################
 
 
-################################ Souliss Binding ##########################################
+############################ Souliss Binding ################################
 #
 # Souliss TEST 
 # 
 # For ITEM defination in file .item 
-#{souliss=<Typical>:<nodeID>:<slot>:[<bit>]}
+#{souliss=<Typical>:<nodeID>:<slot>:[<bit>|<useOfSlot>]}
 
 souliss:IP_LAN=192.168.1.XXX
 souliss:USER_INDEX=72
@@ -27,7 +27,7 @@ souliss:NODE_INDEX=133
 #SERVERPORT - Leave empty for casual port
 souliss:SERVERPORT=
 
-#time in mills
+#time in mills - min 50 
 souliss:REFRESH_DBSTRUCT_TIME=600000
 souliss:REFRESH_SUBSCRIPTION_TIME=120000
 souliss:REFRESH_HEALTY_TIME=60000
@@ -118,6 +118,7 @@ String TIMESTAMP_Nodo1 "Update Node 1 [%1$td.%1$tm.%1$tY %1$tk:%1$tM:%1$tS]" <ke
 ## The Result
 
 If you have configured correctly Souliss and openHAB, you can see and control the switch from the openHAB interface
+
 ![](https://github.com/souliss/wiki-images/blob/master/examples/openHAB_example-GarageDoor.png?raw=true)
 
 
@@ -192,4 +193,5 @@ Switch power "Power" (T31, TechnicView_Node0) {souliss="T31:1:0:power", autoupda
 ## The Result
 
 If you have configured correctly Souliss and openHAB, you can see and control the switch from the openHAB interface
+
 ![](https://github.com/souliss/wiki-images/blob/master/examples/Thermostat_T31.png?raw=true)
