@@ -189,5 +189,7 @@ Switch fan_auto_mode "Fan Auto Mode" (T31, TechnicView_Node0) {souliss="T31:1:0:
 Switch power "Power" (T31, TechnicView_Node0) {souliss="T31:1:0:power", autoupdate="false}
 ```
 
+## The Result
 
-
+If you have configured correctly Souliss and openHAB, you can see and control the switch from the openHAB interface
+![](https://github.com/souliss/wiki-images/blob/master/examples/Thermostat_T31.png?raw=true)
