@@ -5,7 +5,7 @@ An interface that runs over a [Gateway](Gateway) node with Persistance or LastIn
 
 # Setup #
 
-In order to activate an interface is enough to include the relevant configuration files
+In order to activate an interface is enough to include the relevant configuration files before the definition of the [Gateway](Gateway).
 
 | File Name | Description |
 | --- | --- |
