@@ -56,7 +56,7 @@ The previous cases address cases where data shall move over no more than one bri
 In some cases you may have more than one hop between nodes and this require an additional configuration. Basically the node itself doesn't know the communication path, so this shall be specified manually using
 
 ```C
-U8 SetRoutingTable(U16 dest_path, U16 src_path, U8 index)
+U8 RoutingTable(U16 dest_path, U16 src_path, U8 index)
 ```
 where the _src_path_ is the subnet to be reached and _dest_path_ is the node to route the frame.
 
@@ -69,14 +69,14 @@ The gateway node cannot compute directly which is the path to communicate with t
 
 As example, bridging the 0xCE00 network through node 0x0012 is 
 ```C
-U8 SetRoutingTable(0x0012, 0xCE00, 0);
+RoutingTable(0x0012, 0xCE00, 0);
 ```
 
 Applying this rule to the gateway will force it to send data to 0xCE00 network through 0x0012.
 
 ### Automatic path detection
 
-Using the ```SetRoutingTable``` specify the network structure to nodes and gives the required information to reach nodes within the network, as option nodes can declare them-self and this allow the SuperNodes to create automatically the entries in the routing table.
+Using the ```RoutingTable``` specify the network structure to nodes and gives the required information to reach nodes within the network, as option nodes can declare them-self and this allow the SuperNodes to create automatically the entries in the routing table.
 
 Use the ```START_PeerJoin();``` in the *FAST* phases of *loop()* will let the node broadcast a *join* frame till it will receive a subscription from the [Gateway](Gateway), the same broadcast frame is used by all SuperNode to understand where the node is located in the network and the path to reach it.
 In order to refresh periodically the routing table of SuperNodes the use of ```SLOW_PeerJoin();``` in the *SLOW* phases of *loop()* is required.
