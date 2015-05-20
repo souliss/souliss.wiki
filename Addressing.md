@@ -23,7 +23,7 @@ The vNet frames itself can be included in other transport protocol used for the 
 Assign an address require the use of
 ```SetAddress(address,subnet, supernode); ``` more details [here.](Supported Network Architecture)
 
-## Use of Ethernet / IP nodes
+## Use of Ethernet nodes with static IP address
 
 Nodes that communicate over Ethernet needs an address on Media 1, that shall match the assigned IP address in the last byte. An example to assign both IP address and vNet one for Media 1 follows
 
@@ -42,12 +42,29 @@ void setup()
     ...
 
      // Set network parameters
-    Souliss_SetIPAddress(ip_address, subnet_mask, ip_gateway);
+    SetIPAddress(ip_address, subnet_mask, ip_gateway);
     SetAsGateway(myvNet_address);   
 }
 ```
 
 The *myvNet_address* match the last (is the third, because array start from zero) byte of the IP address, this gives to every node a simple way to get an IP address starting from the vNet one. For this reason the first three bytes are called *BASE_IP_ADDRESS* and the last byte is the vNet address.
+
+## Use of Ethernet nodes dynamic static IP address
+
+Some transceiver allow the use of DHCP to get dynamically an IP address, refer to the [hardware](Supported Hardware Platform) documentation to identify devices that support this feature. If supported, you do not longer need to specify an IP address, but
+
+```C 
+void setup()
+{   
+    ...
+     // Get the address from the DHCP server (generally your router)
+    GetIPAddress();
+    SetAsGateway(myvNet_dhcp);   
+}
+```
+
+As general note, [SoulissApp](SoulissApp) is able to detect automatically the [Gateway](Gateway) and so you don't need to insert manually the IP address, is enough to start SoulissApp without an IP address and this will trigger the automatic detection.
+In some Android phones this may not work, so you are required to identify your node using an external application, like Fing that shows all the nodes on the network and then set manually the IP address in SoulissApp.
 
 ### Remove dependency between vNet and IP address
 
@@ -116,6 +133,3 @@ else
 ```
 
 Have care, the use of DHCP and DNS require large amount of RAM and FLASH. 
-
-As general note, [SoulissApp](SoulissApp) is able to detect automatically the [Gateway](Gateway) and so you don't need to insert manually the IP address, is enough to start SoulissApp without an IP address and this will trigger the automatic detection.
-In some Android phones this may not work, so you are required to identify your node using an external application, like Fing that shows all the nodes on the network and then set manually the IP address in SoulissApp.
