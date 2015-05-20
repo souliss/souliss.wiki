@@ -90,46 +90,12 @@ GetAddress();
 
 For some devices the Dynamic Addressing option maybe not available or can be the only usable option, refer to the detail page of the transceiver for further information.
 
-## Arduino Ethernet Library compatibility mode
+## Arduino Ethernet Library compatibility mode for ATmega
 
 Souliss doesn't use the standard Arduino Ethernet Library for several reasons, but for compatibility is offered the opportunity to run the methods from the Arduino Ethernet Library also in the Souliss based sketchs. This works only for the Ethernet controller Wiznet W5100/W5200/W5500, but isn't supported for Ethernet or WiFi transceiver based on uIP (Microchip ENC28J60 and MRF24WB0MA) and other IP devices that doesn't use Wiznet devices.
 
-Start the compatibility mode require to include ```#include "conf/Webhook.h"``` as [configuration](Framework Configuration) parameter, once done is expected that all library based on Arduino Ethernet Library can work directly without or with minor modification. The Ethernet.begin methods doesn't require the MAC address, as is set into the *conf/eth/ethUsrCfg.h* configuration file.
+Start the compatibility mode require to include ```#include "conf/Webhook.h"``` as [configuration](Framework Configuration) parameter, once done is expected that all library based on Arduino Ethernet Library can work directly without or with minor modification. 
 
-### Static IP Address
+The only difference compared with a standard sketch that use Arduino Ethernet library is in the setup of the IP address, this continue to follow what described in the previous paragraphs of this wiki page.
 
-Insert after the includes
-```C
-IPAddress ip(192, 168, 1, 77);
-IPAddress gateway(192, 168, 1, 1);
-IPAddress subnet(255, 255, 0, 0);
-```
-
-Insert in the setup()
-```C
-Ethernet.begin(ip, gateway, subnet);
-SetAsGateway(ip[3]);
-```
-
-### Use a Dynamic IP address using DHCP
-
-Insert after the #includes
-```C
-IPAddress ip(192, 168, 1, 77);
-IPAddress gateway(192, 168, 1, 1);
-IPAddress subnet(255, 255, 0, 0);
-```
-
-Insert in the setup()
-```C
-// Try to reach a DHCP server for an IP address
-if(Ethernet.begin()==0)
-	Ethernet.begin(ip, gateway, subnet);		
-else
-	ip = Ethernet.localIP();					
-	
-	SetAsGateway(ip[3]);						
-												
-```
-
-Have care, the use of DHCP and DNS require large amount of RAM and FLASH. 
+Have care, the Arduino Ethernet library support software based DHCP and DNS for AVR, those require large amount of RAM and FLASH. 
