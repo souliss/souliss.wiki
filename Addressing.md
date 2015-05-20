@@ -55,11 +55,27 @@ In your network at least the [Gateway](Gateway) node shall use an address on Med
 
 Communication on Media 3 is through IP broadcast, nodes identify packets relevant for them using the vNet address included in the frame. This is generally useful if your nodes get an address through DHCP and so you cannot predict it while assign the vNet one.
 
+In order to enable the use of Media 3, include ```#include "conf/IPBroadcast.h"``` as last of the available configuration options and then set a vNet address using ```SetAddress```.
+
+### Dynamic Addressing
+
+As feature the automatic addressing is available, in this case the [Gateway](Gateway) node acts as addressing server, providing a subnet and an address to nodes. Values are then stored in the EEPROM and reused each time.
+This features works for all media and can be mixed in network that has also nodes with static vNet address assigned.
+
+To enable the dynamic addressing use ```#include "conf/DynamicAddressing.h"``` configuration option, then
+
+On the [Gateway](Gateway) node use ```SetAddressingServer();``` and assign an IP address if required, on the peer node that need to get an address
+
+```C
+SetDynamicAddressing();
+GetAddress();
+```
+
+For some devices the Dynamic Addressing option maybe not available or can be the only usable option, refer to the detail page of the transceiver for further information.
+
 ## Arduino Ethernet Library compatibility mode
 
-Souliss doesn't use the standard Arduino Ethernet Library for several reasons, but for compatibility is offered the opportunity to run the methods from the Arduino Ethernet Library also in the Souliss based sketchs.
-
-This works only for the Ethernet controller Wiznet W5100/W5200/W5500, but isn't supported for Ethernet controller based on uIP (Microchip ENC28J60 and MRF24WB0MA) and other IP devices that doesn't use Wiznet transceiver.
+Souliss doesn't use the standard Arduino Ethernet Library for several reasons, but for compatibility is offered the opportunity to run the methods from the Arduino Ethernet Library also in the Souliss based sketchs. This works only for the Ethernet controller Wiznet W5100/W5200/W5500, but isn't supported for Ethernet or WiFi transceiver based on uIP (Microchip ENC28J60 and MRF24WB0MA) and other IP devices that doesn't use Wiznet devices.
 
 Start the compatibility mode require to include ```#include "conf/Webhook.h"``` as [configuration](Framework Configuration) parameter, once done is expected that all library based on Arduino Ethernet Library can work directly without or with minor modification. The Ethernet.begin methods doesn't require the MAC address, as is set into the *conf/eth/ethUsrCfg.h* configuration file.
 
@@ -103,19 +119,3 @@ Have care, the use of DHCP and DNS require large amount of RAM and FLASH.
 
 As general note, [SoulissApp](SoulissApp) is able to detect automatically the [Gateway](Gateway) and so you don't need to insert manually the IP address, is enough to start SoulissApp without an IP address and this will trigger the automatic detection.
 In some Android phones this may not work, so you are required to identify your node using an external application, like Fing that shows all the nodes on the network and then set manually the IP address in SoulissApp.
-
-## Dynamic Addressing
-
-As feature the automatic addressing is available, in this case the [Gateway](Gateway) node acts as addressing server, providing a subnet and an address to nodes. Values are then stored in the EEPROM and reused each time.
-This features works for all media and can be mixed in network that has also nodes with static vNet address assigned.
-
-To enable the dynamic addressing use ```#include "conf/DynamicAddressing.h"``` configuration option, then
-
-On the [Gateway](Gateway) node use ```SetAddressingServer();``` and assign an IP address if required, on the peer node that need to get an address
-
-```C
-SetDynamicAddressing();
-GetAddress();
-```
-
-For some devices the Dynamic Addressing option maybe not available or can be the only usable option, refer to the detail page of the transceiver for further information.
