@@ -15,9 +15,8 @@ As general rule, all the AVR ATmega microcontroller that has an Arduino core can
 * Atmel AVR ATmega32U4
 * Atmel AVR ATmega2560
 
-Drivers for the listed network peripherals are provided in the framework and has full support
+Drivers for listed network transceiver are provided in the framework 
 
-### Network Transceiver :
 * Atmel AT86RF230 (Wireless - 2.4 GHz IEEE 802.15.4)
 * Nordic nRF24L01 and nRF24L01+ (via Hardware SPI or Software SPI)
 * Wiznet W5100 (Ethernet)
