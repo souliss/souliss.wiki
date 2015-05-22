@@ -1,6 +1,6 @@
 # Supported Hardware
 
-Souliss is written in C++ and is partially based on the Arduino cores, its operational functionality are strictly related to the network transceiver and relevant drivers. The following list the microcontrollers that are actually supported in Souliss, for each of them there is a specific set of drivers and interfaces.
+Souliss is written in C++ and is partially based on the Arduino [cores](http://www.arduino.cc/en/Guide/Cores), its operational functionality are strictly related to the network transceiver and relevant drivers. The following list the microcontrollers that are actually supported in Souliss, for each of them there is a specific set of drivers and interfaces.
 
 * Arduino AVR Boards with supported network transceiver
 * Expressif ESP8266 WiFi (code running directly over ESP8266)
@@ -9,7 +9,7 @@ You can mix the following microntroller and transceiver to get a full network no
 
 ## Arduino AVR-based Boards
 
-As general rule, all the AVR ATmega microcontroller that has an Arduino core can run Souliss, restrictions apply on flash and RAM size, the following are supported:
+As general rule, all the AVR ATmega microcontroller that has an Arduino core can run Souliss, restrictions apply on flash and RAM size, the following are supported in Souliss and has the relevant core installed in any Arduino IDE.
 
 * Atmel AVR ATmega328P
 * Atmel AVR ATmega32U4
@@ -30,6 +30,14 @@ Drivers for the listed network peripherals are provided in the framework and has
 * Maxim RS485 (through USART)
 * HopeRF RFM69HW (Wireless 800-900 MHz)
 
+## Additional Atmel ATmega AVR Microcontroller
+
+The following ATmega microcontroller are not included in the Arduino IDE and can be added manually:
+
+* Atmel ATmega1280 (Moteino Core, [install instruction](https://github.com/LowPowerLab/Moteino/tree/master/MEGA/Core))
+
 ## Expressif ESP8266 based board
 
 The ESP8266 is a SoC that include a microcontroller and a WiFi radio, board based on this IC doesn't need additional transceiver. 
+
+* Expressif ESP8266 (ESP8266 Core, [install instruction](https://github.com/esp8266/Arduino))
