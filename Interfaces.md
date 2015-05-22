@@ -7,15 +7,14 @@ An interface that runs over a [Gateway](Gateway) node with Persistance or LastIn
 
 In order to activate an interface is enough to include the relevant configuration files before the definition of the [Gateway](Gateway).
 
-| File Name | Description |
-| --- | --- |
-|conf/XMLinterface.h | Control and Get data in HTTP/XML format |
-|conf/ModbusTCP.h | Control and read data in Modbus TCP |
-|conf/ModbusRTU.h | Control and read data in Modbus RTU |
-|conf/HTTPinterface.h | Control only via HTTP |
+| File Name | Architecture | Description |
+| --- | --- | --- |
+|conf/XMLinterface.h | ATmega AVR | Control and Get data in HTTP/XML format |
+|conf/ModbusTCP.h | ATmega AVR | Control and read data in Modbus TCP |
+|conf/ModbusRTU.h | ATmega AVR | Control and read data in Modbus RTU |
+|conf/HTTPinterface.h | ATmega AVR | Control only via HTTP |
 
-
-Once activated, you need to use the relevant methods into the sketch. See details in the wiki pages dedicated to each interface.
+Once activated, you need to use the relevant methods into the sketch. See details in the wiki pages dedicated to each interface. Ensure that you are using a microcontroller based on the supported *architecture* otherwise your code will not compile.
 
 ## Gateway Modes ##
 
