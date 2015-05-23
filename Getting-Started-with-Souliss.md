@@ -26,7 +26,6 @@ There are two main option, get a board that contains all the required hardware (
 ## Step 2 : Get the latest supported Arduino IDE
 
 The [Arduino IDE](http://www.arduino.cc/downloads) is a tool to write, compile and load the Souliss *framework* on your nodes. You should download [Arduino IDE 1.6.4 for Windows ZIP file for non admin install](http://arduino.cc/download_handler.php?f=/arduino-1.6.4-windows.zip) as Souliss has been tested on that release.
-If you are using a different operating system, please read tips for non Windows users before proceed.
 
 Consider that the Arduino IDE is shipped by default with support for some ATmega microcontrollers and others based on the official Arduino products, however some boards may require you to install additional cores to support specific microcontrollers (like Moteino boards and ESP8266 ones).
 In this case you can use the [Arduino Board Manager](http://www.arduino.cc/en/Guide/Cores) from any IDE greater or equal to 1.6.4 to install additional cores.
