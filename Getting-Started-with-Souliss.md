@@ -26,12 +26,18 @@ There are two main option, get a board that contains all the required hardware (
 ## Step 2 : Get the latest supported Arduino IDE
 
 The [Arduino IDE](http://www.arduino.cc/downloads) is a tool to write, compile and load the Souliss *framework* on your nodes. You should download [Arduino IDE 1.6.4 for Windows ZIP file for non admin install](http://arduino.cc/download_handler.php?f=/arduino-1.6.4-windows.zip) as Souliss has been tested on that release.
-If you are using a different operating system, please read [tips for non Windows users](Tips IDE) before proceed.
+If you are using a different operating system, please read tips for non Windows users before proceed.
 
 Consider that the Arduino IDE is shipped by default with support for some ATmega microcontrollers and others based on the official Arduino products, however some boards may require you to install additional cores to support specific microcontrollers (like Moteino boards and ESP8266 ones).
 In this case you can use the [Arduino Board Manager](http://www.arduino.cc/en/Guide/Cores) from any IDE greater or equal to 1.6.4 to install additional cores.
 
-## Step 3 : Get the latest Souliss framework code
+## Step 3 : Verify the Blink example ##
+
+If is the first time that you use your Arduino board, the best is start with a simple example, to be sure that your IDE is ready for compiling. From the menu File -> Examples -> Basics you load the Blink sketch.
+
+From the Arduino website (http://www.arduino.cc/) you can get the starting guide for the Blink example. Once you will compile and run Blink properly, you can move to next step.
+
+## Step 4 : Get the latest Souliss framework code
 
 The *framework* source code is available from the [Library Manager](http://www.arduino.cc/en/guide/libraries), follow the guide on the Arduino website, just search **souliss** in the Library Manager and install the latest available release.
 
@@ -39,17 +45,11 @@ You can also install manually the library, from the [download](Download) page us
 
 Once installed you have can see under **File -> Example-> Souliss** a list of examples, each one has a small description on the top. Have care, the examples include yet the configuration of a specific board and transceiver type. You can easily use the same example over different board or transceiver, changing the configuration files.
 
-## Step 4 : Get the latest Souliss Android application ##
+## Step 5 : Get the latest Souliss Android application ##
 
 The SoulissApp interface is the entry point of your Souliss network, you can download the binaries from [Google Play Store](https://play.google.com/store/apps/details?id=it.angelic.soulissclient) and install directly on your device.
 
 If your device hasn't the Play Store, you can [download](Downloads) the binaries for manual installation (need the Enable Unknown Sources enabled).
-
-## Step 5 : Verify the Blink example ##
-
-If is the first time that you use your Arduino board, the best is start with a simple example, to be sure that your IDE is ready for compiling. From the menu File -> Examples -> Basics you load the Blink sketch.
-
-From the Arduino website (http://www.arduino.cc/) you can get the starting guide for the Blink example. Once you will compile and run Blink properly, you can move to next step.
 
 ## Step 6: Configure Souliss features ##
 
