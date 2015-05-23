@@ -90,6 +90,28 @@ GetAddress();
 
 For some devices the Dynamic Addressing option maybe not available or can be the only usable option, refer to the detail page of the transceiver for further information.
 
+### An example of nodes with multiple address
+
+The example below is referred to a node with both an Ethernet and a wireless RF interface,
+
+```C
+// Define the network configuration according to your router settings
+uint8_t ip_address[4]  = {192, 168, 1, 77};
+uint8_t subnet_mask[4] = {255, 255, 255, 0};
+uint8_t ip_gateway[4]  = {192, 168, 1, 1};
+
+// Set network IP parameters
+Souliss_SetIPAddress(ip_address, subnet_mask, ip_gateway);
+SetAsGateway(77);  // Use the last byte of the IP address if using a static IP address
+
+Souliss_SetAddress(0x6501, 0xFF00, 0x0000);
+```
+
+A peer node that refer to the node defined before just need to have the wireless RF interface configured,
+
+```C
+Souliss_SetAddress(0x6502, 0xFF00, 0x6501);
+```
 ## Arduino Ethernet Library compatibility mode for ATmega
 
 Souliss doesn't use the standard Arduino Ethernet Library for several reasons, but for compatibility is offered the opportunity to run the methods from the Arduino Ethernet Library also in the Souliss based sketchs. This works only for the Ethernet controller Wiznet W5100/W5200/W5500, but isn't supported for Ethernet or WiFi transceiver based on uIP (Microchip ENC28J60 and MRF24WB0MA) and other IP devices that doesn't use Wiznet devices.
