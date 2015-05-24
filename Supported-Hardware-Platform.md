@@ -26,9 +26,21 @@ The Chibiduino (v1) is a wireless prototyping Arduino compatible board,
 * Atmel ATmega328P in 8 MHz configuration
 * Atmel AT86RF230 wireless transceiver (2.4 GHz)
 
-You can bridge it to Ethernet using a shield with Wiznet W5100/W5200/W5500 or a Microchip ENC28J60.
+You can bridge it to Ethernet using a shield with Wiznet W5100/W5200/W5500 or a Microchip ENC28J60. Refer to [transceiver connection and configuration details](Transceiver Connection) page for details on how wire the supported transceiver and how change the configuration option.
 
 Actually multiple version of Chibiduino are available, the actual v2 at 2.4 GHz is compatible with the Souliss drivers, rather the 900 MHz radio transceiver has not been tested and may require minor modification to the code.
+
+## Moteino RFM69HW
+
+The Moteino are wireless board in a small shape, Souliss contains drivers only for RFM69HW radios (800-900 MHz), the following modules are supported:
+
+* Moteino
+* Moteino USB
+* Moteino Mega
+
+In order to use Moteino, you have to install the relevant [cores](https://github.com/LowPowerLab/Moteino/tree/master/MEGA/Core).
+
+You can bridge it to Ethernet using a shield with Wiznet W5100/W5200/W5500 or a Microchip ENC28J60. Refer to [transceiver connection and configuration details](Transceiver Connection) page for details on how wire the supported transceiver and how change the configuration option.
 
 ## Arduino Boards
 
