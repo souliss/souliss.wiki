@@ -23,6 +23,20 @@ If you need to perform maths, read the analog value using _analogRead()_ from Pr
 void ImportAnalog(U8 slot, float* analogvalue)
 ```
 
+This applies also in case of data acquired via external libraries, like DHT and DA1820 sensors.
+
+```C
+...
+#define TEMPERATURE 0    // Analog values use two slot, in this case 0 and 1
+
+...                      // Include DHT related code
+
+float read_temperature = dht.readTemperature();
+void ImportAnalog(TEMPERATURE, &read_temperature);
+
+...
+
+```
 ## Send a analog value between nodes
 
 Analog values shall be transferred as half-precision floating point, use _RemoteInputs()_ to send the two output bytes directly into a T5n [Typicals](Typicals) of a destination node.
