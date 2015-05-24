@@ -40,3 +40,8 @@ The following ATmega microcontroller are not included in the Arduino IDE and can
 The ESP8266 is a SoC that include a microcontroller and a WiFi radio, board based on this IC doesn't need additional transceiver. 
 
 * Expressif ESP8266 (ESP8266 Core, [install instruction](https://github.com/esp8266/Arduino))
+
+Drivers for listed **network transceiver** are provided in the framework 
+
+* ESP8266 embedded WiFi radio
+* Maxim RS485 (through USART)
