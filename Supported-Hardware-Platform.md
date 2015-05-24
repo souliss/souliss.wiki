@@ -13,22 +13,44 @@ This is complete board, it include:
   * Four opto-isolated inputs 4-24V
   * Onboard switching regulator, 9-30 VDC input supply
 
-A previous release has been produced by KMTronics, it has worst power supply regulator circuit and is based on Microchip ENC28J60 and so bigger RAM usage.
-
 This board has been largely used in Souliss installation, can be used in network mixed with Ethernet and RS485 connections and can drive directly small AC electrical loads.
+
+** Previous KMTronic DINo **
+
+A previous release has been produced by KMTronics, it has worst power supply regulator circuit and is based on Microchip ENC28J60 and so bigger RAM usage. This board is still supported in Souliss for Ethernet only (RS485 isn't supported) use.
 
 ## Freaklabs Chibiduino
 
-Runs over an Atmel ATmega328P in 8 MHz configuration and has an Atmel AT86RF230 wireless transceiver, you can use its I/O pins to link objects.
+The Chibiduino (v1) is a wireless prototyping Arduino compatible board, 
+
+* Atmel ATmega328P in 8 MHz configuration
+* Atmel AT86RF230 wireless transceiver (2.4 GHz)
+
 You can bridge it to Ethernet using a shield with Wiznet W5100/W5200/W5500 or a Microchip ENC28J60.
 
-### Arduino Boards
+Actually multiple version of Chibiduino are available, the actual v2 at 2.4 GHz is compatible with the Souliss drivers, rather the 900 MHz radio transceiver has not been tested and may require minor modification to the code.
 
-Runs over Atmel ATmega328P and ATmega32U4 is 16 MHz configuration, you can add any of the supported transceiver and use its I/O pins to link objects.
+## Arduino Boards
 
-Mostly the following transceiver are used: W5100 and ENC28J60 for Ethernet, nRF24L01 for wireless transmission and any RS485 through USART for bus communication.
+Most of the Arduino AVR based boards can be used with Souliss,
 
-### Olimex Boards
+* Arduino Duemilanove,
+* Arduino UNO,
+* Arduino Leonardo,
+* Arduino Mini,
+* Arduino Micro,
+* Arduino Mega 2560
+
+Generally boards based on AVR microcontroller listed [here](Supported Hardware) can be used in Souliss, all [supported transceiver](Supported Hardware) can be used, the most used are:
+
+* Wiznet W5100 (Official Ethernet Shield)
+* Microchip ENC28J60 (Unofficial Ethernet Shield)
+* Nordic nRF24L01 2.4 GHz radio
+* Maxim RS485 Converter (through USART)
+
+Refer to [transceiver connection and configuration details](Transceiver Connection) page for details on how wire the supported transceiver and how change the configuration option.
+
+## Olimex Boards
 
 Runs over Atmel ATmega328P and ATmega32U4 is 16 MHz configuration and are directly compatible with the relevant Arduino Duemilanove and Leonardo, it can be expanded with transceiver and I/O boards using the UEXT connector, driver for the following are included:
 
@@ -40,7 +62,7 @@ Runs over Atmel ATmega328P and ATmega32U4 is 16 MHz configuration and are direct
 
 Refer to the wiki's [Olimex Support](Olimex Support) page for further details.
 
-### AirQ Network Boards
+## AirQ Network Boards
 
 These boards communicate over a 433 MHz channel using a closed-source protocol that can be accessed using the AirQ ShielD. The AirQ boards are seen as I/O peripherals over the board, using their library you can access inputs and outputs easily.
 
