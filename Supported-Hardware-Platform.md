@@ -15,7 +15,7 @@ This is complete board, it include:
 
 This board has been largely used in Souliss installation, can be used in network mixed with Ethernet and RS485 connections and can drive directly small AC electrical loads.
 
-** Previous KMTronic DINo **
+**Previous KMTronic DINo**
 
 A previous release has been produced by KMTronics, it has worst power supply regulator circuit and is based on Microchip ENC28J60 and so bigger RAM usage. This board is still supported in Souliss for Ethernet only (RS485 isn't supported) use.
 
