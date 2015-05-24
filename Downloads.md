@@ -20,7 +20,8 @@ You can download the library via [Google Drive folder](https://drive.google.com/
 
 *Description* | *Name* | *Link*
 ---|---|---
-Actual stable release | Souliss v7.0.3 | [Download](https://drive.google.com/folderview?id=0BzyjHRwlzov4SmFkUXNNcFJ0LTg&usp=sharing#list)
+Stable release | Souliss v7.0.3 | [Download](https://drive.google.com/folderview?id=0BzyjHRwlzov4SmFkUXNNcFJ0LTg&usp=sharing#list)
+Latest release (may be unstable) | Souliss friariello | [Download](https://github.com/souliss/souliss/archive/friariello.zip)
 Older release | Souliss Alpha | [Download](https://drive.google.com/folderview?id=0BzyjHRwlzov4SHFmVm9lTmhPVUU&usp=sharing#list)
 
 Please refer to the [hardware supported board](Supported Hardware Platform) or ask on the [Community](Community) for more details. Once downloaded, a starting point if you are a beginner is [the first upload guide](Your First Upload) and the [getting started guide](GettingStartedwithSouliss).
