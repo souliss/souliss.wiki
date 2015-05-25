@@ -124,8 +124,8 @@ void setup()
     SetAsGateway(myvNet_address);     // Set this node as gateway for SoulissApp  
    
     // Set the typical logic to handle the lights
-    SetT11(LIGHT1_NODE1);
-    SetT11(LIGHT2_NODE1);
+    Set_T11(LIGHT1_NODE1);
+    Set_T11(LIGHT2_NODE1);
 	
     // Define inputs, outputs pins
     pinMode(2, INPUT);                // Hardware pulldown required
@@ -147,10 +147,10 @@ void loop()
         // Read every 510ms the input state and send it to the other board  
         FAST_510ms() {
            // Use Pin2 as ON/OFF command
-           DigIn(2, Souliss_T1n_ToogleCmd, LIGHT1_NODE1);	
+           DigIn(2, Souliss_T1n_ToggleCmd, LIGHT1_NODE1);	
 			
            // Use Pin3 as ON/OFF command
-           DigIn(3, Souliss_T1n_ToogleCmd, LIGHT2_NODE1);		
+           DigIn(3, Souliss_T1n_ToggleCmd, LIGHT2_NODE1);		
 			
            // Execute the logic
            Logic_T11(LIGHT1_NODE1);
