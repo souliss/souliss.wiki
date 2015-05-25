@@ -40,7 +40,7 @@ From the Arduino website (http://www.arduino.cc/) you can get the starting guide
 
 The *framework* source code is available from the [Library Manager](http://www.arduino.cc/en/guide/libraries), follow the guide on the Arduino website, just search **souliss** in the Library Manager and install the latest available release.
 
-You can also install manually the library, from the [download](Download) page use the *zip* file and import into the Arduino IDE.
+You can also install manually the library, from the [download](Downloads) page use the *zip* file and import into the Arduino IDE.
 
 Once installed you have can see under **File -> Example-> Souliss** a list of examples, each one has a small description on the top. Have care, the examples include yet the configuration of a specific board and transceiver type. You can easily use the same example over different board or transceiver, changing the configuration files.
 
