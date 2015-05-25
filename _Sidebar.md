@@ -18,7 +18,7 @@
   * [Range Extender](example Radio range extender)
   * [Analog Values](Analog Values)
   * [openHAB Example](openHAB Example)
-* [Hardware](Supported Hardware Platform)
+* [Boards](Supported Hardware Platform)
 * [User Interfaces](User Interfaces)
 * [Interfaces](Interfaces)
   * [HTTP/XML](XML Interface)
