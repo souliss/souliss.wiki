@@ -26,7 +26,7 @@ Drivers for listed **network transceiver** are provided in the framework
 * Microchip MRF24WB0MA (WiFi) up to firmware release 0x120C
 * Atmel AVR USART
 * Ciseco XRF 900 MHz Radio (through USART)
-* Maxim RS485 (through USART)
+* Any differential RS485 transceiver (through USART)
 * HopeRF RFM69HW (Wireless 800-900 MHz)
 
 ## Additional Atmel ATmega AVR Microcontroller
@@ -44,4 +44,4 @@ The ESP8266 is a SoC that include a microcontroller and a WiFi radio, board base
 Drivers for listed **network transceiver** are provided in the framework 
 
 * ESP8266 embedded WiFi radio
-* Maxim RS485 (through USART)
+* Any differential RS485 transceiver (through USART)
