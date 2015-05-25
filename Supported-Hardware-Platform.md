@@ -90,11 +90,3 @@ A set of products based on ESP8266 are also supported in Souliss, for those no s
 
 * ESP8266-EVB
 * MOD-WIFI-ESP8266-DEV
-
-## AirQ Network Boards
-
-These boards communicate over a 433 MHz channel using a closed-source protocol that can be accessed using the AirQ ShielD. The AirQ boards are seen as I/O peripherals over the board, using their library you can access inputs and outputs easily.
-
-Test was performed for boards running the sNET stack in release 1, but new ones are expected to work fine.
-
-AirQ boards has CE marks.
