@@ -62,9 +62,21 @@ Generally boards based on AVR microcontroller listed [here](Supported Hardware) 
 
 Refer to [transceiver connection and configuration details](Transceiver Connection) page for details on how wire the supported transceiver and how change the configuration option.
 
+## Expressif ESP8266 based boards
+
+A set of ESP8266 based boards is available from several manufacturer (the main is Expressif) and all can be used with Souliss running directly on the module, this is based on porting of Arduino cores for this SoC. The use of ESP8266 is supported for WiFi and USART-based communication.
+
+Using a 3V3 RS485 transceiver connected to the USART the ESP8266 became a WiFi to RS485 bridge with full Souliss features.
+
 ## Olimex Boards
 
-Runs over Atmel ATmega328P and ATmega32U4 is 16 MHz configuration and are directly compatible with the relevant Arduino Duemilanove and Leonardo, it can be expanded with transceiver and I/O boards using the UEXT connector, driver for the following are included:
+Olimex has several products based on AVRs with Arduino bootloader that can be used with Souliss as listed below,
+
+* Olimexino-328  (Arduino Duemilanove compatible)
+* Olimexino-32U4 (Arduino Leonardo compatible)
+* AVR T-32U4         (Arduino Leonardo compatible)
+
+Those board has UEXT connector and can be expanded with following modules,
 
 * Olimex MOD-ENC28J60
 * Olimex MOD-WIFI
@@ -73,6 +85,11 @@ Runs over Atmel ATmega328P and ATmega32U4 is 16 MHz configuration and are direct
 * Olimex MOD-RGB 
 
 Refer to the wiki's [Olimex Support](Olimex Support) page for further details.
+
+A set of products based on ESP8266 are also supported in Souliss, for those no support of UEXT extension is actually available.
+
+* ESP8266-EVB
+* MOD-WIFI-ESP8266-DEV
 
 ## AirQ Network Boards
 
