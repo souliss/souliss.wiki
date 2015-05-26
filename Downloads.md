@@ -5,7 +5,6 @@ Here you can download directly the following parts of the Souliss project
 * Souliss framework
 * SoulissApp for Android
 * Souliss binding for openHAB
-* ZozOT cloud Android application
 * NodoSouliss, automatic sketch generator
 
 ## Souliss, networking framework
@@ -47,12 +46,6 @@ The binaries are distributed togheter with openHAB v.1.7 or greater or directly 
 ---|---|---
 Stable release | Bundled with openHAB v.1.7 | Not yet available
 All other release | Available as binaries  | [Download Binaries](https://drive.google.com/folderview?id=0BzyjHRwlzov4dmxZb3ozaWNzOVE&usp=sharing#list)
-
-## ZozOT for Android ##
-
-The ZozOT are Android application available as installation files (APK) that links SoulissApp data to cloud services like Xively and Emoncms. You need to enable Zozzariello webserver on SoulissApp to have ZozOT application able to post your data to the cloud.
-
-You can download ZozOT APK installation files for Android [here](https://drive.google.com/folderview?id=0BzyjHRwlzov4N2ZMUjlUSkJpV28&usp=sharing#list).
 
 # Tools #
 
