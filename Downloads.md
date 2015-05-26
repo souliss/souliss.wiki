@@ -57,4 +57,4 @@ The Configuration Tools build sample configuration code for Souliss, refer to th
 
 *Tool Description* | *Name* | *Compatibility* | *Link*
 ---|---|---|---
-Automatic sketch generator | NodoSouliss | Souliss v7 | Not yet available
+Automatic sketch generator | NodoSouliss | Souliss v7 | [Download](https://drive.google.com/a/souliss.net/folderview?id=0BzyjHRwlzov4OHpxdGRjSzlULTA&usp=drive_web#list)
