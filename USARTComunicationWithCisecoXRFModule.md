@@ -21,8 +21,8 @@ As example consider to define the following addresses
 The address are in two different subnets the 0x00nn for Ethernet and 0xCEnn for USART. The address specified in the gateway will looks like:
 
 ```C
-Souliss_SetAddress(eth_address, ..., ...);		
-Souliss_SetAddress(usart_address, ..., ...);
+SetAddress(eth_address, ..., ...);		
+SetAddress(usart_address, ..., ...);
 ```
 
 The framework is programmed to use the USART as common interface between the two nodes. Using an USART to Wireless module (not only the Ciseco ones) nodes will go wirelessly without any additional action
@@ -55,7 +55,7 @@ You may need breadboards, some wires and USB cables. Be sure to use 3.3V power s
 Connect in the same way both Arduino, and then connect the Led on Pin 10 on Peer (Arduino Uno) through the resistor.
 The pin header on XRF is similar the one on Xbee, so the pin have a distance of 2mm between them. Breadboard have a distance of 2,54mm between the pin, so you may need an adapter. You can use a Xbee adapter like this:
 
-![]https://raw.githubusercontent.com/souliss/wiki-images/master/examples/ciseco_radio2.jpg)
+![](https://raw.githubusercontent.com/souliss/wiki-images/master/examples/ciseco_radio2.jpg)
 
 There are basically 2 version of this adapter, active and passive. *Active* usually have on board the 3,3 Volt Regulator and Level Shifter and some led di show activity, so you can power this with 5 Volt. *Passive* usually is a simple connection between RF Module and a Pin Header that fit on a breadboard, so you may need an external 3,3 volt adapter.
 
