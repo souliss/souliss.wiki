@@ -106,7 +106,7 @@ slot        | Is the slot where your Typical is located, this is defined in the 
 			
 
 			
-```
+```java
 Switch LuceSogg	"LuceSogg" (GF_Soggiorno, TechnicView_Node0) {souliss="T11:0:6", autoupdate=false}
 Number Temperature_GF_Soggiorno "Temperatura Soggiorno [%.1f °C]"	<temperature> (temperature, GF_Temperature, TechnicView_Node0) {souliss="T52:0:0", autoupdate=false}
 Number Umidita_GF_Soggiorno "Umidità Soggiorno [%.1f %%]"	<temperature> (temperature, GF_Temperature, TechnicView_Node0) {souliss="T53:0:2", autoupdate=false}
@@ -151,7 +151,8 @@ String TIMESTAMP_Nodo1_GF_Servizio "Timestamp Nodo 1 [%1$td.%1$tm.%1$tY %1$tk:%1
 
 ### Download Binding Java Binary File 
 
-The binding is a Java plugin that you should place in *.\openhab\addons* folder. Is actually available only from our [Download](Download) page.
+The binding is a Java plugin that you should place in *.\openhab\addons* folder. 
+Is available in the [openHAB bindings](https://github.com/openhab/openhab/wiki/Souliss-Arduino-based-SmartHome-Binding) or from our [Download](Download) page.
 
 ### Restart openHAB 
 
