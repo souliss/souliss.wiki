@@ -44,7 +44,7 @@ The binaries are distributed togheter with openHAB v.1.7 or greater or directly 
 
 *Description* | *Name* | *Link* 
 ---|---|---
-Stable release | Bundled with openHAB v.1.7 | Not yet available
+Stable release | Bundled with openHAB | [Download](http://www.openhab.org/downloads.html)
 All other release | Available as binaries  | [Download Binaries](https://drive.google.com/folderview?id=0BzyjHRwlzov4dmxZb3ozaWNzOVE&usp=sharing#list)
 
 # Tools #
