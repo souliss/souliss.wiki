@@ -29,7 +29,7 @@ The [Arduino IDE](http://www.arduino.cc/downloads) is a tool to write, compile a
 
 Consider that the Arduino IDE is shipped by default with support for some ATmega microcontrollers and others based on the official Arduino products, however some boards may require you to install additional cores to support specific microcontrollers (like Moteino boards and ESP8266 ones).
 
-Please refer to the [supported hardware](Supported Hardware) section for details on required cores for the microcontroller used in Souliss.
+Please refer to the [supported microcontrollers](Supported Hardware) section for details on required cores for the microcontroller used in Souliss.
 
 ## Step 3 : Verify the Blink example ##
 
