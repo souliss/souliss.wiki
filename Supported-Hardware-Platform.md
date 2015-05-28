@@ -38,7 +38,7 @@ The Moteino are wireless board in a small shape, Souliss contains drivers only f
 * Moteino USB
 * Moteino Mega
 
-In order to use Moteino, you have to install the relevant [cores](https://github.com/LowPowerLab/Moteino/tree/master/MEGA/Core).
+In order to use Moteino, you have to install the relevant [cores](Supported Hardware).
 
 You can bridge it to Ethernet using a shield with Wiznet W5100/W5200/W5500 or a Microchip ENC28J60. Refer to [transceiver connection and configuration details](Transceiver Connection) page for details on how wire the supported transceiver and how change the configuration option.
 
@@ -67,6 +67,8 @@ Refer to [transceiver connection and configuration details](Transceiver Connecti
 A set of ESP8266 based boards is available from several manufacturer (the main is Expressif) and all can be used with Souliss running directly on the module, this is based on porting of Arduino cores for this SoC. The use of ESP8266 is supported for WiFi and USART-based communication.
 
 Using a 3V3 RS485 transceiver connected to the USART the ESP8266 became a WiFi to RS485 bridge with full Souliss features.
+
+In order to use ESP8266, you have to install the relevant [cores](Supported Hardware).
 
 ## Olimex Boards
 
