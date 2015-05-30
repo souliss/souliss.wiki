@@ -2,7 +2,7 @@
 
 The below table reports the connection for the [supported transceivers](Supported Hardware), you need this details if you are manually wiring the transceiver on your host microcontroller.
 
-# Wiznet W5100 / W5200 / W5500
+## Wiznet W5100 / W5200 / W5500
 
 The Wiznet W5100 (or W5200 / W5500) is an Ethernet transceiver generally used in the Arduino Ethernet Shield and Arduino Ethernet, if you have a module to wire manually use the following connection:
 
@@ -12,7 +12,7 @@ The Wiznet W5100 (or W5200 / W5500) is an Ethernet transceiver generally used in
 
 Each microcontroller use different pin for SPI, refer to [Arduino SPI](http://www.arduino.cc/en/Reference/SPI) for details.
 
-# Microchip ENC28J60
+## Microchip ENC28J60
 
 The Microchip ENC28J60 is an Ethernet transceiver generally used in unofficial Arduino Ethernet Shield, if you have a module to wire manually use the following connection:
 
@@ -22,7 +22,7 @@ The Microchip ENC28J60 is an Ethernet transceiver generally used in unofficial A
 
 Each microcontroller use different pin for SPI, refer to [Arduino SPI](http://www.arduino.cc/en/Reference/SPI) for details.
 
-# Nordic nRF24L01 and nRF24L01+
+## Nordic nRF24L01 and nRF24L01+
 
 The Nordic nRF24L01 and nRF24L01+ are wireless 2.4 GHz transceiver available as dedicated module that need to be manually wired to the host microcontroller. It use SPI as communication protocol, the drivers used by default the Hardware SPI or as option the Software SPI.
 
@@ -51,7 +51,7 @@ setup()
 
 You need to specify the MISO, MOSI and SPI pin that Software SPI will use, the CS and EN pins remains the 8 and 7.
 
-# HopeRF RFM69HW
+## HopeRF RFM69HW
 
 The HopeRF RFM69HW is a wireless 900 MHz transceiver used in Moteino boards and available as external radio, if you have a module to wire manually use the following connection:
 
@@ -72,15 +72,19 @@ The drivers for RFM69HW use the default SS pins, if you are using an Ethernet tr
 | ATmega328 | ENC28J60 | SPI | 7 | 
 | ATmega1284 | ENC28J60 | SPI | 49 |
 
-# USART (RS485)
+## USART (RS485)
 
 The microcontroller has an embed USART that can be used for direct communication or via an RS485 transceiver, this vNet driver is based on the default Serial library from the Arduino cores. Some microntrollers has multiple USART peripherals, you can define use any of the available for the communication via USART. 
 
-| Microcontroller | USART | Pins |
+| Microcontroller | USART | Pins (RX, TX) |
 | --- | --- | --- |
 | ATmega328 | Serial | 0, 1 |
-| ATmega32U4 | Serial 1 | 0, 1 |
-| ATmega3260 | Serial, Serial1, | |
+| ATmega32U4 | Serial1 | 0, 1 |
+| ATmega2560 | Serial, | 0, 1 |
+| ATmega2560 | Serial1, | 19, 18 |
+| ATmega2560 | Serial2, | 17, 16 |
+| ATmega2560 | Serial3, | 15, 14 |
+
 
 Define the USART to include in the configuration option at top of the sketch (before  ```#include "Souliss.h"```)
 ```
