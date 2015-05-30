@@ -87,7 +87,7 @@ The microcontroller has an embed USART that can be used for direct communication
 
 
 Define the USART to include in the configuration option at top of the sketch (before  ```#include "Souliss.h"```)
-```
+```C
 #define USARTDRIVER_INSKETCH
 #define	USARTDRIVER	Serial	// or any other USART to use
 ``` 
