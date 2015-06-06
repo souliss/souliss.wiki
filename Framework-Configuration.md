@@ -30,7 +30,7 @@ The following files are located in the `/conf` folder and are used to specify a 
 
 | File Name | Description |
 |-----|-----|
-| DynamicAddressing.h | Enable the dynamic addressing |
+| DynamicAddressing.h | Enable the dynamic addressing ([details](Addressing)|
 | ethENC28J60.h | Use the Ethernet transceiver Microchip ENC28J60 |
 | ethW5100.h | Use the Ethernet transceiver Wiznet W5100 |
 | ethW5200.h | Use the Ethernet transceiver Wiznet W5200 |
@@ -38,7 +38,8 @@ The following files are located in the `/conf` folder and are used to specify a 
 | Gateway.h | Set the node as [Gateway](Gateway) |
 | Gateway_wLastin.h | Set the node as [Gateway](Gateway) with Last In persistence | 
 | Gateway_wPersistence.h | Set the node as [Gateway](Gateway) with full persistence | 
-| HTTPinterface.h | Enable HTTP Interface |
+| HTTPinterface.h | Enable HTTP Interface | 
+| IPBroadcast.h | Enable the IP Broadcast communication ([details](Addressing) |
 | ModbusRTU.h | Enable Modbus RTU Interface |
 | ModbusTCP.h | Enable Modbus TCP Interface |
 | nRF24L01.h | Use the nRF24L01(+) 2.4 GHz radio |
@@ -65,6 +66,7 @@ The following files are located in the `/bconf` folder and are used to specify a
 | DINo_v2.h | Arduino Leonardo (compatible) with relay, Wiznet W5200 Ethernet transceiver |
 | DINo_v2_EthernetBridge_RS485.h  | Arduino Leonardo (compatible) with relay, Wiznet W5200 Ethernet transceiver and RS485 |
 | DINo_v2_RS485.h | Arduino Leonardo (compatible) with relay and RS485 |
+| MCU_ESP8266.h | Expressif ESP8266 WiFi SoC |
 | Moteino.h | Arduino compatible with MRF69 900 MHz radio |
 | OlimexAVRT32U4.h | Arduino Leonardo (compatible) with special pinout and UEXT |
 | Olimexino328.h | Arduino Duemilanove (compatible) with special pinout and UEXT |
