@@ -4,7 +4,7 @@ The Modbus [interface](Interfaces) give access to data into the Souliss network 
 
 ## Application Programming Interface ##
 
-Once added the ```#include "conf/ModbusTCP-h"``` (or ModbusRTU.h), you need to add the Init and Interface API to your sketch
+Once added the ```#include "conf/ModbusTCP.h"``` (or ModbusRTU.h), you need to add the Init and Interface API to your sketch
 
 In the setup() after the Set of the typical logic used in the sketch
 
