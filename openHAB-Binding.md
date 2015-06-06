@@ -152,7 +152,7 @@ String TIMESTAMP_Nodo1_GF_Servizio "Timestamp Nodo 1 [%1$td.%1$tm.%1$tY %1$tk:%1
 ### Download Binding Java Binary File 
 
 The binding is a Java plugin that you should place in *.\openhab\addons* folder. 
-Is available in the [openHAB bindings](https://github.com/openhab/openhab/wiki/Souliss-Arduino-based-SmartHome-Binding) or from our [Download](Download) page.
+Is available in the [openHAB bindings](https://github.com/openhab/openhab/wiki/Souliss-Arduino-based-SmartHome-Binding), latest revision of the binding may not yet be avaiable in openHAB, in case download it directly from  our [Download](Download) page.
 
 ### Restart openHAB 
 
@@ -164,3 +164,7 @@ http://openHAB_IP_ADDRESS:8080/openhab.app?sitemap=YOUR_SITEMAP_NAME
 ```
 
 If the browser is located on the same machine where you are running the openHAB runtime, you can use ```127.0.0.1``` as openHAB_IP_ADDRESS.
+
+### Known Issues
+
+The latest release of the binding (included in openHAB 1.7) use the ```execute()``` method instead of *threads* to handle the background communication with the Souliss network, this method doesn't restart automatically after a change in the ```item``` or ```sitemap``` files. You need to restart manually openHAB to get it back working.
