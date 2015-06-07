@@ -10,11 +10,10 @@ The code is shared through Git, a distributed version control system and you can
 
 | Repository | |
 |---|---|
-| Souliss for AVRs | [Souliss Git](https://github.com/souliss/souliss) |
+| Souliss for Arduino | [Souliss Git](https://github.com/souliss/souliss) |
 | SoulissApp for Android | [SoulissApp Git](https://github.com/souliss/soulissapp) |
 | Souliss binding for openHAB |[openHAB Binding Git](https://github.com/souliss/bindingopenhab) |
 | Souliss Wiki | [Wiki Git](https://github.com/souliss/souliss.wiki.git) |
-| ZotOt for Android | [ZozOt Git](https://github.com/souliss/zozot) |
 
 If you want to get notification for changes to the source code subscribe the [Git Tracking Mailing List](https://groups.google.com/forum/?fromgroups#!forum/souliss-gittrack)
 
