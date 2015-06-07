@@ -21,3 +21,13 @@ The bind between address and physical communication media is generally unusual a
 ## vNet Drivers
 
 The **drivers** are piece of code that handle the vNet communication over a specific physical communication media and relevant transceiver, adding a new one is just a matter of adding a driver and the relevant option to load the code at compile time. The vNet frame is encapsulated into an underlying frame.
+
+## vNet over UDP/IPv4
+
+One of the underlying transportation protocol used for vNet is UDP/IPv4, the nodes always listed on UDP port 230 and the vNet frame is included into the UDP payload with an additional byte for the whole length as per below example
+
+| **Length+1 (1 byte)** | **Length (1 byte)** | **Port (1 byte)** | **Final Destination Address (2 byte)** | **Original Destination Address (2 byte)** | **Payload (Length - 6 bytes)** |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+|  0x0C | 0x0B | 0x17 | 0x11, 0x00 | 0x12, 0x00 | 0x05, 0x6D, 0x02, 0xCB, 0x08 |
+
+The source IP port is used only in case of User Mode (source address between 0x0101 and 0x64FE) and the reply frame is send back to the used source port, otherwise the port 230 is used. The port used for the MaCaco protocol over vNet is 0x17.
