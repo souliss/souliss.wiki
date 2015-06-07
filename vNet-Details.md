@@ -5,7 +5,9 @@ vNet is the trasportation protocol used in Souliss, is used to bridge and route 
 ## Frame Structure
 
 Frames in the vNet network are composed of six byte of header and a variable payload for a frame length, max frame length depends on implementation.
+
 | **Length (1 byte)** | ** Port (1 byte)** | **Final Destination Address (2 byte) ** | ** Original Destination Address (2 byte) ** | ** Payload (Length - 6 bytes) ** |
+| :---: | :---: | :---: | :---: | :---: |
 
 The header on the top together with the payload is what is parsed from the vNet layer, this is passed to the media driver that include additional information and encapsulate the vNet frame into the final communication frame.
 
