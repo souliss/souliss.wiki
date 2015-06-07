@@ -13,34 +13,38 @@
   * [inSketch Conf Mode](inSketch)
   * [Souliss API](SoulissAPI) 
   * [Predefined Logics (Typicals)](Typicals)
+  * [Update Paths](Update Paths) 
 * Examples  
   * [Examples](Examples) 
   * [Range Extender](example Radio range extender)
   * [Analog Values](Analog Values)
   * [openHAB Example](openHAB Example)
-* [Boards](Supported Hardware Platform)
+* Boards
+  * [Boards](Supported Hardware Platform)
+  * [Micro and Transceiver](Supported Hardware)
+  * [Connections](Transceiver Connection)
 * [User Interfaces](User Interfaces)
 * [Interfaces](Interfaces)
   * [HTTP/XML](XML Interface)
   * [openHAB Binding](openHAB Binding)
   * [Modbus TCP/IP and RTU](InteractModbus)
   * [Interact HTTP](InteractHTTP)
-* Cloud
-  * [ZozOt OpenEnergyMonitor](ZozOt OpenEnergyMonitor)
 * Hacks
   * [Souliss and RCSwitch](Use RCSwitch)
   * [Remote RC Switches](Distributed RC Switches)
   * [Wireless with Ciseco XRF Modules](USARTComunicationWithCisecoXRFModule)
 * Advanced
   * [Data Structure](Data Structure)
+  * [MaCaco Protocol](MaCaco Light-Data Protocol) 
+  * [vNet Protocol](vNet Details)
   * [Network Architectures](Supported Network Architecture) 
+* Troubleshoot 
   * [Data Sniffing](Data Sniffing)
-  * [Update Paths](Update Paths) 
   * [Troubleshoot Souliss](TroubleShootSouliss)
   * [Troubleshoot SoulissApp](TroubleShootSoulissApp)
-  * [Build SoulissApp](Build SoulissApp)
 * Source Code
  * [Source Code](Source Code)
+ * [Build SoulissApp](Build SoulissApp)
  * [Contribute](Contribute)
  * [Use Git](Use Git)
 * [Downloads](Downloads)
