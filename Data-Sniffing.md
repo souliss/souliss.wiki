@@ -31,7 +31,7 @@ Additionally some switches (not the one designed for home using) allow data mirr
 
 The data stream uses *port 230* (and 23000 as Android listening) over UDP frames, a filter by UDP and port lets identify the stream. The source and destination ports may be masqueraded if data goes through a NAT, based on the sniffing point.
 
-## Snifing directly the Android traffic
+## Sniffing directly the Android traffic
 
 The procedure explained before basically put a Personal Computer acting as bridge to the wireless network for your Souliss Gateway board. The traffic to your board is then available in the wireshark capture, but as alternative you can directly sniff traffic on your Android device.
 
