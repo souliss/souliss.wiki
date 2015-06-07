@@ -341,3 +341,136 @@ Data Answer :
 | **Payload (byte 5)** | **Payload (byte 6)** | **Payload (byte 7)** | **Payload (byte 8)** | **Payload (byte 9)| 
 |0x0A | 0xA0 | 0xAA| 0xA0 | 0xAA |
 
+### Discover a Gateway node
+
+This functional code is broadcasted by an user interface to get the IP address of the Gateway in the network.
+
+Funcitonal Codes :
+
+* 0x28  // Discover a gateway node request (broadcast) 
+* 0x38  // Discover a gateway node answer (broadcast)
+
+Discover a Gateway:
+
+| **Functional Code (1 byte)** | **Put in (2 bytes)** | **Start Offset (1 byte)** | **Number Of (1 byte)**|
+| :---: | :---: | :---: | :---: |
+| 0x28 | 0x0000 | 0x00 | 0x00 |
+
+Answer from the Gateway:
+
+| **Functional Code (1 byte)** | **Put in (2 bytes)** | **Start Offset (1 byte)** | **Number Of (1 byte)**|
+| :---: | :---: | :---: | :---: |
+| 0x38 | 0x0000 | 0x00 | 0x04| 
+| **Payload (byte 0)** | **Payload (byte 1)** | **Payload (byte 2)** | **Payload (byte 3)** | **Payload (byte 4)| |0xC0 | 0xA8 | 0x01 | 0x11 | - |
+
+
+## Dynamic Network Configuration
+
+In the MaCaco protocol a set of functional codes dedicated to the dynamic configuration of the network are included, these are used only in case of [dynamic configuration](Addressing).
+
+## Dynamic Subnet and Address
+
+Nodes that hasn't a static address hard-coded can request a free address to the Gateway or SuperNodes, the process is in two step and the node should request first a subnet and then an address in the assigned subnet
+
+Functional codes:
+
+* 0x29 // Dynamic addressing request (broadcast)
+* 0x39 // Dynamic addressing answer (broadcast)
+* 0x2A // Subnet request (broadcast)
+* 0x3A // Subnet answer (broadcast)
+
+Subnet request :
+
+| **Functional Code (1 byte)** | **Put in (2 bytes)** | **Start Offset (1 byte)** | **Number Of (1 byte)**|
+| :---: | :---: | :---: | :---: |
+| 0x2A | 0xABCD | 0x02 | 0x00 |
+
+In this case the **Put in** is used as identifier of the request, if multiple nodes are requesting an address they should use different identifiers. The **Start Offset** refer the [media number](Supported Network Architectures) for the requested address
+
+Subnet answer :
+
+| **Functional Code (1 byte)** | **Put in (2 bytes)** | **Start Offset (1 byte)** | **Number Of (1 byte)**|
+| :---: | :---: | :---: | :---: |
+| 0x3A | 0xABCD | 0x00 | 0x02| 
+| **Payload (byte 0)** | **Payload (byte 1)** | **Payload (byte 2)** | **Payload (byte 3)** | **Payload (byte 4)| |0x00 | 0x65 | - | - | - |
+
+The answer contains the subnet (0x6500)in little endian format. The request and the answer are both non-rebroadcastable, so will not span in the network and will only reach the first available SuperNode.
+
+Address request :
+
+| **Functional Code (1 byte)** | **Put in (2 bytes)** | **Start Offset (1 byte)** | **Number Of (1 byte)**|
+| :---: | :---: | :---: | :---: |
+| 0x29 | 0xABCD | 0x02 | 0x65 |
+
+The address request contains the received subnet (0x65) and is sent as broadcast because only the Gateway answer to address request. The subnet is always assumed 0xFF00.
+
+Address answer : 
+
+| **Functional Code (1 byte)** | **Put in (2 bytes)** | **Start Offset (1 byte)** | **Number Of (1 byte)**|
+| :---: | :---: | :---: | :---: |
+| 0x39 | 0xABCD | 0x00 | 0x02| 
+| **Payload (byte 0)** | **Payload (byte 1)** | **Payload (byte 2)** | **Payload (byte 3)** | **Payload (byte 4)| |0x02 | 0x65 | - | - | - |
+
+
+## Join a network
+
+A node can declare itself in the network and so be associated to the gateway, this is done with a broadcast frame.
+
+Functional codes :
+
+* 0x2B // Join a network gateway (broadcast)
+* 0x2C // Join a network gateway and request a subscription reset (broadcast)
+
+| **Functional Code (1 byte)** | **Put in (2 bytes)** | **Start Offset (1 byte)** | **Number Of (1 byte)**|
+| :---: | :---: | :---: | :---: |
+| 0x2B or 0x2C | 0x0000 | 0x00 | 0x00 |
+
+The address from the underlying transportation layer is used (is not included in the frame) to add it into the nodes that compose the network, is a reset of subscription is requested, the gateway will subscribe back all nodes in the network.
+
+### Set IP Address and WiFi Parameters
+
+The Gateway (or Peers) that use IP as communication media can have the address set statically at runtime, together with other parameters, like the WiFi SSID and password.
+
+Funcitonal codes:
+
+* 0x2D  // Set IP Address, Subnet Mask and IP Gateway, define the node as Gateway/Peer for the network.
+* 0x2E  // Set the WiFi SSID 
+* 0x2F  // Set the WiFi Password 
+
+Set IP Address and Gateway mode :
+
+| **Functional Code (1 byte)** | **Put in (2 bytes)** | **Start Offset (1 byte)** | **Number Of (1 byte)**|
+| :---: | :---: | :---: | :---: |
+| 0x2D | 0x0000 | 0x01 | 0x0B| 
+| **Payload (byte 0)** | **Payload (byte 1)** | **Payload (byte 2)** | **Payload (byte 3)** | **Payload (byte 4)| 
+|0xC0 | 0xA8 | 0x01| 0x11 | 0xFF |
+| **Payload (byte 5)** | **Payload (byte 6)** | **Payload (byte 7)** | **Payload (byte 8)** | **Payload (byte 9)| 
+|0xFF | 0xFF | 0x00| 0xC0 | 0xA8 |
+| **Payload (byte 10)** | **Payload (byte 11)** | **Payload (byte 12)** | **Payload (byte 13)** | **Payload (byte 14)| 
+|0x01 | 0x01 | - | - | - |
+
+This example set the node as 192.168.1.17 as IP address with 255.255.255.0 subnet mask and 192.168.1.1 as IP Gateway (your router), the node will be also a Gateway for the Souliss network because **Start Offset** is set as 1, otherwise will run it as Peer.
+
+Set the WiFi SSID :
+
+| **Functional Code (1 byte)** | **Put in (2 bytes)** | **Start Offset (1 byte)** | **Number Of (1 byte)**|
+| :---: | :---: | :---: | :---: |
+| 0x2E | 0x0000 | 0x00 | 0x07| 
+| **Payload (byte 0)** | **Payload (byte 1)** | **Payload (byte 2)** | **Payload (byte 3)** | **Payload (byte 4)| 
+|0x73 | 0x6F | 0x75 | 0x6C | 0x69 |
+| **Payload (byte 5)** | **Payload (byte 6)** | **Payload (byte 7)** | **Payload (byte 8)** | **Payload (byte 9)| 
+|0x73 | 0x73 | - | - | - |
+
+This example set the WiFi SSID as "souliss"
+
+Set the WiFi Password :
+
+| **Functional Code (1 byte)** | **Put in (2 bytes)** | **Start Offset (1 byte)** | **Number Of (1 byte)**|
+| :---: | :---: | :---: | :---: |
+| 0x2F | 0x0000 | 0x00 | 0x07| 
+| **Payload (byte 0)** | **Payload (byte 1)** | **Payload (byte 2)** | **Payload (byte 3)** | **Payload (byte 4)| 
+|0x73 | 0x6F | 0x75 | 0x6C | 0x69 |
+| **Payload (byte 5)** | **Payload (byte 6)** | **Payload (byte 7)** | **Payload (byte 8)** | **Payload (byte 9)| 
+|0x73 | 0x73 | - | - | - |
+
+This example set the WiFi Password as "souliss"
