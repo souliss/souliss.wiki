@@ -17,7 +17,7 @@ This board has been largely used in Souliss installation, can be used in network
 
 **Previous KMTronic DINo**
 
-A previous release has been produced by KMTronics, it has worst power supply regulator circuit and is based on Microchip ENC28J60 and so bigger RAM usage. This board is still supported in Souliss for Ethernet only (RS485 isn't supported) use.
+A previous release has been produced by KMTronics, it has worst power supply regulator circuit and is based on Microchip ENC28J60 and so bigger RAM usage. This board is still supported in Souliss for Ethernet and RS485 usage, combined Ethernet+RS485 is possible but not directly supported due to excessive usage of RAM.
 
 ## Freaklabs Chibiduino
 
