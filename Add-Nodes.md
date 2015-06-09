@@ -51,3 +51,13 @@ void loop()
    }
 } 
 ```
+
+## Define a Peer Node
+
+The Peer node share the same code used for the gateway with the only differences listed below
+
+* The ```#include "conf/Gateway.h" is no longer required and shall be removed from the Peer sketch
+* The communication is processed using ```FAST_PeerComms()``` instead of  ```FAST_GatewayComms()```
+* The Peer nodes shall not be listed in the Peer itself, so ```SetAsGateway(...)``` and ```SetAsPeerNode(...)``` are not required
+
+In the [examples](Examples) there are several sketches for Gateway and Peer nodes that can be used as reference.
