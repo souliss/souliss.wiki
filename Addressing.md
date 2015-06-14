@@ -79,16 +79,14 @@ In order to enable the use of Media 3, include ```#include "conf/IPBroadcast.h"`
 As feature the automatic addressing is available, in this case the [Gateway](Gateway) node acts as addressing server, providing a subnet and an address to nodes. Values are then stored in the EEPROM and reused each time.
 This features works for all media and can be mixed in network that has also nodes with static vNet address assigned.
 
-To enable the dynamic addressing use ```#include "conf/DynamicAddressing.h"``` configuration option, then
-
-On the [Gateway](Gateway) node use ```SetAddressingServer();``` and assign an IP address if required, on the peer node that need to get an address
+To enable the dynamic addressing use ```#include "conf/DynamicAddressing.h"``` configuration option and ```#include "EEPROM.h"```, then on the [Gateway](Gateway) node use ```SetAddressingServer();``` and assign an IP address if required. On the peer node that need to get an address:
 
 ```C
 SetDynamicAddressing();
 GetAddress();
 ```
 
-For some devices the Dynamic Addressing option maybe not available or can be the only usable option, refer to the detail page of the transceiver for further information.
+Is mandatory to run the [erase](https://github.com/souliss/souliss/tree/friariello/examples/zeroconf/erase_ZeroConf) sketch before load your one, this ensure that the EEPROM is free from old data.
 
 ### An example of nodes with multiple address
 
