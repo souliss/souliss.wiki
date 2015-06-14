@@ -49,3 +49,15 @@ Before compile you need to activate the USART at a given baudrate, if you are us
 (vNet)<OUT><DADDR><|0x6512><|0xB|0x17|0x6512|0x6511>
 (vNet)<IN><|0x13|0x17|0x6511|0x6512|0x15|0x59|0x3|0xCB|0x8|0x0|0x0|0x0|0x0|0x0|0x0|0x0|0x0> 
 ```
+
+## Setup PuTty
+
+In order to keep all the required information, setup PuTty to copy all the logging output to a file. As firt step you need to specify the serial port where you Arduino board is connected to
+
+![](https://github.com/souliss/wiki-images/blob/master/logging/PuTty_logging1.png?raw=true)
+
+And then select in the Logging tab the following options, ensure to use a different name for each logging session.
+
+![](https://github.com/souliss/wiki-images/blob/master/logging/PuTty_logging2.png?raw=true)
+
+If you have to troubleshoot a communication problem, log all involved nodes at same time, this will give you as output a set of files that can be compared to understand the communication flow.
