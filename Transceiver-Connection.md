@@ -51,6 +51,9 @@ setup()
 
 You need to specify the MISO, MOSI and SPI pin that Software SPI will use, the CS and EN pins remains the 8 and 7.
 
+** Max frame cutout **
+The nRF24L01 radio has constrains on maximum frame lenght and this result into a cutout at 32 bytes of payload. Considering a 11 byte of header (5 for MaCaco and 6 for vNet) the result is that no more than 21 bytes of payload and so 21 *SLOTS* can be transferred.
+
 ## HopeRF RFM69HW
 
 The HopeRF RFM69HW is a wireless 900 MHz transceiver used in Moteino boards and available as external radio, if you have a module to wire manually use the following connection:
@@ -100,6 +103,9 @@ Special option are available in ```conf/usartUsrCfg.h``` as the baudrate, those 
 | USART_TXENPIN | The pin to use to active the transmission |
 | USART_COLLISION | Enable or disable the collision avoidance |
 | USART_CRCCHECK | Enable or disable the CRC check |
+
+** Max frame cutout **
+The USART has a cutout that is used to avoid a lack of performances of the Collision Avoidance build in the software driver, this result into a cutout at 36 bytes of payload. Considering a 11 byte of header (5 for MaCaco and 6 for vNet) the result is that no more than 25 bytes of payload and so 25 *SLOTS* can be transferred.
 
 **Broadcast transceiver**
 Any USART broadcast transceiver can be connected to the USART and used with this vNet driver, is required the broadcast behavior (all connected devices shall be able to listen), this driver has been tested with:
