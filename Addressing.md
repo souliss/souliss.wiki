@@ -118,7 +118,7 @@ void setup()
 On the Peer will looks like
 
 ```C
-#include "conf/DynamicAddressing.h"                             // Use dynamic address
+#include "conf/DynamicAddressing.h"         // Use dynamic address
 
 // Include framework code and libraries
 #include <SPI.h>
@@ -127,7 +127,7 @@ On the Peer will looks like
 
 void setup()
 {   
-    InitDINo();
+    Initialize();
     
     ...
 
