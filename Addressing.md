@@ -88,6 +88,58 @@ GetAddress();
 
 Is mandatory to run the [erase](https://github.com/souliss/souliss/tree/friariello/examples/zeroconf/erase_ZeroConf) sketch before load your one, this ensure that the EEPROM is free from old data.
 
+As result the Gateway will looks like
+```C
+// Configure the framework
+...
+
+#include "conf/DynamicAddressing.h"         // Use dynamic addresses
+
+// Include framework code and libraries
+#include <SPI.h>
+#include "Souliss.h"
+#include "EEPROM.h"
+
+void setup()
+{   
+    Initialize();
+
+    ...
+
+    // Set network parameters
+    Souliss_GetIPAddress();                         
+    SetAsGateway(myvNet_dhcp);                                                     
+
+    ...
+}
+
+```
+
+On the Peer will looks like
+
+```C
+#include "conf/DynamicAddressing.h"                             // Use dynamic address
+
+// Include framework code and libraries
+#include <SPI.h>
+#include <EEPROM.h>
+#include "Souliss.h"
+
+void setup()
+{   
+    InitDINo();
+    
+    ...
+
+    // This board request an address to the gateway at runtime, no need
+    // to configure any parameter here.
+    SetDynamicAddressing();
+    GetAddress();   
+    
+    ...
+} 
+```
+
 ### An example of nodes with multiple address
 
 The example below is referred to a node with both an Ethernet and a wireless RF interface,
