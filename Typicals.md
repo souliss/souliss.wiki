@@ -84,6 +84,7 @@ Souliss_T1n_GoodNight | 0xF1 | Output Feedback ON in GoodNight Mode|
 ### List of Input command and Output values for T2n Group
 
 **INPUT COMMANDS**
+
 | Name | Value | Description |
 |---|:---:|---|
 |Souliss_T2n_CloseCmd_SW | 0x01 | Close Command |
@@ -99,6 +100,7 @@ Souliss_T1n_GoodNight | 0xF1 | Output Feedback ON in GoodNight Mode|
 |Souliss_T2n_RstCmd | 0x00 | Reset Command |
 
 **OUTPUT VALUES**
+
 | Name | Value | Description |
 |---|:---:|---|
 |Souliss_T2n_LimSwitch_Close  | 0x08 | Close Feedback from Limit Switch |
