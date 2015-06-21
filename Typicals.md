@@ -89,8 +89,6 @@ Souliss_T1n_GoodNight | 0xF1 | Output Feedback ON in GoodNight Mode|
 |---|:---:|---|
 |Souliss_T2n_CloseCmd_SW | 0x01 | Close Command |
 |Souliss_T2n_OpenCmd_SW | 0x02 | Open Command|
-|Souliss_T2n_CloseCmd | Souliss_T2n_CloseCmd_SWClose Command (legacy) |
-|Souliss_T2n_OpenCmd | Souliss_T2n_OpenCmd_SW Open Command (legacy) |
 |Souliss_T2n_StopCmd | 0x04 | Stop Command |
 |Souliss_T2n_CloseCmd_Local | 0x12 | Close Command (only from local pushbutton) |
 |Souliss_T2n_OpenCmd_Local | 0x10 | Open Command (only from local pushbutton) |
