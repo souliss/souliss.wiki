@@ -22,7 +22,7 @@ The Typicals are grouped in 5 collection
 | T4n | Contains all Typicals from T41 to T4F. Is used for anti-theft and anti-intrusion integration |
 | T5n | Contains all Typicals from T51 to T5F. Is used for analog measurements |
 
-### Lights, Doors and Gates (T1n)
+## Lights, Doors and Gates (T1n)
 
 | Name | Description | Number of *SLOT* |
 |---|---|:---:|
@@ -30,11 +30,12 @@ The Typicals are grouped in 5 collection
 | T12 | Typical 12 : ON/OFF Digital Output with AUTO mode | 1 |
 | T13 | Typical 13 : Digital Input Value | 1 |
 | T14 | Typical 14 : Pulse Digital Output | 1 |
-| T15 | Typical 15 : RGB Light | 4 |
+| T15 | Typical 15 : RGB Light | 2 |
 | T16 | Typical 16 : RGB LED Strip | 4 |
 | T18 | Typical 18 : ON/OFF Digital Output (Step Relay) | 1 |
 | T19 | Typical 19 : Single Color LED Strip | 2 |
 | T1A | Typical 1A : Digital Input Pass Through | 1 |
+| T1B | Typical 1B : Position Constrained ON/OFF Digital Output | 1 |
 
 ### List of Input command and Output values for T1n Group
 
@@ -73,12 +74,40 @@ Souliss_T1n_AutoOnCoil | 0xF1 | Output Feedback ON in AUTO Mode|
 Souliss_T1n_AutoOffCoil | 0xF0 | Output Feedback OFF in AUTO Mode|
 Souliss_T1n_GoodNight | 0xF1 | Output Feedback ON in GoodNight Mode|
 
-### Motorized Garage Door and Curtains (T2n) ###
+## Motorized Garage Door and Curtains (T2n)
 
 | Name | Description | Number of *SLOT* |
 |---|---|:---:|
 | T21 | Typical 21 : Motorized devices with limit switches | 1 |
 | T22 | Typical 22 : Motorized devices with limit switches and middle position | 1 |
+
+### List of Input command and Output values for T2n Group
+
+**INPUT COMMANDS**
+| Name | Value | Description |
+|---|:---:|---|
+|Souliss_T2n_CloseCmd_SW | 0x01 | Close Command |
+|Souliss_T2n_OpenCmd_SW | 0x02 | Open Command|
+|Souliss_T2n_CloseCmd | Souliss_T2n_CloseCmd_SWClose Command (legacy) |
+|Souliss_T2n_OpenCmd | Souliss_T2n_OpenCmd_SW Open Command (legacy) |
+|Souliss_T2n_StopCmd | 0x04 | Stop Command |
+|Souliss_T2n_CloseCmd_Local | 0x12 | Close Command (only from local pushbutton) |
+|Souliss_T2n_OpenCmd_Local | 0x10 | Open Command (only from local pushbutton) |
+|Souliss_T2n_ToggleCmd  | 0x08 | Toggle Command |
+|Souliss_T2n_LimSwitch_Close  | 0x14 | Close Feedback from Limit Switch |
+|Souliss_T2n_LimSwitch_Open | 0x16 | Open Feedback from Limit Switch |
+|Souliss_T2n_RstCmd | 0x00 | Reset Command |
+
+**OUTPUT VALUES**
+| Name | Value | Description |
+|---|:---:|---|
+|Souliss_T2n_LimSwitch_Close  | 0x08 | Close Feedback from Limit Switch |
+|Souliss_T2n_LimSwitch_Open | 0x10 | Open Feedback from Limit Switch |
+|Souliss_T2n_NoLimSwitch| 0x20 | No Limit Switch |
+|Souliss_T2n_Coil_Close | 0x01 | Closing |
+|Souliss_T2n_Coil_Open | 0x02 | Opening |
+|Souliss_T2n_Coil_Stop | 0x03 | Stopped |
+|Souliss_T2n_Coil_Off | 0x00 | Start state that will become Souliss_T2n_Coil_Stop |
 
 ### Temperature Control (T3n) ###
 
