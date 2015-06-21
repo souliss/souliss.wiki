@@ -1,4 +1,4 @@
-# Introduction #
+# Introduction
 
 In Souliss the logics that drive your lights, curtains, LED, and others are pre-configured into so called Typicals. A Typical is a logic with a predefined set of inputs and outputs and a know behavior, are used to standardize the user interface and have a configuration-less behavior.
 
@@ -10,7 +10,7 @@ The node has a [data structure](Data Structure) build in *SLOT* and each *TYPICA
 
 Each *TYPICAL* has a predefined set of acceptable input commands and relevant outputs, this allow an easy interaction.
 
-## Group of Typicals ##
+## Group of Typicals 
 
 The Typicals are grouped in 5 collection
 
@@ -22,10 +22,10 @@ The Typicals are grouped in 5 collection
 | T4n | Contains all Typicals from T41 to T4F. Is used for anti-theft and anti-intrusion integration |
 | T5n | Contains all Typicals from T51 to T5F. Is used for analog measurements |
 
-### Lights, Doors and Gates (T1n) ###
+### Lights, Doors and Gates (T1n)
 
 | Name | Description | Number of *SLOT* |
-|---|---|---|
+|---|---|:---:|
 | T11 | Typical 11 : ON/OFF Digital Output with Timer Option | 1 |
 | T12 | Typical 12 : ON/OFF Digital Output with AUTO mode | 1 |
 | T13 | Typical 13 : Digital Input Value | 1 |
@@ -36,31 +36,68 @@ The Typicals are grouped in 5 collection
 | T19 | Typical 19 : Single Color LED Strip | 2 |
 | T1A | Typical 1A : Digital Input Pass Through | 1 |
 
+### List of Input command and Output values for T1n Group
+
+**INPUT COMMANDS**
+
+| Name | Value | Description |
+|---|:---:|---|
+|Souliss_T1n_ToggleCmd | 0x01 | Toggle Command |
+|Souliss_T1n_OnCmd | 0x02 | ON Command |
+|Souliss_T1n_OffCmd | 0x04 | OFF Command|
+|Souliss_T1n_AutoCmd | 0x08 | AUTO Mode Command|
+|Souliss_T1n_BrightUp | 0x10 | Increase Light|
+|Souliss_T1n_BrightDown | 0x20 | Decrease Light|
+|Souliss_T1n_Flash | 0x21 | Flash Light|
+|Souliss_T1n_Set | 0x22 | Set a state|
+|Souliss_T1n_OnFeedback | 0x23 | Report the actual state as ON|
+|Souliss_T1n_OffFeedback | 0x24 | Report the actual state as OFF|
+|Souliss_T1n_Timed | 0x30 | Timed ON|
+|Souliss_T1n_Timed_StdVal | 0x40 | Timed ON Standard Value|
+|Souliss_T1n_PositionOnCmd | 0x31 | Position constrained ON Command|
+|Souliss_T1n_RstCmd | 0x00 | Reset|
+
+**OUTPUT VALUES**
+
+| Name | Value | Description |
+|---|:---:|---|
+Souliss_T1n_AutoState | 0xF0 | AUTO Mode Feedback|
+Souliss_T1n_Coil | 0x01 | Output Feedback ON|
+Souliss_T1n_OnCoil | 0x01 | Output Feedback ON|
+Souliss_T1n_OffCoil | 0x00 | Output Feedback OFF|
+Souliss_T1n_ResetCoil | 0xA1 | Pulse Output Coil (Reset)|
+Souliss_T1n_PulseCoil | 0xA5 | Pulse Output Coil (Set)|
+Souliss_T1n_TimedOnCoil | 0xE1 | Output Feedback ON in Timed Mode|
+Souliss_T1n_TimedOffCoil | 0xE0 | Output Feedback OFF in Timed Mode|
+Souliss_T1n_AutoOnCoil | 0xF1 | Output Feedback ON in AUTO Mode|
+Souliss_T1n_AutoOffCoil | 0xF0 | Output Feedback OFF in AUTO Mode|
+Souliss_T1n_GoodNight | 0xF1 | Output Feedback ON in GoodNight Mode|
+
 ### Motorized Garage Door and Curtains (T2n) ###
 
 | Name | Description | Number of *SLOT* |
-|---|---|---|
+|---|---|:---:|
 | T21 | Typical 21 : Motorized devices with limit switches | 1 |
 | T22 | Typical 22 : Motorized devices with limit switches and middle position | 1 |
 
 ### Temperature Control (T3n) ###
 
 | Name | Description | Number of *SLOT* |
-|---|---|---|
+|---|---|:---:|
 | T31 | Typical 31 : Temperature control with cooling and heating mode | 5 |
 | T32 | Typical 32 : Air Conditioner | 2 |
 
 ### Anti-Theft and Anti-Intrusion Integration (T4n) ###
 
 | Name | Description | Number of *SLOT* |
-|---|---|---|
+|---|---|:---:|
 | T41 | Typical 41 : Anti-theft integration (Main) | 1 |
 | T42 | Typical 42 : Anti-theft integration (Peer) | 1 |
 
 ### Analog Measurements (T5n) ###
 
 | Name | Description | Number of *SLOT* |
-|---|---|---|
+|---|---|:---:|
 | T51 | Typical 51 : Analog input, half-precision floating point | 2 |
 | T52 | Typical 52 : Temperature measure (-20, +50) °C | 2 |
 | T53 | Typical 53 : Humidity measure (0, 100) % | 2 |
