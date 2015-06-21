@@ -133,9 +133,6 @@ Souliss_T1n_GoodNight | 0xF1 | Output Feedback ON in GoodNight Mode|
 | Souliss_T3n_FanHigh | 0x09 | Heating / Cooling Fan High |
 | Souliss_T3n_FanAuto | 0x0A | Heating / Cooling Fan Automatic |
 | Souliss_T3n_FanManual | 0x0B | Heating / Cooling Fan Manual |
-| Souliss_T3n_DeadBand | 0.01 | Percentage Deadband |
-| Souliss_T3n_ThMed | 0.10 | Threshold for medium speed |
-| Souliss_T3n_ThHigh | 0.15 | Threshold for high speed |
 | Souliss_T3n_SetTemp | 0x0C | Set the setpoint |
 | Souliss_T3n_ShutDown | 0x0D | Shut down heating and cooling |
 
@@ -152,12 +149,32 @@ Souliss_T1n_GoodNight | 0xF1 | Output Feedback ON in GoodNight Mode|
 | Souliss_T3n_FanAutoState | 0x40 | Fan set in Automatic |
 | Souliss_T3n_HeatingMode | 0x80 | State set as heating if not active |
 | Souliss_T3n_CoolingMode | 0x80 | State set as cooling if active |
-### Anti-Theft and Anti-Intrusion Integration (T4n) ###
+
+## Anti-Theft and Anti-Intrusion Integration (T4n) 
 
 | Name | Description | Number of *SLOT* |
 |---|---|:---:|
 | T41 | Typical 41 : Anti-theft integration (Main) | 1 |
 | T42 | Typical 42 : Anti-theft integration (Peer) | 1 |
+
+### List of Input command and Output values for T4n Group
+
+**INPUT VALUES**
+
+| Name | Value | Description |
+|---|:---:|---|
+| Souliss_T4n_Alarm | 0x01 | Alarm Condition Detected (Input)  |
+| Souliss_T4n_ReArm | 0x03 | Silence and Arm Command |
+| Souliss_T4n_NotArmed | 0x04 | Anti-theft not Armed Command |
+| Souliss_T4n_Armed | 0x05 | Anti-theft Armed Command |
+
+**OUTPUT VALUES**
+
+| Name | Value | Description |
+|---|:---:|---|
+| Souliss_T4n_Antitheft | 0x01 | Anti-theft Armed Feedback |
+| Souliss_T4n_NoAntitheft | 0x00 | Anti-theft not Armed Feedback |
+| Souliss_T4n_InAlarm | 0x03 | Anti-theft in Alarm |
 
 ### Analog Measurements (T5n) ###
 
@@ -171,6 +188,8 @@ Souliss_T1n_GoodNight | 0xF1 | Output Feedback ON in GoodNight Mode|
 | T56 | Typical 56 : Current (0, 25)  A | 2 |
 | T57 | Typical 57 : Power (0, 6500)  W | 2 |
 | T58 | Typical 58 : Pressure measure (0, 1500) hPa | 2 |
+
+All the *T5n* accept as input an half precision floating point and return it as output, this is used to store a value from an sensor and get it available in the [user interfaces](User Interfaces).
 
 ## Use of Typicals Logic ##
 
