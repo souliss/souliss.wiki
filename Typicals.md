@@ -116,6 +116,42 @@ Souliss_T1n_GoodNight | 0xF1 | Output Feedback ON in GoodNight Mode|
 | T31 | Typical 31 : Temperature control with cooling and heating mode | 5 |
 | T32 | Typical 32 : Air Conditioner | 2 |
 
+### List of Input command and Output values for T3n Group
+
+**INPUT VALUES**
+
+| Name | Value | Description |
+|---|:---:|---|
+| Souliss_T3n_InSetPoint | 0x01 | Increase Setpoint Command |
+| Souliss_T3n_OutSetPoint | 0x02 | Decrease Setpoint Command |
+| Souliss_T3n_AsMeasured | 0x03 | Setpoint equal to actual measure |
+| Souliss_T3n_Cooling | 0x04 | Set cooling mode |
+| Souliss_T3n_Heating | 0x05 | Set heating mode |
+| Souliss_T3n_FanOff | 0x06 | Heating / Cooling Fan Off |
+| Souliss_T3n_FanLow | 0x07 | Heating / Cooling Fan Low |
+| Souliss_T3n_FanMed | 0x08 | Heating / Cooling Fan Medium |
+| Souliss_T3n_FanHigh | 0x09 | Heating / Cooling Fan High |
+| Souliss_T3n_FanAuto | 0x0A | Heating / Cooling Fan Automatic |
+| Souliss_T3n_FanManual | 0x0B | Heating / Cooling Fan Manual |
+| Souliss_T3n_DeadBand | 0.01 | Percentage Deadband |
+| Souliss_T3n_ThMed | 0.10 | Threshold for medium speed |
+| Souliss_T3n_ThHigh | 0.15 | Threshold for high speed |
+| Souliss_T3n_SetTemp | 0x0C | Set the setpoint |
+| Souliss_T3n_ShutDown | 0x0D | Shut down heating and cooling |
+
+**OUTPUT VALUES**
+
+| Name | Value | Description |
+|---|:---:|---|
+| Souliss_T3n_SystemOn | 0x01 | System On |
+| Souliss_T3n_HeatingOn | 0x02 | Heating Active |
+| Souliss_T3n_CoolingOn | 0x04 | Cooling Active |
+| Souliss_T3n_FanOn1 | 0x08 | Fan 1 Running |
+| Souliss_T3n_FanOn2 | 0x10 | Fan 2 Running |
+| Souliss_T3n_FanOn3 | 0x20 | Fan 3 Running |
+| Souliss_T3n_FanAutoState | 0x40 | Fan set in Automatic |
+| Souliss_T3n_HeatingMode | 0x80 | State set as heating if not active |
+| Souliss_T3n_CoolingMode | 0x80 | State set as cooling if active |
 ### Anti-Theft and Anti-Intrusion Integration (T4n) ###
 
 | Name | Description | Number of *SLOT* |
