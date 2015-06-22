@@ -36,7 +36,121 @@ The following configuration option shall be applied
 
 The following example can be used to configure your sketches
 
+**Gateway**
+
 ```C
+// Configure the framework
+#include "bconf/StandardArduino.h"          // Use a standard Arduino
+#include "conf/ethW5100.h"                  // Ethernet through Wiznet W5100
+#include "conf/Gateway.h"                   // The main node is the Gateway
+#include "conf/IPBroadcast.h"               // Use IP Broadcast Communication
+
+// Include framework code and libraries
+#include <SPI.h>
+#include "Souliss.h"
+
+// Define the network configuration according to your router settings
+uint8_t ip_address[4]  = {192, 168, 1, 77};
+uint8_t subnet_mask[4] = {255, 255, 255, 0};
+uint8_t ip_gateway[4]  = {192, 168, 1, 1};
+#define myvNet_address  ip_address[3]       // The last byte of the IP address (77) is also the vNet address
+#define myvNet_subnet   0xFF00
+#define myvNet_supern   Gateway_address
+
+void setup()
+{   
+    Initialize();
+    
+    // Set network parameters
+    Souliss_SetIPAddress(ip_address, subnet_mask, ip_gateway);
+    SetAsGateway(myvNet_address);                                   // Set this node as gateway for SoulissApp  
+
+    // Set IPBroadcast vNet Address    
+    SetAddress(0xAB01, 0xFF00, 0x0000);
+
+    // This node as gateway will get data from the Peer
+    SetAsPeerNode(Peer_address, 1); 
+}
+```
+
+**WiFi Bridge**
+
+```C
+// Configure the framework
+#include "bconf/MCU_ESP8266.h"              // Load the code directly on the ESP8266
+#include "conf/SuperNode.h"                   // The main node is the Gateway, we have just one node
+#include "conf/usart.h"                      // USART / RS485 transceiver
+#include "conf/IPBroadcast.h"
+
+// **** Define the WiFi name and password ****
+#define WIFICONF_INSKETCH
+#define WiFi_SSID               "mywifi"
+#define WiFi_Password           "mypassword"    
+
+// Include framework code and libraries
+#include <ESP8266WiFi.h>
+#include <EEPROM.h>
+#include "Souliss.h"
+
+void setup()
+{   
+    Initialize();
+
+    // Connect to the WiFi network and get an address from DHCP
+    GetIPAddress();                           
+    SetAsGateway(myvNet_dhcp);       // Set this node as gateway for SoulissApp  
+
+    // This is the vNet address for this node, used to communicate with other
+    // nodes in your Souliss network
+    SetAddress(0xAB02, 0xFF00, 0xAB01);
+    SetAddress(0xDE01, 0xFF00, 0x0000);
+}
+
+void loop()
+{
+    ...
+
+    FAST_BridgeComms();
+}
+```
+
+**Peer**
+
+```C
+// Configure the framework
+#include "bconf/StandardArduino.h"          // Use a standard Arduino
+#include "conf/usart.h"                     // USART RS485
+
+/*************/
+// Use the following if you are using an RS485 transceiver with 
+// transmission enable pin, otherwise delete this section.
+//
+#define USARTDRIVER_INSKETCH
+#define USART_TXENABLE          1
+#define USART_TXENPIN           3
+#define USARTDRIVER             Serial
+/*************/
+
+// Include framework code and libraries
+#include <SPI.h>
+#include "Souliss.h"
+
+void setup()
+{   
+    Initialize();
+    
+    // Set network parameters
+    SetAddress(0xD002, 0xFF00, 0xD001);      
+}
+
+void loop()
+{
+    ...
+
+    FAST_PeerComms();
+
+    START_PeerJoin();
+}
 ```
 
 ## Use of RS485
