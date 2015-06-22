@@ -79,7 +79,7 @@ void setup()
 // Configure the framework
 #include "bconf/MCU_ESP8266.h"              // Load the code directly on the ESP8266
 #include "conf/SuperNode.h"                   // The main node is the Gateway, we have just one node
-#include "conf/usart.h"                      // USART / RS485 transceiver
+#include "conf/usart.h"                      // USART 
 #include "conf/IPBroadcast.h"
 
 // **** Define the WiFi name and password ****
@@ -119,17 +119,7 @@ void loop()
 ```C
 // Configure the framework
 #include "bconf/StandardArduino.h"          // Use a standard Arduino
-#include "conf/usart.h"                     // USART RS485
-
-/*************/
-// Use the following if you are using an RS485 transceiver with 
-// transmission enable pin, otherwise delete this section.
-//
-#define USARTDRIVER_INSKETCH
-#define USART_TXENABLE          1
-#define USART_TXENPIN           3
-#define USARTDRIVER             Serial
-/*************/
+#include "conf/usart.h"                     // USART 
 
 // Include framework code and libraries
 #include <SPI.h>
