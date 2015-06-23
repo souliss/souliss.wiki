@@ -69,7 +69,8 @@ void setup()
     SetAddress(0xAB01, 0xFF00, 0x0000);
 
     // This node as gateway will get data from the Peer
-    SetAsPeerNode(Peer_address, 1); 
+    SetAsPeerNode(0xD002, 1);
+    SetAsPeerNode(0xD102, 1);
 }
 ```
 
@@ -103,7 +104,7 @@ void setup()
     // This is the vNet address for this node, used to communicate with other
     // nodes in your Souliss network
     SetAddress(0xAB02, 0xFF00, 0xAB01);
-    SetAddress(0xDE01, 0xFF00, 0x0000);
+    SetAddress(0xD001, 0xFF00, 0x0000);
 }
 
 void loop()
