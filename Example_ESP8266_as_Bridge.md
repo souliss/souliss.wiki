@@ -70,7 +70,7 @@ void setup()
 
     // This node as gateway will get data from the Peer
     SetAsPeerNode(0xD002, 1);
-    SetAsPeerNode(0xD102, 1);
+    SetAsPeerNode(0xD102, 2);
 }
 ```
 
