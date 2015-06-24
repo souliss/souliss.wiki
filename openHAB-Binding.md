@@ -94,7 +94,7 @@ slot        | Is the slot where your Typical is located, this is defined in the 
  useOfSlot   | Is used only for Typicals that works as T31					        | heating       
 			|															    	"   | cooling       
 			|																	"   | measured      
-			|																	"   | settpoint     
+			|																	"   | setpoint     
 			|																	"   | setasmeasured 
 			|																	"   | heatingcooling
 			|																	"   | fanoff        
