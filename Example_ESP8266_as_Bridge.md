@@ -144,6 +144,17 @@ void loop()
 }
 ```
 
+### Static routing paths versus dynamic ones
+
+The examples provided use **dynamic** routing paths through the ```START_PeerJoin()``` that broadcast the node information, the broadcasted frame goes through the *Bridge* node and reach the *Gateway*. In this way the *Gateway* knows that an *USART/RS485 Peer* exist and is placed behind the *Bridge* node, so updates accordingly its routing table.
+
+You can of course define a routing path at compile time, simply specifying that networks *0xD000* and *0xD1000* are behind the relevant *Bridge* nodes. The following code in the ```setup()``` of the *Gateway* does the job:
+
+```C
+RoutingTable(0xAB02, 0xD000, 0);
+RoutingTable(0xAB03, 0xD100, 1);
+```
+
 ## Use of RS485
 
 The same software configuration can be used in case of connection via RS485 between the ESP8266 and the AVR microcontrollers, this require a specific RS485 transceiver and the configuration of the TXENABLE pin. Refer to the [transceiver connection](Transceiver Connection) for details.
