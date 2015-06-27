@@ -16,10 +16,10 @@ The Typicals are grouped in 5 collection
 
 | Group name | Description |
 |---|---|
-| T1n | Contains all Typicals from T11 to T1F. Is used for Lights, Door and Gates |
-| T2n | Contains all Typicals from T21 to T2F. Is used for motorized garage door and curtains |
-| T3n | Contains all Typicals from T31 to T3F. Is used for temperature control |
-| T4n | Contains all Typicals from T41 to T4F. Is used for anti-theft and anti-intrusion integration |
+| [T1n](Typical_T1n) | Contains all Typicals from T11 to T1F. Is used for Lights, Door and Gates |
+| [T2n](Typical_T2n) | Contains all Typicals from T21 to T2F. Is used for motorized garage door and curtains |
+| [T3n](Typical_T3n) | Contains all Typicals from T31 to T3F. Is used for temperature control |
+| [T4n](Typical_T4n) | Contains all Typicals from T41 to T4F. Is used for anti-theft and anti-intrusion integration |
 | T5n | Contains all Typicals from T51 to T5F. Is used for analog measurements |
 
 ## Lights, Doors and Gates (T1n)
