@@ -113,8 +113,11 @@ In most of the cases there are no limit switch and the open or close position is
 * Souliss_T2n_Timer_Off    0xA0
 
 The total amount of time is 
+
 ```(Souliss_T2n_Timer_Val - Souliss_T2n_Timer_Off)*Timer_Execution``` 
+
 and can be customized running the ```T22_Timer``` and different [rates](SoulissAPI) or passing the timer value as parameter of 
+
 ```Souliss_Logic_T22(U8 *memory_map, U8 slot, U8 *trigger, U8 timeout=Souliss_T2n_Timer_Val)```.
 
 Please consider that you **cannot** specify a different *timeout* value using the [SpeakEasy](inSketch) macro, so you need to use the extended syntax as below
