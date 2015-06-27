@@ -26,19 +26,19 @@ A detailed description of the T3n class is included below
 			Using a monostable wall switch (press and spring return) or a 
 			software command from user interface, to increase or decrease
 			the setpoint.
-				#define Souliss_T3n_InSetPoint			0x01
-				#define Souliss_T3n_OutSetPoint			0x02
-				#define Souliss_T3n_AsMeasured			0x03
-				#define Souliss_T3n_Cooling			0x04
-				#define Souliss_T3n_Heating			0x05
-				#define Souliss_T3n_FanOff			0x06
-				#define Souliss_T3n_FanLow			0x07
-				#define Souliss_T3n_FanMed			0x08
-				#define Souliss_T3n_FanHigh			0x09
-				#define Souliss_T3n_FanAuto			0x0A
-				#define Souliss_T3n_FanManual			0x0B
-				#define Souliss_T3n_SetTemp			0x0C
-				#define Souliss_T3n_ShutDown			0x0D
+				#define Souliss_T3n_InSetPoint     0x01
+				#define Souliss_T3n_OutSetPoint    0x02
+				#define Souliss_T3n_AsMeasured     0x03
+				#define Souliss_T3n_Cooling        0x04
+				#define Souliss_T3n_Heating        0x05
+				#define Souliss_T3n_FanOff         0x06
+				#define Souliss_T3n_FanLow         0x07
+				#define Souliss_T3n_FanMed         0x08
+				#define Souliss_T3n_FanHigh        0x09
+				#define Souliss_T3n_FanAuto        0x0A
+				#define Souliss_T3n_FanManual      0x0B
+				#define Souliss_T3n_SetTemp        0x0C
+				#define Souliss_T3n_ShutDown       0x0D
 				
 		Setpoint and measured values can be provided via analog input acquisition
 		using Souliss_AnalogIn method, the setpoint can be modified using the In(+)
@@ -59,11 +59,11 @@ A detailed description of the T3n class is included below
 			
 		Using the Souliss_nDigOut method matching with following state defines
 		let control heating, cooling and fans.
-				#define Souliss_T3n_HeatingOn			0x02
-				#define Souliss_T3n_CoolingOn			0x04
-				#define Souliss_T3n_FanOn1			0x08
-				#define Souliss_T3n_FanOn2			0x10
-				#define Souliss_T3n_FanOn3			0x20	
+				#define Souliss_T3n_HeatingOn       0x02
+				#define Souliss_T3n_CoolingOn       0x04
+				#define Souliss_T3n_FanOn1          0x08
+				#define Souliss_T3n_FanOn2          0x10
+				#define Souliss_T3n_FanOn3          0x20	
 
 ## Typical 32 : Air Conditioner
 
