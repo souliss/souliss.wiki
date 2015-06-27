@@ -12,7 +12,7 @@
   * [Peer to Peer](Peer2Peer)
   * [inSketch Conf Mode](inSketch)
   * [Souliss API](SoulissAPI) 
-  * [Predefined Logics (Typicals)](Typicals)
+  * [Logic Profiles (Typicals)](Typicals)
   * [Update Paths](Update Paths) 
 * Examples  
   * [Examples](Examples) 
