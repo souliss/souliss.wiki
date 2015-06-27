@@ -1,6 +1,6 @@
 # Introduction
 
-A detailed description of the T1n class is included below
+A detailed description of the T2n class is included below
 
 ## Typical 21 : Motorized devices with limit switches
 	
