@@ -3,7 +3,7 @@
 *Arduino based Distributed Networking Framework for Smart Homes and IoT*
 
 *Souliss* is an open-source project that collects code and people with common interest in the field of SmartHome and Internet of Things. It's designed to be light and scalable, runs across multiple nodes and communication media.
-You can use Souliss to build an entire home automation system based on *Ethernet and RS485*, create **your own ZigBee/Z-Wave like wireless** intelligent devices or simply to open your garage door from your Android smartphone.
+You can use Souliss to build an entire home automation system based on *Ethernet and RS485*, create **your own ZigBee, Z-Wave like wireless** intelligent devices or simply to open your garage door from your Android smartphone.
 
 The wiki contains all the information needed to setup a Souliss network, it include details on supported architectures and implementations.
 
