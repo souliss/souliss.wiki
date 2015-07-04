@@ -45,7 +45,7 @@ As example, having nodes defined as:
 
 In this case Node 3 is out of listening range of Node 1, so it will route its frames through Node 2 that acts as a wireless range extender as its in between Node 1 and Node 3. The nodes 1 and 2 shall be configured as SuperNode.
 
-In case of multiple nodes ensure that VNET_SUPERNODE option is active on the bridge node, adding ```#include "conf/SuperNode.h"``` at begin of your sketch, this will enable routing capability in that node.
+In case of multiple nodes ensure that VNET_SUPERNODE option is active on the bridge node, adding ```#include "conf/SuperNode.h"``` at begin of your sketch, this will enable routing capability in that node. Please note that *SuperNode* always shall have the first address in its subnet (ending on 0x01) and each *SuperNode* need a dedicated subnet, refer to [addressing](Addressing) for more details.
 
 An example is available [here](example Radio range extender).
 
