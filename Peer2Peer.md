@@ -46,6 +46,49 @@ if(subscribedata(Alarm, mypayload, &mypayload_len))
 
 You can send up to ```MaCaco_PAYLOAD``` bytes.
 
+### Multicast Publish
+
+As option you can multicast a **publish** message, consider that is a *vNet* multicast based on the broadcast of the communication media, so the use of multicast doesn't reduce the network load but has lower impact on MCU processing load.
+
+Similar to the previous case, you just need to specify a multicast address.
+
+```C
+m_publish(maddress, Alarm);
+m_publishdata(maddress, Alarm, mypayload, 10);
+```
+
+The receiver node shall listen the relevant multicast address using **vNet_SetMulticastGroup**, the [Addressing](Addressing) page list valid *multicast* addresses.
+
+```C
+void vNet_SetMulticastGroup(U16 multicastgroup, U8 multicastnumber);
+```
+
+### Available and Custom Topics
+
+A **topic** is defined by a couple of two numbers and below table list the default topics
+
+* A 16-bit Topic Number: Define the topic itself
+* A 8-bit Topic Variant : Define a variant for the topic
+
+|Topic Name| Topic Number | Topic Variant |
+|---|:---:|:---:|
+|GeneralEvent|0xF001|0x01|
+|Alarm|0x0001|0x01|
+|Alarm_Fire|0x0001|0x02|
+|Alarm_WaterLeak|0x0001|0x03|
+|Alarm_GasLeak|0x0001|0x04|
+|DoorClosed|0x0002|0x01|
+|DoorOpen|0x0003|0x01|
+|Sunny|0x0004|0x01|
+|Raining|0x0004|0x02|
+|Cloudy|0x0004|0x03|
+
+You are free to define new topics just using at top of your sketch
+
+```C
+#define	**YourTopicName** *TopicCode*,*TopicVariant*
+```
+
 ## Remote Input
 
 The *remote input* is a peer-to-peer unicast communication, is used to force a logic into a remote node as it was an input locally connected
