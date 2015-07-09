@@ -89,6 +89,12 @@ You are free to define new topics just using at top of your sketch
 #define	YourTopicName TopicCode,TopicVariant
 ```
 
+as example
+
+```C
+#define	GeneralEvent 0xF001,0x01
+```
+
 ## Remote Input
 
 The *remote input* is a peer-to-peer unicast communication, is used to force a logic into a remote node as it was an input locally connected
