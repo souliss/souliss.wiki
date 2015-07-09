@@ -86,7 +86,7 @@ A **topic** is defined by a couple of two numbers and below table list the defau
 You are free to define new topics just using at top of your sketch
 
 ```C
-#define	**YourTopicName** *TopicCode*,*TopicVariant*
+#define	YourTopicName TopicCode,TopicVariant
 ```
 
 ## Remote Input
