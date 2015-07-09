@@ -25,6 +25,7 @@ if(subscribe(Alarm))
 
 At your option you can carry a payload using
 
+```C
 // Sender
 uint8_t mypayload[10];
 
