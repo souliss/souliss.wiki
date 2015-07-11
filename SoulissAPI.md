@@ -268,3 +268,47 @@ While the _slot_ match the _value_ the digital output pin will toggle once per e
 ```C
 DigOutToggle(U8 pin, U8 value, U8 slot);
 ```
+
+## Remote I/O
+
+These are same as **Local I/O** but doesn't act on the node itself, but on another node into the network. Compared with the relevant **Local I/O** ones require the address of the target node as parameter.
+
+### RemoteDigIn
+
+Read a value from a digital input pin and assign the *value* into the *slot* of the *addr* node, is used to define the action (example Turn On Light) to a digital input.
+
+The action is triggered on the HIGH value of the input pin, so is suggested to use a pull-down resistor in order to avoid false reading. This function, like all others input ones, act on the edge of the signal. This is equivalent to **DigIn** but acts on a different node of the network.
+
+```C
+U8 RemoteDigIn(U8 pin, U8 value, U16 addr, U8 slot, bool filteractive);
+```
+
+### RemoteLowDigIn
+
+```C
+U8 RemoteLowDigIn(U8 pin, U8 value, U16 addr, U8 slot, bool filteractive);
+```
+
+### RemoteDigIn2State
+
+```C
+U8 RemoteDigIn2State(U8 pin, U8 value_state_on, U8 value_state_off, U16 addr, U8 slot);
+```
+
+### RemoteLowDigIn2State
+
+```C
+U8 RemoteLowDigIn2State(U8 pin, U8 value_state_on, U8 value_state_off, U16 addr, U8 slot);
+```
+
+### RemoteDigInHold
+
+```C
+U8 RemoteDigInHold(U8 pin, U8 value, U8 value_hold, U16 addr, U8 slot, U16 holdtime);
+```
+
+### RemoteLowDigInHold
+
+```C
+U8 RemoteLowDigInHold(U8 pin, U8 value, U8 value_hold, UU16 addr, U8 slot, U16 holdtime);
+```
