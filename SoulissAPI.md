@@ -280,13 +280,13 @@ Read a value from a digital input pin and assign the *value* into the *slot* of 
 The action is triggered on the HIGH value of the input pin, so is suggested to use a pull-down resistor in order to avoid false reading. This function, like all others input ones, act on the edge of the signal. This is equivalent to **DigIn** but acts on a different node of the network.
 
 ```C
-U8 RemoteDigIn(U8 pin, U8 value, U16 addr, U8 slot, bool filteractive);
+U8 RemoteDigIn(U8 pin, U8 value, U16 addr, U8 slot);
 ```
 
 ### RemoteLowDigIn
 
 ```C
-U8 RemoteLowDigIn(U8 pin, U8 value, U16 addr, U8 slot, bool filteractive);
+U8 RemoteLowDigIn(U8 pin, U8 value, U16 addr, U8 slot);
 ```
 
 ### RemoteDigIn2State
@@ -304,11 +304,11 @@ U8 RemoteLowDigIn2State(U8 pin, U8 value_state_on, U8 value_state_off, U16 addr,
 ### RemoteDigInHold
 
 ```C
-U8 RemoteDigInHold(U8 pin, U8 value, U8 value_hold, U16 addr, U8 slot, U16 holdtime);
+U8 RemoteDigInHold(U8 pin, U8 value, U8 value_hold, U16 addr, U8 slot);
 ```
 
 ### RemoteLowDigInHold
 
 ```C
-U8 RemoteLowDigInHold(U8 pin, U8 value, U8 value_hold, UU16 addr, U8 slot, U16 holdtime);
+U8 RemoteLowDigInHold(U8 pin, U8 value, U8 value_hold, UU16 addr, U8 slot);
 ```
