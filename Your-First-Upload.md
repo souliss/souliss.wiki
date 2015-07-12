@@ -40,7 +40,7 @@ The example [e01_HelloWorld](https://github.com/souliss/souliss/blob/friariello/
 
 The Microchip ENC28J60 Ethernet controller doesn't offer an embed IP stack, so you should use the uIP stack included in vNet. Due to RAM size constrain, in this case the IP address is static and assigned in the sketch and no DHCP support is offered.
 
-So just change the below lines in your sketch to match a valid IP address in your network
+So just change the below lines in your sketch to match a valid IP address in your network as in the reference example [e01_HelloWorld_uIP.ino](https://github.com/souliss/souliss/blob/friariello/examples/ethernet/e01_HelloWorld_uIP/e01_HelloWorld_uIP.ino)
 ```C
 // Define the network configuration according to your router settings
 uint8_t ip_address[4]  = {192, 168, 1, 77};
