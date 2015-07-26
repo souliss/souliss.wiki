@@ -157,7 +157,7 @@ void loop()
            Logic_T11(LIGHT2_NODE1);
 
            // Send an output to the socket if there is a data change
-           if(isTrigged()) {
+           if(isTrigger()) {
              RcDigOut(1, 1, Souliss_T1n_Coil, LIGHT1_NODE1);	
              RcDigOut(1, 2, Souliss_T1n_Coil, LIGHT2_NODE1);
             }		
