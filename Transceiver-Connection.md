@@ -24,7 +24,7 @@ Each microcontroller use different pin for SPI, refer to [Arduino SPI](http://ww
 
 ## Nordic nRF24L01 and nRF24L01+
 
-The Nordic nRF24L01 and nRF24L01+ are wireless 2.4 GHz transceiver available as dedicated module that need to be manually wired to the host microcontroller. It use SPI as communication protocol, the drivers used by default the Hardware SPI or as option the Software SPI.
+The Nordic nRF24L01 and nRF24L01+ are wireless 2.4 GHz transceiver available as dedicated module that need to be manually wired to the host microcontroller. It use SPI as communication protocol, the drivers used by default the Hardware SPI or **as option** the Software SPI.
 
 | Microcontroller | Communication Protocol | Chip Select | Enable |
 | --- | --- | --- | --- |
