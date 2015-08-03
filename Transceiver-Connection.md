@@ -31,7 +31,7 @@ The Nordic nRF24L01 and nRF24L01+ are wireless 2.4 GHz transceiver available as 
 | ATmega328, ATmega32U4, ATmega2560 | Hardware SPI | 8 | 7 |
 
 Each microcontroller use different pin for SPI, refer to [Arduino SPI](http://www.arduino.cc/en/Reference/SPI) for details. 
-The SPI protocol allow multiple slaves as long as they use different Chip Select pins, but in some cases has been observer that nRF24L01 radio doesn't work properly while sharing the SPI with other transceivers. For this reason an option is communicate with nRF24L01 using a Software SPI, this of course consume more resources (FLASH and RAM).
+The SPI protocol allow multiple slaves as long as they use different Chip Select pins, but in some cases has been observer that nRF24L01 radio doesn't work properly while sharing the SPI with other transceivers. For this reason **an option** is communicate with nRF24L01 using a Software SPI, this of course consume more resources (FLASH and RAM).
 
 There are several Software SPI library, Souliss doesn't bundle any Software SPI and you need to install it separately. A suggested Software SPI is included in [Digital IO](https://github.com/greiman/DigitalIO) library.
 
