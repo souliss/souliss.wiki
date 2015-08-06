@@ -63,7 +63,7 @@ Only one pin of Souliss node it’s needed to connect a RF Receiver module and c
 
 Note that once you have get your commands into a Souliss node, you can reach every other node in your network. 
 
-![](https://raw.githubusercontent.com/souliss/wiki-images/master/examples/remote_rcswitch3.jpgg)
+![](https://raw.githubusercontent.com/souliss/wiki-images/master/examples/remote_rcswitch3.jpg)
 
 The following code decode the RF data from the switches
 
