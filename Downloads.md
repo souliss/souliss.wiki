@@ -40,7 +40,7 @@ Older release | Previous than actual | [Download Binaries](https://drive.google.
 
 The source code is available as opensource from the [Git Repository](https://github.com/souliss/bindingopenhab)
 
-The binaries are distributed togheter with openHAB v.1.7 or greater or directly from our [Google Drive](https://drive.google.com/folderview?id=0BzyjHRwlzov4WlgtSG0tejJ3aE0&usp=sharing) folder. 
+The binaries are distributed togheter with openHAB v.1.7 or greater or directly from our [Google Drive](https://drive.google.com/folderview?id=0BzyjHRwlzov4WlgtSG0tejJ3aE0&usp=sharing#list) folder. 
 
 *Description* | *Name* | *Link* 
 ---|---|---
