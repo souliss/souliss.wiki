@@ -47,6 +47,7 @@ The following files are located in the `/conf` folder and are used to specify a 
 | SmallNetwork.h | Reduce the network size and the relevant RAM usage |
 | SuperNode.h | Set the node as SuperNode |
 | usart.h | Use the USART to communicate with other nodes (RS485 and wireless-usart) |
+| usart_fast.h | Use the USART to communicate between two microcontroller directly connected |
 | Webhook.h | Include DNS and DHCP, for Wiznet based devices |
 | wifiMRF24.h | Use the Microchip MRF24 WiFi transceiver |
 | WirelessExtender.h | Set the node as wireless extender |
