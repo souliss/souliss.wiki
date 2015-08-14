@@ -109,15 +109,19 @@ This transfer *value* when *pin* is activated into the node *addr* into the assi
 
 ## Send and SendData
 
-The **send and sanddata** are peer-to-peer unicast communication, used to force a logic into a remote node in the Souliss network. Doesn't include any network flooding protection and user code shall care about (see Network Usage), more detail are in [Souliss API](SoulissAPI).
+The **send and sanddata** are peer-to-peer unicast communication, used to force a logic into a remote node in the Souliss network. Doesn't include any network flooding protection and user code shall care about (see Network Usage).
 
 ```C
 if(...) Send(addr, slot, command);
 ```
 
-Note that **Send** and **SendData** was previously referred as **RemoteInput** and **RemoteInputs**.
+```C
+if(...) SendData(addr, slot, command, commandsize);
+```
 
-### Network usage
+In case of **SendData** *command* is a pointer to an array of command that has *commadsize* as lenght. Note that **Send** and **SendData** was previously referred as **RemoteInput** and **RemoteInputs**, as legacy option you can still use the old names.
+
+### Network Usage
 
 A special care in the user sketch should be used in order to avoid communication flood, as rule of thumb the number of frames per second should never be greater than 1 per second. Have always in mind that Souliss communication is *event-based* and all user code shall always publish or send commands on event basis.
 
