@@ -95,17 +95,29 @@ as example
 #define	GeneralEvent 0xF001,0x01
 ```
 
-## Remote Input
+## Remote I/O
 
-The *remote input* is a peer-to-peer unicast communication, is used to force a logic into a remote node as it was an input locally connected
+The **remote I/O** is a set of digital input functions that act on a different node inside the Souliss network, those include an *on-change* logic and prevents network flooding, so user should not care about. Can be use as well as **local I/O** and are listed in [Souliss API](SoulissAPI).
 
-As is done for a standard input connection, specify the *SLOT* and the command to force,
+An example of **remote I/O** is
+
+{{{
+U8 RemoteDigIn(U8 pin, U8 value, U16 addr, U8 slot);
+}}}
+
+This transfer *value* when *pin* is activated into the node *addr* into the assigned *slot*.
+
+## Send and SendData
+
+The **send and sanddata** are peer-to-peer unicast communication, used to force a logic into a remote node in the Souliss network. Doesn't include any network flooding protection and user code shall care about (see Network Usage), more detail are in [Souliss API](SoulissAPI).
 
 ```C
-if(...) RemoteInput(addr, slot, command);
+if(...) Send(addr, slot, command);
 ```
 
-## Network usage
+Note that **Send** and **SendData** was previously referred as **RemoteInput** and **RemoteInputs**.
+
+### Network usage
 
 A special care in the user sketch should be used in order to avoid communication flood, as rule of thumb the number of frames per second should never be greater than 1 per second. Have always in mind that Souliss communication is *event-based* and all user code shall always publish or send commands on event basis.
 
