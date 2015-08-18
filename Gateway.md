@@ -37,6 +37,35 @@ The **RuntimeGateway** option is mostly similar to the standard **Gateway** but 
 
 The node starts behaving as a *Gateway* if ```SetAsGateway(address_of_the_gateway)``` is called, and stops with ```RemoveAsGateway()```, you can know if the node is actually set as *Gateway* using ```GetAsGateway()```.
 
+### Automatic switch-over between Gateways
+
+In order to increase the reliability to hardware faults, you can setup two nodes as **Gateway** and create an automatic switch-over. In this configuration is **mandatory** that both the *Gateway* has no typical configured and share the same *Peer* list, so **Dynamic Addressing** is not available if multiple *Gateway* are used.
+
+In the **main** *Gateway* add:
+
+```C
+FAST_21110ms() publish(Notify_GatewayAlive);
+```
+
+In the **backup** *Gateway* listen for the *Notify_GatewayAlive* topic:
+
+```C
+void loop()
+{
+  ...
+
+  FAST_GatewayComms();
+  
+  // Just after processing the communication look for the alive topic
+  if(subscribe(Notify_GatewayAlive)) SetAsGateway(address);
+  else RemoveAsGateway();
+
+  ...
+}
+```
+
+The **address** as parameter of SetAsGateway is the address of the node itself.
+
 # Persistence Mode #
 
 The Persistance Mode is a functionality available for Gateway nodes that makes them able to store data coming from all the network, those data can later be served using polling protocol as per active Interfaces.
