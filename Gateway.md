@@ -45,7 +45,19 @@ As default, the number of nodes and slot is set as (45, 24) and the increase of 
 
 If you are using a microcontroller with less RAM, you can either reduce the number of nodes and slot to fit the needed RAM into the limits. 
 
-## Retrieve data in Persistence Mode ##
+### Define the Gateway at run-time
+
+In some cases could be useful to enable the Gateway behavior at run-time, as example you can define a backup node to act as a Gateway only if the main one is offline. The following configuration applies:
+
+```C
+#include "conf/RuntimeGateway.h"
+```
+
+The **RuntimeGateway** option is mostly similar to the standard **Gateway** but doesn't enable by default the node as **SuperNode**, this is still a configuration setting to be applied at compile time and just require you to add ```#include "conf/SuperNode.h"``` if needed. Enable the **SuperNode** option only if your node use multiple communication media.
+
+The node starts behaving as a *Gateway* if ```SetAsGateway(address_of_the_gateway)``` is called, and stops with ```RemoveAsGateway()```, you can know if the node is actually set as *Gateway* using ```GetAsGateway()```.
+
+## Retrieve data in Persistence Mode 
 
 Once data are collected in the gateway those can be used by [Interfaces](Interfaces) or any other custom code running on the gateway.
 
