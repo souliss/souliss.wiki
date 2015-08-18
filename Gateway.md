@@ -13,6 +13,7 @@ The Gateway functionality can be enabled using the followinig configuration file
 | Gateway.h | Enable Gateway |
 | Gateway_wPersistence.h | Enable Gateway and full data persistence |
 | Gateway_wLastin.h | Enable Gateway and partial data persistence |
+| RuntimeGateway.h | Allow the node to be set as Gateway or not at runtime |
 
 As example, to enable a standard Gateway is enough the following configuration file on top of your sketch
 
@@ -22,6 +23,19 @@ As example, to enable a standard Gateway is enough the following configuration f
 
 A Gateway selected node is able to collect data from other nodes via MaCaco on an event basis, data aren't store and just goes though the Gateway to the user interfaces (like [SoulissApp](SoulissApp)) that have subscribed it.
 To store locally data from other nodes and serve them through the interfaces use Persistence and LastIn mode, otherwise only data owned by the node are available.
+
+
+### Define the Gateway at run-time
+
+In some cases could be useful to enable the Gateway behavior at run-time, as example you can define a backup node to act as a Gateway only if the main one is offline. The following configuration applies:
+
+```C
+#include "conf/RuntimeGateway.h"
+```
+
+The **RuntimeGateway** option is mostly similar to the standard **Gateway** but doesn't enable by default the node as **SuperNode**, this is still a configuration setting to be applied at compile time and just require you to add ```#include "conf/SuperNode.h"``` if needed. Enable the **SuperNode** option only if your node use multiple communication media.
+
+The node starts behaving as a *Gateway* if ```SetAsGateway(address_of_the_gateway)``` is called, and stops with ```RemoveAsGateway()```, you can know if the node is actually set as *Gateway* using ```GetAsGateway()```.
 
 # Persistence Mode #
 
@@ -44,18 +58,6 @@ _increasedRAM_ = 2 * MaCaco_SLOT * MaCaco_NODES
 As default, the number of nodes and slot is set as (45, 24) and the increase of RAM is of 2160 bytes. In order to run the Persistence mode with this number of nodes and slot is required a microcontroller with more than 4 Kbytes of RAM.
 
 If you are using a microcontroller with less RAM, you can either reduce the number of nodes and slot to fit the needed RAM into the limits. 
-
-### Define the Gateway at run-time
-
-In some cases could be useful to enable the Gateway behavior at run-time, as example you can define a backup node to act as a Gateway only if the main one is offline. The following configuration applies:
-
-```C
-#include "conf/RuntimeGateway.h"
-```
-
-The **RuntimeGateway** option is mostly similar to the standard **Gateway** but doesn't enable by default the node as **SuperNode**, this is still a configuration setting to be applied at compile time and just require you to add ```#include "conf/SuperNode.h"``` if needed. Enable the **SuperNode** option only if your node use multiple communication media.
-
-The node starts behaving as a *Gateway* if ```SetAsGateway(address_of_the_gateway)``` is called, and stops with ```RemoveAsGateway()```, you can know if the node is actually set as *Gateway* using ```GetAsGateway()```.
 
 ## Retrieve data in Persistence Mode 
 
