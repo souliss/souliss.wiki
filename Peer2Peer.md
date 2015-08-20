@@ -101,9 +101,9 @@ The **remote I/O** is a set of digital input functions that act on a different n
 
 An example of **remote I/O** is
 
-{{{
+```C
 U8 RemoteDigIn(U8 pin, U8 value, U16 addr, U8 slot);
-}}}
+```
 
 This transfer *value* when *pin* is activated into the node *addr* into the assigned *slot*.
 
