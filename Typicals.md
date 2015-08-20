@@ -21,6 +21,7 @@ The Typicals are grouped in 5 collection
 | [T3n](Typical_T3n) | Contains all Typicals from T31 to T3F. Is used for temperature control |
 | [T4n](Typical_T4n) | Contains all Typicals from T41 to T4F. Is used for anti-theft and anti-intrusion integration |
 | T5n | Contains all Typicals from T51 to T5F. Is used for analog measurements |
+| T6n | Contains all Typicals from T61 to T6F. Is used for analog setpoint |
 
 ## Lights, Doors and Gates (T1n)
 
@@ -190,6 +191,21 @@ Souliss_T1n_GoodNight | 0xF1 | Output Feedback ON in GoodNight Mode|
 | T58 | Typical 58 : Pressure measure (0, 1500) hPa | 2 |
 
 All the *T5n* accept as input an half precision floating point and return it as output, this is used to store a value from an sensor and get it available in the [user interfaces](User Interfaces).
+
+### Analog Setpoints (T6n) ###
+
+| Name | Description | Number of *SLOT* |
+|---|---|:---:|
+| T61 | Typical 61 : Analog setpoint, half-precision floating point | 2 |
+| T62 | Typical 62 : Temperature measure (-20, +50) °C | 2 |
+| T63 | Typical 63 : Humidity measure (0, 100) % | 2 |
+| T64 | Typical 64 : Light Sensor (0, 40) kLux | 2 |
+| T65 | Typical 65 : Voltage (0, 400) V | 2 |
+| T66 | Typical 66 : Current (0, 25)  A | 2 |
+| T67 | Typical 67 : Power (0, 6500)  W | 2 |
+| T68 | Typical 68 : Pressure measure (0, 1500) hPa | 2 |
+
+All the *T6n* accept as input an half precision floating point and return it as output, use *T6n* to input a setpoint from an [user interfaces](User Interfaces) and use it into custom logic in the node.
 
 ## Use of Typicals Logic ##
 
