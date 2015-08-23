@@ -312,3 +312,8 @@ U8 RemoteDigInHold(U8 pin, U8 value, U8 value_hold, U16 addr, U8 slot);
 ```C
 U8 RemoteLowDigInHold(U8 pin, U8 value, U8 value_hold, UU16 addr, U8 slot);
 ```
+
+## Read the Memory Area
+
+You can have direct access at the [memory area](Data Structure) using ```mInput(slot)```, ```mOutput(slot)```, ```mOutputAsFloat(slot)``` and ```mTypical(slot)``` this allow direct handling of data and interaction with [typicals](Typicals). If you are using a [persistance](Gateway) use ```pOutput(node,slot)``` , ```pOutputAsFloat(node,slot)``` and ```pTypical(node,slot)```.	
+
