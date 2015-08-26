@@ -442,35 +442,35 @@ Set IP Address and Gateway mode :
 | **Functional Code (1 byte)** | **Put in (2 bytes)** | **Start Offset (1 byte)** | **Number Of (1 byte)**| |
 | :---: | :---: | :---: | :---: | :---: |
 | 0x2D | 0x0000 | 0x01 | 0x0C| 
-| **Payload (byte 0)** | **Payload (byte 1)** | **Payload (byte 2)** | **Payload (byte 3)** | **Payload (byte 4)| 
+| **Payload (byte 0)** | **Payload (byte 1)** | **Payload (byte 2)** | **Payload (byte 3)** | **Payload (byte 4)**| 
 |0xC0 | 0xA8 | 0x01| 0x11 | 0xFF |
-| **Payload (byte 5)** | **Payload (byte 6)** | **Payload (byte 7)** | **Payload (byte 8)** | **Payload (byte 9)| 
+| **Payload (byte 5)** | **Payload (byte 6)** | **Payload (byte 7)** | **Payload (byte 8)** | **Payload (byte 9)**| 
 |0xFF | 0xFF | 0x00| 0xC0 | 0xA8 |
-| **Payload (byte 10)** | **Payload (byte 11)** | **Payload (byte 12)** | **Payload (byte 13)** | **Payload (byte 14)| 
+| **Payload (byte 10)** | **Payload (byte 11)** | **Payload (byte 12)** | **Payload (byte 13)** | **Payload (byte 14)**| 
 |0x01 | 0x01 | - | - | - |
 
 This example set the node as 192.168.1.17 as IP address with 255.255.255.0 subnet mask and 192.168.1.1 as IP Gateway (your router), the node will be also a Gateway for the Souliss network because **Start Offset** is set as 1, otherwise will run it as Peer.
 
 Set the WiFi SSID :
 
-| **Functional Code (1 byte)** | **Put in (2 bytes)** | **Start Offset (1 byte)** | **Number Of (1 byte)**|
-| :---: | :---: | :---: | :---: |
+| **Functional Code (1 byte)** | **Put in (2 bytes)** | **Start Offset (1 byte)** | **Number Of (1 byte)**||
+| :---: | :---: | :---: | :---: | :---: |
 | 0x2E | 0x0000 | 0x00 | 0x07| 
-| **Payload (byte 0)** | **Payload (byte 1)** | **Payload (byte 2)** | **Payload (byte 3)** | **Payload (byte 4)| 
+| **Payload (byte 0)** | **Payload (byte 1)** | **Payload (byte 2)** | **Payload (byte 3)** | **Payload (byte 4)**| 
 |0x73 | 0x6F | 0x75 | 0x6C | 0x69 |
-| **Payload (byte 5)** | **Payload (byte 6)** | **Payload (byte 7)** | **Payload (byte 8)** | **Payload (byte 9)| 
+| **Payload (byte 5)** | **Payload (byte 6)** | **Payload (byte 7)** | **Payload (byte 8)** | **Payload (byte 9)**| 
 |0x69 | 0x73 | 0x73 | - | - |
 
 This example set the WiFi SSID as "souliss"
 
 Set the WiFi Password :
 
-| **Functional Code (1 byte)** | **Put in (2 bytes)** | **Start Offset (1 byte)** | **Number Of (1 byte)**|
-| :---: | :---: | :---: | :---: |
+| **Functional Code (1 byte)** | **Put in (2 bytes)** | **Start Offset (1 byte)** | **Number Of (1 byte)**||
+| :---: | :---: | :---: | :---: | :---: |
 | 0x2F | 0x0000 | 0x00 | 0x07| 
-| **Payload (byte 0)** | **Payload (byte 1)** | **Payload (byte 2)** | **Payload (byte 3)** | **Payload (byte 4)| 
+| **Payload (byte 0)** | **Payload (byte 1)** | **Payload (byte 2)** | **Payload (byte 3)** | **Payload (byte 4)**| 
 |0x73 | 0x6F | 0x75 | 0x6C | 0x69 |
-| **Payload (byte 5)** | **Payload (byte 6)** | **Payload (byte 7)** | **Payload (byte 8)** | **Payload (byte 9)| 
+| **Payload (byte 5)** | **Payload (byte 6)** | **Payload (byte 7)** | **Payload (byte 8)** | **Payload (byte 9)**| 
 |0x69 | 0x73 | 0x73 | - | - |
 
 This example set the WiFi Password as "souliss"
