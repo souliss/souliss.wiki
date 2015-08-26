@@ -140,7 +140,17 @@ void setup()
 } 
 ```
 
-### An example of nodes with multiple address
+The *Gateway* will keep the *Peer* address in the EEPROM and this makes the link persistent over reboot of the nodes, but it can be used a periodically refresh with the code below.
+
+```C
+    EXECUTESLOW() { 
+        UPDATESLOW();
+         
+        // Here we periodically check for a gateway to join
+        SLOW_PeerJoin(); 
+```
+
+## An example of nodes with multiple address
 
 The example below is referred to a node with both an Ethernet and a wireless RF interface,
 
