@@ -15,7 +15,7 @@ The MaCaco protocol need transportation protocol ([vNet](vNet Details) in case o
 The header of a MaCaco frame has 5 bytes length grouped as follow, due its peer-to-peer nature there is no difference between the header of a request and an answer. 
 
 | **Functional Code (1 byte)** | **Put in (2 bytes)** | **Start Offset (1 byte)** | **Number Of (1 byte)**|
-| :---: | :---: | :---: | :---: | :---: |
+| :---: | :---: | :---: | :---: |
 
 The  **Functional  Code**  is  an  identification  code,  while  parsing  the  frame  give information on what have to be done, example of functional codes are : Read request,  Read  answer, Ping  request, Ping  answer, Subscription request, Subscription answer. 
 
@@ -66,8 +66,8 @@ A request for three bytes starting from the first (0), with Put in identificatio
 The byte referred in *Start Offset* is the first in the *OUTPUT side* of the [data structure](Data Structure) (also referred as memory map in Souliss).
 The answer has the same header with the paired functional code and the requested data, in the example the data are *0x0A, 0xA0, 0xAA*.
 
-| **Functional Code (1 byte)** | **Put in (2 bytes)** | **Start Offset (1 byte)** | **Number Of (1 byte)**|
-| :---: | :---: | :---: | :---: |
+| **Functional Code (1 byte)** | **Put in (2 bytes)** | **Start Offset (1 byte)** | **Number Of (1 byte)**||
+| :---: | :---: | :---: | :---: | :---: |
 | 0x11 | 0xABCD | 0x00 | 0x03| 
 | **Payload (byte 0)** | **Payload (byte 1)** | **Payload (byte 2)** | **Payload (byte 3)** | **Payload (byte 4)**| 
 |0x0A | 0xA0 | 0xAA| - | - |
@@ -89,10 +89,10 @@ Subscription request :
 
 Subscription answer :
 
-| **Functional Code (1 byte)** | **Put in (2 bytes)** | **Start Offset (1 byte)** | **Number Of (1 byte)**|
-| :---: | :---: | :---: | :---: |
+| **Functional Code (1 byte)** | **Put in (2 bytes)** | **Start Offset (1 byte)** | **Number Of (1 byte)**||
+| :---: | :---: | :---: | :---: | :---: |
 | 0x15 | 0xABCD | 0x00 | 0x05| 
-| **Payload (byte 0)** | **Payload (byte 1)** | **Payload (byte 2)** | **Payload (byte 3)** | **Payload (byte 4)| 
+| **Payload (byte 0)** | **Payload (byte 1)** | **Payload (byte 2)** | **Payload (byte 3)** | **Payload (byte 4)**| 
 |0x0A | 0xA0 | 0xAA| 0xA0 | 0xAA |
 
 The answer is sent immediately after the request and at every change of the source data, in the Souliss implementation of MaCaco there is just one trigger for the whole data structure, so all subscribed are sent once if there is a data change also if this is not relevant the subscription. Is anyway possible use a trigger for each slot.
@@ -109,19 +109,19 @@ Functional codes :
 * 0x16 // Force register value (bit-wise AND)
 * 0x17 // Force register value (bit-wise OR)
 
-| **Functional Code (1 byte)** | **Put in (2 bytes)** | **Start Offset (1 byte)** | **Number Of (1 byte)**|
-| :---: | :---: | :---: | :---: |
+| **Functional Code (1 byte)** | **Put in (2 bytes)** | **Start Offset (1 byte)** | **Number Of (1 byte)**||
+| :---: | :---: | :---: | :---: | :---: |
 | 0x14 | 0x0000 | 0x00 | 0x05| 
-| **Payload (byte 0)** | **Payload (byte 1)** | **Payload (byte 2)** | **Payload (byte 3)** | **Payload (byte 4)| 
+| **Payload (byte 0)** | **Payload (byte 1)** | **Payload (byte 2)** | **Payload (byte 3)** | **Payload (byte 4)**| 
 |0x01 | 0x10 | 0x11| 0x10 | 0x01 |
 
 The functional code 0x16 and 0x17 allow only one byte in the payload, that byte is written using a bit-wise AND/OR boolean operation. 
 
-| **Functional Code (1 byte)** | **Put in (2 bytes)** | **Start Offset (1 byte)** | **Number Of (1 byte)**|
-| :---: | :---: | :---: | :---: |
+| **Functional Code (1 byte)** | **Put in (2 bytes)** | **Start Offset (1 byte)** | **Number Of (1 byte)**||
+| :---: | :---: | :---: | :---: | :---: |
 | 0x16 or 0x17 | 0x0000 | 0x00 | 0x01| 
-| **Payload (byte 0)** | **Payload (byte 1)** | **Payload (byte 2)** | **Payload (byte 3)** | **Payload (byte 4)| 
-|0x0A | - | -| - | - |
+| **Payload (byte 0)** | **Payload (byte 1)** | **Payload (byte 2)** | **Payload (byte 3)** | **Payload (byte 4)**| 
+|0x0A | - | - | - | - |
 
 The value to force is 0x0A or 00001010b, if using 0x16 (bit-wise AND) assuming that current value in first input register is 01010101b the result is 00000000b, while a 0x17 (bit-wise OR) result is 01011111b and a 0x14 result is 00001010b.
 
@@ -182,12 +182,12 @@ State Request :
 
 Subscription answer :
 
-| **Functional Code (1 byte)** | **Put in (2 bytes)** | **Start Offset (1 byte)** | **Number Of (1 byte)**|
-| :---: | :---: | :---: | :---: |
+| **Functional Code (1 byte)** | **Put in (2 bytes)** | **Start Offset (1 byte)** | **Number Of (1 byte)**||
+| :---: | :---: | :---: | :---: | :---: |
 | 0x31 | 0xABCD | 0x00 | 0x08| 
-| **Payload (byte 0)** | **Payload (byte 1)** | **Payload (byte 2)** | **Payload (byte 3)** | **Payload (byte 4)| 
+| **Payload (byte 0)** | **Payload (byte 1)** | **Payload (byte 2)** | **Payload (byte 3)** | **Payload (byte 4)**| 
 |0x0A | 0xA0 | 0xAA| 0xA0 | 0xAA |
-| **Payload (byte 5)** | **Payload (byte 6)** | **Payload (byte 7)** | **Payload (byte 8)** | **Payload (byte 9)| 
+| **Payload (byte 5)** | **Payload (byte 6)** | **Payload (byte 7)** | **Payload (byte 8)** | **Payload (byte 9)**| 
 |0x0A | 0xA0 | 0xAA| - | - |
 
 The **Number Of** values in the request is *0x01* and the number of bytes in the answer frame is *0x08*, this because in the communication with the gateway Start Offset and Number Of are no longer related to bytes but to nodes. The **Start Offset** is the first node to consider and the **Number Of** is the number of nodes to retrieve.
@@ -215,16 +215,16 @@ While parsing this frame shall be known the number of *SLOTS* (and so of bytes) 
 
 Typicals Answer :
 
-| **Functional Code (1 byte)** | **Put in (2 bytes)** | **Start Offset (1 byte)** | **Number Of (1 byte)**|
-| :---: | :---: | :---: | :---: |
+| **Functional Code (1 byte)** | **Put in (2 bytes)** | **Start Offset (1 byte)** | **Number Of (1 byte)**||
+| :---: | :---: | :---: | :---: | :---: |
 | 0x32 | 0xABCD | 0x00 | 0x10| 
-| **Payload (byte 0)** | **Payload (byte 1)** | **Payload (byte 2)** | **Payload (byte 3)** | **Payload (byte 4)| 
+| **Payload (byte 0)** | **Payload (byte 1)** | **Payload (byte 2)** | **Payload (byte 3)** | **Payload (byte 4)**| 
 |0x11 | 0x11 | 0x12| 0x12 | 0x00 |
-| **Payload (byte 5)** | **Payload (byte 6)** | **Payload (byte 7)** | **Payload (byte 8)** | **Payload (byte 9)| 
+| **Payload (byte 5)** | **Payload (byte 6)** | **Payload (byte 7)** | **Payload (byte 8)** | **Payload (byte 9)**| 
 |0x00 | 0x00 | 0x00| 0x11 | 0x11 |
 | **Payload (byte 10)** | **Payload (byte 11)** | **Payload (byte 12)** | **Payload (byte 13)** | **Payload (byte 14)| 
 |0x12 | 0xA0 | 0x12| 0x00 | 0x00 |
-| **Payload (byte 15)** | **Payload (byte 16)** | **Payload (byte 17)** | **Payload (byte 18)** | **Payload (byte 19)| 
+| **Payload (byte 15)** | **Payload (byte 16)** | **Payload (byte 17)** | **Payload (byte 18)** | **Payload (byte 19)**| 
 |0x00 | 0x00 | - | - | - |
 
 ### Force
@@ -235,12 +235,12 @@ The payload of the message is written into the memory of the addressed node alwa
 
 Force Request :
 
-| **Functional Code (1 byte)** | **Put in (2 bytes)** | **Start Offset (1 byte)** | **Number Of (1 byte)**|
-| :---: | :---: | :---: | :---: |
+| **Functional Code (1 byte)** | **Put in (2 bytes)** | **Start Offset (1 byte)** | **Number Of (1 byte)**||
+| :---: | :---: | :---: | :---: | :---: |
 | 0x33 | 0xABCD | 0x03 | 0x08| 
-| **Payload (byte 0)** | **Payload (byte 1)** | **Payload (byte 2)** | **Payload (byte 3)** | **Payload (byte 4)| 
+| **Payload (byte 0)** | **Payload (byte 1)** | **Payload (byte 2)** | **Payload (byte 3)** | **Payload (byte 4)**| 
 |0x00 | 0x01 | 0x00| 0x00 | 0x00 |
-| **Payload (byte 5)** | **Payload (byte 6)** | **Payload (byte 7)** | **Payload (byte 8)** | **Payload (byte 9)| 
+| **Payload (byte 5)** | **Payload (byte 6)** | **Payload (byte 7)** | **Payload (byte 8)** | **Payload (byte 9)**| 
 |0x00 | 0x00 | 0x00| - | - |
 
 In the example the second byte for node number three is forced to one, all the others are at zero (that is usually referred as neutral command).
@@ -250,15 +250,15 @@ As example, forcing all typicals 21 (0x15) to value 0x04 result in this Force by
 
 Request :
 
-| **Functional Code (1 byte)** | **Put in (2 bytes)** | **Start Offset (1 byte)** | **Number Of (1 byte)**|
-| :---: | :---: | :---: | :---: |
+| **Functional Code (1 byte)** | **Put in (2 bytes)** | **Start Offset (1 byte)** | **Number Of (1 byte)**||
+| :---: | :---: | :---: | :---: | :---: |
 | 0x33 | 0xABCD | 0x15 | 0x01| 
-| **Payload (byte 0)** | **Payload (byte 1)** | **Payload (byte 2)** | **Payload (byte 3)** | **Payload (byte 4)| 
+| **Payload (byte 0)** | **Payload (byte 1)** | **Payload (byte 2)** | **Payload (byte 3)** | **Payload (byte 4)**| 
 |0x04 | - | -| - | - |
 
 The force functional code of the buffered mode are not designed for node-to-node interaction, but can be used as same because nodes can be able to parse these functional codes also if are not gateways (depend on configuration). 
 
-So is possible to force all values related to a typical with a single frame and without known the **TYPILCAS* in a node.
+So is possible to force all values related to a typical with a single frame and without known the **TYPILCAS** in a node.
 
 
 ### Healthy
@@ -280,12 +280,12 @@ Healthy Request :
 
 Healthy Answer :
 
-| **Functional Code (1 byte)** | **Put in (2 bytes)** | **Start Offset (1 byte)** | **Number Of (1 byte)**|
-| :---: | :---: | :---: | :---: |
+| **Functional Code (1 byte)** | **Put in (2 bytes)** | **Start Offset (1 byte)** | **Number Of (1 byte)**||
+| :---: | :---: | :---: | :---: | :---: |
 | 0x35 | 0xABCD | 0x00 | 0x0A| 
-| **Payload (byte 0)** | **Payload (byte 1)** | **Payload (byte 2)** | **Payload (byte 3)** | **Payload (byte 4)| 
+| **Payload (byte 0)** | **Payload (byte 1)** | **Payload (byte 2)** | **Payload (byte 3)** | **Payload (byte 4)**| 
 |0xFF | 0xFE | 0xF0| 0xFA | 0xF3 |
-| **Payload (byte 5)** | **Payload (byte 6)** | **Payload (byte 7)** | **Payload (byte 8)** | **Payload (byte 9)| 
+| **Payload (byte 5)** | **Payload (byte 6)** | **Payload (byte 7)** | **Payload (byte 8)** | **Payload (byte 9)**| 
 |0xFF | 0xFE | 0xF0| 0xFA | 0xF3 |
 
 These values can be used in the user interface for displaying the communication performances or to ignore data from channel with low healthy (because that data could be old or wrong).
@@ -309,10 +309,10 @@ Database Structure Request :
 
 Database Structure Answer : 
 
-| **Functional Code (1 byte)** | **Put in (2 bytes)** | **Start Offset (1 byte)** | **Number Of (1 byte)**|
-| :---: | :---: | :---: | :---: |
+| **Functional Code (1 byte)** | **Put in (2 bytes)** | **Start Offset (1 byte)** | **Number Of (1 byte)**||
+| :---: | :---: | :---: | :---: | :---: |
 | 0x36 | 0xABCD | 0x00 | 0x04| 
-| **Payload (byte 0)** | **Payload (byte 1)** | **Payload (byte 2)** | **Payload (byte 3)** | **Payload (byte 4)| 
+| **Payload (byte 0)** | **Payload (byte 1)** | **Payload (byte 2)** | **Payload (byte 3)** | **Payload (byte 4)**| 
 |0x05 | 0x0A | 0x08 | 0x05 | - |
 
 This functional code shall be used to size in run-time the database of the user interface, and together with the ping functional code gives the basic communication before the subscribing. 
@@ -333,12 +333,12 @@ Data Request :
 
 Data Answer :
 
-| **Functional Code (1 byte)** | **Put in (2 bytes)** | **Start Offset (1 byte)** | **Number Of (1 byte)**|
-| :---: | :---: | :---: | :---: |
+| **Functional Code (1 byte)** | **Put in (2 bytes)** | **Start Offset (1 byte)** | **Number Of (1 byte)**||
+| :---: | :---: | :---: | :---: | :---: |
 | 0x37 | 0xABCD | 0x00 | 0x08| 
-| **Payload (byte 0)** | **Payload (byte 1)** | **Payload (byte 2)** | **Payload (byte 3)** | **Payload (byte 4)| 
+| **Payload (byte 0)** | **Payload (byte 1)** | **Payload (byte 2)** | **Payload (byte 3)** | **Payload (byte 4)**| 
 |0x0A | 0xA0 | 0xAA| 0xA0 | 0xAA |
-| **Payload (byte 5)** | **Payload (byte 6)** | **Payload (byte 7)** | **Payload (byte 8)** | **Payload (byte 9)| 
+| **Payload (byte 5)** | **Payload (byte 6)** | **Payload (byte 7)** | **Payload (byte 8)** | **Payload (byte 9)**| 
 |0x0A | 0xA0 | 0xAA| 0xA0 | 0xAA |
 
 ### Discover a Gateway node
@@ -358,10 +358,10 @@ Discover a Gateway:
 
 Answer from the Gateway:
 
-| **Functional Code (1 byte)** | **Put in (2 bytes)** | **Start Offset (1 byte)** | **Number Of (1 byte)**|
-| :---: | :---: | :---: | :---: |
+| **Functional Code (1 byte)** | **Put in (2 bytes)** | **Start Offset (1 byte)** | **Number Of (1 byte)**||
+| :---: | :---: | :---: | :---: | :---: |
 | 0x38 | 0x0000 | 0x00 | 0x04| 
-| **Payload (byte 0)** | **Payload (byte 1)** | **Payload (byte 2)** | **Payload (byte 3)** | **Payload (byte 4)| |0xC0 | 0xA8 | 0x01 | 0x11 | - |
+| **Payload (byte 0)** | **Payload (byte 1)** | **Payload (byte 2)** | **Payload (byte 3)** | **Payload (byte 4)**| |0xC0 | 0xA8 | 0x01 | 0x11 | - |
 
 
 ## Dynamic Network Configuration
@@ -389,10 +389,10 @@ In this case the **Put in** is used as identifier of the request, if multiple no
 
 Subnet answer :
 
-| **Functional Code (1 byte)** | **Put in (2 bytes)** | **Start Offset (1 byte)** | **Number Of (1 byte)**|
-| :---: | :---: | :---: | :---: |
+| **Functional Code (1 byte)** | **Put in (2 bytes)** | **Start Offset (1 byte)** | **Number Of (1 byte)**||
+| :---: | :---: | :---: | :---: | :---: |
 | 0x3A | 0xABCD | 0x00 | 0x02| 
-| **Payload (byte 0)** | **Payload (byte 1)** | **Payload (byte 2)** | **Payload (byte 3)** | **Payload (byte 4)| |0x00 | 0x65 | - | - | - |
+| **Payload (byte 0)** | **Payload (byte 1)** | **Payload (byte 2)** | **Payload (byte 3)** | **Payload (byte 4)**| |0x00 | 0x65 | - | - | - |
 
 The answer contains the subnet (0x6500)in little endian format. The request and the answer are both non-rebroadcastable, so will not span in the network and will only reach the first available SuperNode.
 
@@ -406,10 +406,10 @@ The address request contains the received subnet (0x65) and is sent as broadcast
 
 Address answer : 
 
-| **Functional Code (1 byte)** | **Put in (2 bytes)** | **Start Offset (1 byte)** | **Number Of (1 byte)**|
-| :---: | :---: | :---: | :---: |
+| **Functional Code (1 byte)** | **Put in (2 bytes)** | **Start Offset (1 byte)** | **Number Of (1 byte)**||
+| :---: | :---: | :---: | :---: | :---: |
 | 0x39 | 0xABCD | 0x00 | 0x02| 
-| **Payload (byte 0)** | **Payload (byte 1)** | **Payload (byte 2)** | **Payload (byte 3)** | **Payload (byte 4)| |0x02 | 0x65 | - | - | - |
+| **Payload (byte 0)** | **Payload (byte 1)** | **Payload (byte 2)** | **Payload (byte 3)** | **Payload (byte 4)**| |0x02 | 0x65 | - | - | - |
 
 
 ## Join a network
