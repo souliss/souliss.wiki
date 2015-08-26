@@ -441,7 +441,7 @@ Set IP Address and Gateway mode :
 
 | **Functional Code (1 byte)** | **Put in (2 bytes)** | **Start Offset (1 byte)** | **Number Of (1 byte)**|
 | :---: | :---: | :---: | :---: |
-| 0x2D | 0x0000 | 0x01 | 0x0B| 
+| 0x2D | 0x0000 | 0x01 | 0x0C| 
 | **Payload (byte 0)** | **Payload (byte 1)** | **Payload (byte 2)** | **Payload (byte 3)** | **Payload (byte 4)| 
 |0xC0 | 0xA8 | 0x01| 0x11 | 0xFF |
 | **Payload (byte 5)** | **Payload (byte 6)** | **Payload (byte 7)** | **Payload (byte 8)** | **Payload (byte 9)| 
