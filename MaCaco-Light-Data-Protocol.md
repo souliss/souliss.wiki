@@ -459,7 +459,7 @@ Set the WiFi SSID :
 | **Payload (byte 0)** | **Payload (byte 1)** | **Payload (byte 2)** | **Payload (byte 3)** | **Payload (byte 4)| 
 |0x73 | 0x6F | 0x75 | 0x6C | 0x69 |
 | **Payload (byte 5)** | **Payload (byte 6)** | **Payload (byte 7)** | **Payload (byte 8)** | **Payload (byte 9)| 
-|0x73 | 0x73 | - | - | - |
+|0x69 | 0x73 | 0x73 | - | - |
 
 This example set the WiFi SSID as "souliss"
 
@@ -471,6 +471,6 @@ Set the WiFi Password :
 | **Payload (byte 0)** | **Payload (byte 1)** | **Payload (byte 2)** | **Payload (byte 3)** | **Payload (byte 4)| 
 |0x73 | 0x6F | 0x75 | 0x6C | 0x69 |
 | **Payload (byte 5)** | **Payload (byte 6)** | **Payload (byte 7)** | **Payload (byte 8)** | **Payload (byte 9)| 
-|0x73 | 0x73 | - | - | - |
+|0x69 | 0x73 | 0x73 | - | - |
 
 This example set the WiFi Password as "souliss"
