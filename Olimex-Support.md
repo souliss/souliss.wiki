@@ -24,7 +24,7 @@ The following boards are supported in Souliss, these can be combined using the U
 
 ## Mix building blocks via UEXT ##
 
-The UEXT is a 10-pin bus that extend the followings over the connected boards, it has an official layout as follow:
+The UEXT is a 10-pin bus that extend the followings over the connected boards, it has an official layout (male connector) as follow:
 * USART
 * I2C
 * SPI
