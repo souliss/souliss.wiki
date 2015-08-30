@@ -68,10 +68,10 @@ The drivers for RFM69HW use the default SS pins, if you are using an Ethernet tr
 
 | Microcontroller | Ethernet Transceiver| Communication Protocol | Chip Select |
 | --- | --- | --- | --- |
-| ATmega328 | W5100 | SPI | 8 | 
-| ATmega1284 | W5100 | SPI | 49 |
-| ATmega328 | W5200 / W5500 | SPI | 7 | 
-| ATmega1284 | W5200 / W5500 | SPI | 49 |
+| ATmega328 | W5100/W5200 | SPI | 7 | 
+| ATmega1284 | W5100/W5200 | SPI | 49 |
+| ATmega328 | W5500 | SPI | 8 | 
+| ATmega1284 | W5500 | SPI | 49 |
 | ATmega328 | ENC28J60 | SPI | 7 | 
 | ATmega1284 | ENC28J60 | SPI | 49 |
 
