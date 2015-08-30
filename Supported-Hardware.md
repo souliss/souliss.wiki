@@ -22,12 +22,17 @@ Drivers for listed **network transceiver** are provided in the framework
 * Wiznet W5100 (Ethernet)
 * Wiznet W5200 (Ethernet)
 * Wiznet W5500 (Ethernet)
-* Microchip ENC28J60 (Ethernet)
-* Microchip MRF24WB0MA (WiFi) up to firmware release 0x120C
 * Atmel AVR USART
 * Ciseco XRF 900 MHz Radio (through USART)
 * Any differential RS485 transceiver (through USART)
 * HopeRF RFM69HW (Wireless 800-900 MHz)
+
+**Legacy Support**
+The following transceiver are supported in Souliss but are not getting the latest features.
+
+These Microchip transceiver doesn't include a TCP/IP stack and for this reason runs on *uIP TCP/IP*, this stack support only static IP configuration (doesn't include DHCP), for the same there is no provision of *Dynamic Addressing* features to assign at runtime the **vNet** addresses:
+* Microchip ENC28J60 (Ethernet)
+* Microchip MRF24WB0MA (WiFi) up to firmware release 0x120C
 
 ## Additional Atmel ATmega AVR Microcontroller
 
