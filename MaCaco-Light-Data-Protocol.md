@@ -449,7 +449,14 @@ Set IP Address and Gateway mode :
 | **Payload (byte 10)** | **Payload (byte 11)** | **Payload (byte 12)** | **Payload (byte 13)** | **Payload (byte 14)**| 
 |0x01 | 0x01 | - | - | - |
 
-This example set the node as 192.168.1.17 as IP address with 255.255.255.0 subnet mask and 192.168.1.1 as IP Gateway (your router), the node will be also a Gateway for the Souliss network because **Start Offset** is set as 1, otherwise will run it as Peer.
+This example set the node as 192.168.1.17 as IP address with 255.255.255.0 subnet mask and 192.168.1.1 as IP Gateway (your router), the node will be also a Gateway for the Souliss network because **Start Offset** is set as 1, following are the available options:
+
+| **Mode** | **Start Offset Value** |
+|:---:|:---:|
+| Gateway with Static IP Address | 0x01 |
+| Gateway with DHCP IP Address | 0x02 |
+| Peer with Static IP Address | 0x03 |
+| Peer with DHCP IP Address | 0x04 |
 
 Set the WiFi SSID :
 
