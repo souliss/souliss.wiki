@@ -14,7 +14,6 @@ The following boards are supported in Souliss, these can be combined using the U
 **Transceiver Boards**
 * MOD-ENC28J60   (Ethernet Trasceiver)
 * MOD-WIFI       (WiFi Transceiver)
-* ... (wireless modules are coming)
 
 **I/O Boards**
 * MOD-IO         (Relay and opto-isolated inputs)
