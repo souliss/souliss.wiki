@@ -1,18 +1,18 @@
 # Introduction
 
-In Souliss the logics that drive your lights, curtains, LED, and others are pre-configured into so called Typicals. A Typical is a logic with a predefined set of inputs and outputs and a know behavior, are used to standardize the user interface and have a configuration-less behavior.
+In Souliss the logics that drive your lights, curtains, LED, and others are pre-configured into so called Typicals. **A Typical is an abstracted device with a predefined set of input and output commands and a well-known behavior**. They are used to standardize the user interface and have a configuration-less behavior. Typicals are a logical interface between run-time souliss framework and clients/app.
 
-Once an user interface is started it ask the list of Typicals, each node reply with a list of available ones in the current setup, so that the user interface knows for each node the available functionality. [SoulissApp](SoulissApp) collects the Typicals at time of building the database, after a list of all functionality are available for remote control.
+Once an user interface is started, it usually asks the full list of Typicals; each node replies with a list of available ones in the current setup, so that the user interface will discover the supported set of functionalities/commands. [SoulissApp](SoulissApp) collects the Typicals at time of building the database, after a list of all functionality are available for remote control.
 
 The node has a [data structure](Data Structure) build in *SLOT* and each *TYPICAL* is associated to one or more *SLOT*. Once assigned the logic of the *TYPICAL* reads periodically from the input *SLOT* and write back in the relevant output.
 
 ![](https://raw.githubusercontent.com/souliss/wiki-images/master/datastructure/data_structure_2.png)
 
-Each *TYPICAL* has a predefined set of acceptable input commands and relevant outputs, this allow an easy interaction.
+Each *TYPICAL* has a predefined set of acceptable input commands and relevant outputs, this allows an easy interaction since it works like an agreement between low-level layer and various clients (android, iOS, whatever)
 
 ## Group of Typicals 
 
-The Typicals are grouped in 5 collection
+The Typicals are grouped in 5 collections
 
 | Group name | Description |
 |---|---|
@@ -82,7 +82,7 @@ Souliss_T1n_GoodNight | 0xF1 | Output Feedback ON in GoodNight Mode|
 | T21 | Typical 21 : Motorized devices with limit switches | 1 |
 | T22 | Typical 22 : Motorized devices with limit switches and middle position | 1 |
 
-### List of Input command and Output values for T2n Group
+### List of Input commands and Output values for T2n Group
 
 **INPUT COMMANDS**
 
@@ -177,7 +177,7 @@ Souliss_T1n_GoodNight | 0xF1 | Output Feedback ON in GoodNight Mode|
 | Souliss_T4n_NoAntitheft | 0x00 | Anti-theft not Armed Feedback |
 | Souliss_T4n_InAlarm | 0x03 | Anti-theft in Alarm |
 
-### Analog Measurements (T5n) ###
+### Analog Measurements/Sensors (T5n) ###
 
 | Name | Description | Number of *SLOT* |
 |---|---|:---:|
