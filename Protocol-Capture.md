@@ -7,7 +7,7 @@ You can found a complete description of the protocols used in Souliss in these t
 * [MaCaco Lightweight Protocol](MaCaco Light-Data Protocol)
 * [vNet Transportation Protocol](vNet Details)
 
-The Wireshark capture file can be downloaded at [this](https://github.com/souliss/wiki-images/blob/master/soulissapp_gateway_comm/SoulissApp%20vs%20Gateway.pcapng?raw=true) link. Please note that this doesn't cover the communication between nodes.
+The **Wireshark file capture** can be *downloaded* at [this](https://github.com/souliss/wiki-images/blob/master/soulissapp_gateway_comm/SoulissApp%20vs%20Gateway.pcapng?raw=true) link. Please note that this doesn't cover the communication between nodes.
 
 ## Capture Analysis
 
