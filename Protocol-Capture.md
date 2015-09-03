@@ -1,6 +1,4 @@
-**WORK IN PROGRESS**
-
-A detailed Wireshark capture of the communication between the [user interfaces](User Interfaces) and the [Gateway](Gateway) is described below, the goal is help people interested in the development of new user interfaces for Souliss with a simplified guide.
+A detailed Wireshark capture of the communication between the [user interfaces](User Interfaces) and the [Gateway](Gateway) is described below, the goal is help people interested in the development of new user interfaces for Souliss with a simplified guide. This doesn't cover all the available functional codes, but gives an overview of the most used.
 
 You can found a complete description of the protocols used in Souliss in these two pages:
 
@@ -49,16 +47,32 @@ The node [Healthy](https://github.com/souliss/souliss/wiki/MaCaco%20Light-Data%2
 
 ### State Request (Subscription)
 
+The communication between the user interfaces and the gateway is on event base, so once started the connection the user interface shall subscribe data with a [State Request](https://github.com/souliss/souliss/wiki/MaCaco%20Light-Data%20Protocol#state) and then wait for updates.
+
 ![](https://github.com/souliss/wiki-images/blob/master/soulissapp_gateway_comm/State.png?raw=true)
+
+Each user interface can make a single subscription and every new subscription override the previous one, so that all node of interest (generally all node of the network) shall be subscribed with a unique subscription request. The subscribed nodes reply with a subscription answer that contains the node data, every change in those data is automatically transmitted to all subscribers.
+
+Note that the user interface subscribe the gateway node, the gateway then subscribe the relevant node in the network, this gives an abstraction from the user interface point of view that doesn't need to know how to route the frames to each node.
+
+The subscription is stored at runtime only, so your node should periodically renew the subscription at a low enough rate to keep an event based communication. 
 
 ### Data Poll
 
+The [Data Poll](https://github.com/souliss/souliss/wiki/MaCaco%20Light-Data%20Protocol#data) can be used to quickly refresh data from a single or multiple node without overriding the previous subscription. This shall be used if the user request a refresh of the data.
+
 ![](https://github.com/souliss/wiki-images/blob/master/soulissapp_gateway_comm/Data%20Poll.png?raw=true)
 
+This method shall be linked to a manual action of the user, because once requested a data, the gateway assume that your subscription link has failed to provide data and then force all existing subscription to provide data. Using this method in the wrong way will let the communication behave as a polling.
+
 ### Force 
+
+The [Force](https://github.com/souliss/souliss/wiki/MaCaco%20Light-Data%20Protocol#force-1) allow the user interface to write into an arbitrary node, this is generally used to send command. Commands available depends on node [Typicals](Typicals).
 
 ![](https://github.com/souliss/wiki-images/blob/master/soulissapp_gateway_comm/Force.png?raw=true)
 
 ### Notification after Subscription
+
+As state before once subscribed a node, data communication became asynchronous and new data update can came at any time. The user interface shall keep its UDP socket in listening state for all time.
 
 ![](https://github.com/souliss/wiki-images/blob/master/soulissapp_gateway_comm/Subscribed%20data.png?raw=true)
