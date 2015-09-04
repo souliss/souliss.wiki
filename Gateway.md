@@ -1,8 +1,8 @@
 # Introduction #
 
-Into a distributed network as the Souliss one it can be useful to collect data into a single point, this is in contrast with the distributed architecture but gives freedom for some application.
+Inside a distributed network as the Souliss one, it can be sometimes useful to be able to collect data into a single point. This is in contrast with the distributed architecture, but gives freedom for some application.
 
-Generally the Gateway is used only for the user interfaces that in this way get all data without a prior knowledge of the network itself, the result is a network that is distributed for the execution of logics and data collection rather is centralized into the data presentation to an user interface.
+The Gateway is typically used only for the user interfaces that get all data without a prior knowledge of the network itself; the result is a distributed network for the execution of logics, but data collection is centralized and flowing from a single node to an user interface.
 
 ## Configure a Gateway ##
 
@@ -21,25 +21,25 @@ As example, to enable a standard Gateway is enough the following configuration f
 #include "conf/Gateway.h"
 ```
 
-A Gateway selected node is able to collect data from other nodes via MaCaco on an event basis, data aren't store and just goes though the Gateway to the user interfaces (like [SoulissApp](SoulissApp)) that have subscribed it.
-To store locally data from other nodes and serve them through the interfaces use Persistence and LastIn mode, otherwise only data owned by the node are available.
+A Gateway selected node is able to collect data from other nodes via MaCaco on an event basis, data isn't stored, it just goes through the Gateway to the user interfaces (like [SoulissApp](SoulissApp)) that have subscribed it.
+To locally store data from other nodes and serve them through the interfaces, use Persistence and LastIn mode, otherwise only data owned by the node is available.
 
 
 ### Define the Gateway at run-time
 
-In some cases could be useful to enable the Gateway behavior at run-time, as example you can define a backup node to act as a Gateway only if the main one is offline. The following configuration applies:
+In some cases could be useful to enable the Gateway behavior at run-time, for example you can define a backup node to act as a Gateway only if the main one is offline. The following configuration applies:
 
 ```C
 #include "conf/RuntimeGateway.h"
 ```
 
-The **RuntimeGateway** option is mostly similar to the standard **Gateway** but doesn't enable by default the node as **SuperNode**, this is still a configuration setting to be applied at compile time and just require you to add ```#include "conf/SuperNode.h"``` if needed. Enable the **SuperNode** option only if your node use multiple communication media.
+The **RuntimeGateway** option is mostly similar to the standard **Gateway** but it does not set by default the node as **SuperNode**; this is a configuration setting to be applied at compile time that just requires you to add ```#include "conf/SuperNode.h"``` when needed. Enable the **SuperNode** option only if your node uses multiple communication media.
 
 The node starts behaving as a *Gateway* if ```SetAsGateway(address_of_the_gateway)``` is called, and stops with ```RemoveAsGateway()```, you can know if the node is actually set as *Gateway* using ```GetAsGateway()```.
 
 ### Automatic switch-over between Gateways
 
-In order to increase the reliability to hardware faults, you can setup two nodes as **Gateway** and create an automatic switch-over. In this configuration is **mandatory** that both the *Gateway* has no typical configured and share the same *Peer* list, so **Dynamic Addressing** is not available if multiple *Gateway* are used.
+In order to increase the reliability over hardware faults, you can setup two nodes as **Gateway** and create an automatic switch-over. In this configuration is **mandatory** that both the *Gateway* has no typical configured and share the same *Peer* list, so **Dynamic Addressing** is not available if multiple *Gateway* are used.
 
 In the **main** *Gateway* add:
 
@@ -68,11 +68,11 @@ The **address** as parameter of SetAsGateway is the address of the node itself.
 
 # Persistence Mode #
 
-The Persistance Mode is a functionality available for Gateway nodes that makes them able to store data coming from all the network, those data can later be served using polling protocol as per active Interfaces.
+The Persistance Mode is an available functionality for Gateway nodes that makes them able to store data coming from all the network; that data can later be served using polling protocol as per active Interfaces.
 
 If the Persistence Mode is active, the static use of RAM will increase drastically according to the number of NODES and SLOT configured in your network. 
 
-As rule the increase of RAM can be calculated as (refer to [MaCacoCfg.h](https://github.com/souliss/souliss/blob/friariello/conf/frame/MaCacoCfg.h)
+As rule of thumb, the RAM usage growth can be calculated as (refer to [MaCacoCfg.h](https://github.com/souliss/souliss/blob/friariello/conf/frame/MaCacoCfg.h)
 ```C
 _increasedRAM_ = 2 * MaCaco_SLOT * MaCaco_NODES
 ```
@@ -84,13 +84,13 @@ _increasedRAM_ = 2 * MaCaco_SLOT * MaCaco_NODES
 70, 4 | 560 bytes
 8, 10 | 160 bytes
 
-As default, the number of nodes and slot is set as (45, 24) and the increase of RAM is of 2160 bytes. In order to run the Persistence mode with this number of nodes and slot is required a microcontroller with more than 4 Kbytes of RAM.
+By default, the number of nodes and slot is set as (45, 24) and in this case the increase of RAM is of 2160 bytes. In order to run the Persistence mode with this number of nodes and slot, a microcontroller with more than 4 Kbytes of RAM is required.
 
-If you are using a microcontroller with less RAM, you can either reduce the number of nodes and slot to fit the needed RAM into the limits. 
+If you are using a microcontroller with less RAM, you can reduce the number of nodes and slot to fit the needed RAM into the limits. 
 
 ## Retrieve data in Persistence Mode 
 
-Once data are collected in the gateway those can be used by [Interfaces](Interfaces) or any other custom code running on the gateway.
+Once data is collected on the gateway, it can be used by [Interfaces](Interfaces) or any other custom code running on the gateway.
 
 Using _pTypical(node, slot)_ and _pOutput(node, slot)_ considering that _node_ number _0_ is the Gateway itself, and all the other nodes are in the same order has seen in [SoulissApp](SoulissApp) or defined in the Gateway using *SetAsPeerNode()*.  
 
@@ -103,16 +103,16 @@ Using _pTypical(node, slot)_ and _pOutput(node, slot)_ considering that _node_ n
 
 # LastIn Mode #
 
-The LastIn Mode is a functionality available on Gateway nodes that store the last incoming data and offer it for further processing via Interfaces. It suits the needs of event-based (rather than polling) interfaces. 
+The LastIn Mode is a functionality available on Gateway nodes that stores the last incoming data and offers it for further processing via Interfaces. **It suits the needs of event-based** (rather than polling) **interfaces**. 
 
 Using the LastIn Mode there is a lower RAM usage if compared to Persistance one
 
-As rule the increase of RAM can be calculated as
+As rule of thumb the RAM usage growth can be calculated as
 ```C
 _increasedRAM_ = 2 * MaCaco_NODES + 2 * MaCaco_SLOT * MaCaco_L_BUFSIZE
 ```
 
-As per default configuration the number of data frames stored (MaCaco_L_BUFSIZE) is set at value 3.
+With default configuration the number of data frames stored (MaCaco_L_BUFSIZE) is 3.
 
 (Nodes, Slot) | Increase in RAM
 --- | ---
