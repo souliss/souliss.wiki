@@ -1,6 +1,6 @@
 # Introduction
 
-Communication between Souliss nodes is based on vNet a transport protocol that allow the handling of multiple communication interface and the (routing and bridging)[Add%20Multiple%20Media] between them, so each node has one or more addresses according to the table below
+Communication between Souliss nodes is based on vNet a transport protocol that allow the handling of multiple communication interface and the [routing and bridging](Add%20Multiple%20Media) between them, so each node has one or more addresses according to the table below
 
 | Media | Range Start |  Range End |
 |---|---|---|
