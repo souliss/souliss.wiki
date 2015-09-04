@@ -1,6 +1,6 @@
 # Introduction
 
-Communication between Souliss nodes is based on vNet a transport protocol that allow the handling of multiple communication interface and the routing and bridging between them, so each node has one or more addresses according to the below table
+Communication between Souliss nodes is based on vNet a transport protocol that allow the handling of multiple communication interface and the (routing and bridging)[Add%20Multiple%20Media] between them, so each node has one or more addresses according to the table below
 
 | Media | Range Start |  Range End |
 |---|---|---|
@@ -18,14 +18,14 @@ Communication between Souliss nodes is based on vNet a transport protocol that a
 | 0xFEFF | Broadcast (that has been re-broadcasted) |
 | 0xFFFF | Broadcast (that can be re-broadcasted) |
 
-The vNet frames itself can be included in other transport protocol used for the communication, this happen when IP is used, and in that case a match between the vNet and relevant IP address is required.
+The vNet frames themselves can be included in other transport protocols used for the communication, this happens when IP is used, and** in that case a match between the vNet and relevant IP address is required**.
 
 Assign an address require the use of
 ```SetAddress(address,subnet, supernode); ``` more details [here.](Supported Network Architecture)
 
 ## Use of Ethernet nodes with static IP address
 
-Nodes that communicate over Ethernet needs an address on Media 1, that shall match the assigned IP address in the last byte. An example to assign both IP address and vNet one for Media 1 follows
+Nodes that communicate over Ethernet need an address on Media 1, that shall match the assigned IP address in the last byte. An example to assign both IP address and vNet one for Media 1 follows
 
 ```C 
 // Define the network configuration according to your router settings
@@ -44,11 +44,11 @@ void setup()
 }
 ```
 
-The *myvNet_address* match the last (is the third, because array start from zero) byte of the IP address, this gives to every node a simple way to get an IP address starting from the vNet one. For this reason the first three bytes are called *BASE_IP_ADDRESS* and the last byte is the vNet address.
+The *myvNet_address* match the last (it's the third, because array starts from zero) byte of the IP address, this gives to every node a simple way to get an IP address starting from the vNet one. For this reason, the first three bytes are called *BASE_IP_ADDRESS* and **the last byte is the vNet address**.
 
 ## Use of Ethernet nodes dynamic static IP address
 
-Some transceiver allow the use of DHCP to get dynamically an IP address, refer to the [hardware](Supported Hardware Platform) documentation to identify devices that support this feature. If supported, you do not longer need to specify an IP address, but
+Some transceiver allows the use of DHCP to dynamically get an IP address, refer to the [hardware](Supported Hardware Platform) documentation to identify devices that support this feature. If supported, you do not longer need to specify an IP address, but
 
 ```C 
 void setup()
@@ -60,21 +60,20 @@ void setup()
 }
 ```
 
-As general note, [SoulissApp](SoulissApp) is able to detect automatically the [Gateway](Gateway) and so you don't need to insert manually the IP address, is enough to start SoulissApp without an IP address and this will trigger the automatic detection.
-In some Android phones this may not work, so you are required to identify your node using an external application, like Fing that shows all the nodes on the network and then set manually the IP address in SoulissApp.
+As a general note, [SoulissApp](SoulissApp) is able to detect automatically the [Gateway](Gateway) and so you don't need to insert manually the IP address, is enough to start SoulissApp without an IP address and this will trigger the automatic detection.
+On some Android phones this may not work, so you are required to identify your node using an external application, like Fing that shows all the nodes on the network and then set manually the IP address in SoulissApp.
 
 ### Remove dependency between vNet and IP address
 
-In your network at least the [Gateway](Gateway) node shall use an address on Media 1, this because the [user interfaces](User Interfaces) communicate through that communication media on vNet. If there are more Ethernet / IP nodes they can either use a Media 1 or Media 3 address, where the difference is that Media 3 doesn't need a bind between the vNet and IP address.
+In your network at least the [Gateway](Gateway) node shall use an address on Media 1, this because the [user interfaces](User Interfaces) communicate through that communication media over vNet. If there are more Ethernet / IP nodes they can either use a Media 1 or Media 3 address, where the difference is that Media 3 doesn't need a bind between the vNet and IP address.
 
-Communication on Media 3 is through IP broadcast, nodes identify packets relevant for them using the vNet address included in the frame. This is generally useful if your nodes get an address through DHCP and so you cannot predict it while assign the vNet one.
+Communication on Media 3 is through IP broadcast, nodes identify relevant packets using the vNet address included in the frame. This is generally useful if your nodes get an address through DHCP and so you cannot predict it while assign the vNet one.
 
 In order to enable the use of Media 3, include ```#include "conf/IPBroadcast.h"``` as last of the available configuration options and then set a vNet address using ```SetAddress```.
 
 ### Dynamic Addressing
 
-As feature the automatic addressing is available, in this case the [Gateway](Gateway) node acts as addressing server, providing a subnet and an address to nodes. Values are then stored in the EEPROM and reused each time.
-This features works for all media and can be mixed in network that has also nodes with static vNet address assigned.
+An automatic addressing feature is also available, in this case the [Gateway](Gateway) node acts as addressing server, providing a subnet and an address to nodes. Values are then stored in the EEPROM and reused each time. This features works for all medias and can be mixed in network that has also nodes with static vNet address assigned.
 
 To enable the dynamic addressing use ```#include "conf/DynamicAddressing.h"``` configuration option and ```#include "EEPROM.h"```, then on the [Gateway](Gateway) node use ```SetAddressingServer();``` and assign an IP address if required. On the peer node that need to get an address:
 
@@ -83,7 +82,7 @@ SetDynamicAddressing();
 GetAddress();
 ```
 
-Is mandatory to run the [erase](https://github.com/souliss/souliss/tree/friariello/examples/zeroconf/erase_ZeroConf) sketch before load your one, this ensure that the EEPROM is free from old data.
+It's mandatory to run the [erase](https://github.com/souliss/souliss/tree/friariello/examples/zeroconf/erase_ZeroConf) sketch before load your one, this ensure that the EEPROM is free from old data.
 
 As result the Gateway will looks like
 ```C
@@ -137,7 +136,7 @@ void setup()
 } 
 ```
 
-The *Gateway* will keep the *Peer* address in the EEPROM and this makes the link persistent over reboot of the nodes, but it can be used a periodically refresh with the code below.
+The *Gateway* will keep the *Peer* address in the EEPROM and this makes the link persistent over reboot of the nodes, but a periodically refresh can be required with the code below:
 
 ```C
     EXECUTESLOW() { 
@@ -149,7 +148,7 @@ The *Gateway* will keep the *Peer* address in the EEPROM and this makes the link
 
 ## An example of nodes with multiple address
 
-The example below is referred to a node with both an Ethernet and a wireless RF interface,
+The example below is referred to a node with both an Ethernet and a wireless RF interface:
 
 ```C
 // Define the network configuration according to your router settings
@@ -164,17 +163,17 @@ SetAsGateway(77);  // Use the last byte of the IP address if using a static IP a
 Souliss_SetAddress(0x6501, 0xFF00, 0x0000);
 ```
 
-A peer node that refer to the node defined before just need to have the wireless RF interface configured,
+A peer node that refers to the node defined before just needs to have wireless RF interface configured,
 
 ```C
 Souliss_SetAddress(0x6502, 0xFF00, 0x6501);
 ```
 ## Arduino Ethernet Library compatibility mode for ATmega
 
-Souliss doesn't use the standard Arduino Ethernet Library for several reasons, but for compatibility is offered the opportunity to run the methods from the Arduino Ethernet Library also in the Souliss based sketchs. This works only for the Ethernet controller Wiznet W5100/W5200/W5500, but isn't supported for Ethernet or WiFi transceiver based on uIP (Microchip ENC28J60 and MRF24WB0MA) and other IP devices that doesn't use Wiznet devices.
+Souliss doesn't use the standard Arduino Ethernet Library for several reasons, but for compatibility is offered the opportunity to run the methods from the Arduino Ethernet Library inside Souliss based sketches. This only works for the Ethernet controller Wiznet W5100/W5200/W5500, but isn't supported for Ethernet or WiFi transceiver based on uIP (Microchip ENC28J60 and MRF24WB0MA) and other IP devices not using Wiznet devices.
 
 Start the compatibility mode require to include ```#include "conf/Webhook.h"``` as [configuration](Framework Configuration) parameter, once done is expected that all library based on Arduino Ethernet Library can work directly without or with minor modification. 
 
-The only difference compared with a standard sketch that use Arduino Ethernet library is in the setup of the IP address, this continue to follow what described in the previous paragraphs of this wiki page.
+The only difference comparing it with a standard sketch is that Arduino Ethernet library is used in the setup of the IP address, this continue to follow what is previously described on this wiki page.
 
 Have care, the Arduino Ethernet library support software based DHCP and DNS for AVR, those require large amount of RAM and FLASH. 
