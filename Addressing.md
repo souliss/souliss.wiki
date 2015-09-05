@@ -43,7 +43,7 @@ Using the *M3* vNet interface result into a vNet address that isn't related to t
 
 In the possible configuration scenario you will always have at least one node on *M1* used to communicate with the [user interfaces](User Interfaces) and other nodes that can be either on *M1* or *M3*. Generally once configured an IP address, the framework setup automatically the relevant *M1* interface.
 
-### Use of Ethernet nodes with static IP address (M1)
+### Use of Ethernet nodes with Static IP Address (M1)
 
 The ```SetIPAddress``` assign both IP address and vNet one for Media 1, so that with a single line of code the node is completely configured from the vNet point of view.
 
@@ -66,9 +66,9 @@ void setup()
 
 In this example the node is also a [Gateway](Gateway) and the vNet address (*myvNet_address* match the last (it's the third, because array starts from zero) byte of the IP address) is passed.
 
-### Use of Ethernet nodes dynamic static IP address (M1)
+### Use of Ethernet nodes Dynamic IP Address (M1)
 
-Some transceiver allows the use of DHCP to dynamically get an IP address, refer to the [hardware](Supported Hardware Platform) documentation to identify devices that support this feature. If supported, you do not longer need to specify an IP address, but
+Some transceiver allows the use of DHCP to dynamically get an IP address, refer to the table below to identify devices that support this feature. If supported, you do not longer need to specify an IP address, but
 
 ```C 
 void setup()
@@ -83,112 +83,14 @@ void setup()
 As a general note, [SoulissApp](SoulissApp) is able to detect automatically the [Gateway](Gateway) and so you don't need to insert manually the IP address, is enough to start SoulissApp without an IP address and this will trigger the automatic detection.
 On some Android phones this may not work, so you are required to identify your node using an external application, like Fing that shows all the nodes on the network and then set manually the IP address in SoulissApp.
 
-### Remove dependency between vNet and IP address
+| Transceiver | DHCP | Configuration Option | Remarks |
+|:---:|:---:|:---:|:---:|
+| W5x00 | In software | conf/webhook.h | - |
+| ESP8266 | Embedded Stack | - | - |
+| ENC28J60 | - | - | Device based on uIP stack, no support for DHCP |
+| MRF24 | - | - | Device based on uIP stack, no support for DHCP |
 
-In your network at least the [Gateway](Gateway) node shall use an address on Media 1, this because the [user interfaces](User Interfaces) communicate through that communication media over vNet. If there are more Ethernet / IP nodes they can either use a Media 1 or Media 3 address, where the difference is that Media 3 doesn't need a bind between the vNet and IP address.
-
-Communication on Media 3 is through IP broadcast, nodes identify relevant packets using the vNet address included in the frame. This is generally useful if your nodes get an address through DHCP and so you cannot predict it while assign the vNet one.
-
-In order to enable the use of Media 3, include ```#include "conf/IPBroadcast.h"``` as last of the available configuration options and then set a vNet address using ```SetAddress```.
-
-### Dynamic Addressing
-
-An automatic addressing feature is also available, in this case the [Gateway](Gateway) node acts as addressing server, providing a subnet and an address to nodes. Values are then stored in the EEPROM and reused each time. This features works for all medias and can be mixed in network that has also nodes with static vNet address assigned.
-
-To enable the dynamic addressing use ```#include "conf/DynamicAddressing.h"``` configuration option and ```#include "EEPROM.h"```, then on the [Gateway](Gateway) node use ```SetAddressingServer();``` and assign an IP address if required. On the peer node that need to get an address:
-
-```C
-SetDynamicAddressing();
-GetAddress();
-```
-
-It's mandatory to run the [erase](https://github.com/souliss/souliss/tree/friariello/examples/zeroconf/erase_ZeroConf) sketch before load your one, this ensure that the EEPROM is free from old data.
-
-As result the Gateway will looks like
-```C
-// Configure the framework
-...
-
-#include "conf/DynamicAddressing.h"         // Use dynamic addresses
-
-// Include framework code and libraries
-#include <SPI.h>
-#include "Souliss.h"
-#include "EEPROM.h"
-
-void setup()
-{   
-    Initialize();
-
-    ...
-
-    // Set network parameters
-    Souliss_GetIPAddress();                         
-    SetAsGateway(myvNet_dhcp);                                                     
-
-    ...
-}
-
-```
-
-On the Peer will looks like
-
-```C
-#include "conf/DynamicAddressing.h"         // Use dynamic address
-
-// Include framework code and libraries
-#include <SPI.h>
-#include <EEPROM.h>
-#include "Souliss.h"
-
-void setup()
-{   
-    Initialize();
-    
-    ...
-
-    // This board request an address to the gateway at runtime, no need
-    // to configure any parameter here.
-    SetDynamicAddressing();
-    GetAddress();   
-    
-    ...
-} 
-```
-
-The *Gateway* will keep the *Peer* address in the EEPROM and this makes the link persistent over reboot of the nodes, but a periodically refresh can be required with the code below:
-
-```C
-    EXECUTESLOW() { 
-        UPDATESLOW();
-         
-        // Here we periodically check for a gateway to join
-        SLOW_PeerJoin(); 
-```
-
-## An example of nodes with multiple address
-
-The example below is referred to a node with both an Ethernet and a wireless RF interface:
-
-```C
-// Define the network configuration according to your router settings
-uint8_t ip_address[4]  = {192, 168, 1, 77};
-uint8_t subnet_mask[4] = {255, 255, 255, 0};
-uint8_t ip_gateway[4]  = {192, 168, 1, 1};
-
-// Set network IP parameters
-Souliss_SetIPAddress(ip_address, subnet_mask, ip_gateway);
-SetAsGateway(77);  // Use the last byte of the IP address if using a static IP address
-
-Souliss_SetAddress(0x6501, 0xFF00, 0x0000);
-```
-
-A peer node that refers to the node defined before just needs to have wireless RF interface configured,
-
-```C
-Souliss_SetAddress(0x6502, 0xFF00, 0x6501);
-```
-## Arduino Ethernet Library compatibility mode for ATmega
+## Arduino Ethernet Library compatibility mode for AVR
 
 Souliss doesn't use the standard Arduino Ethernet Library for several reasons, but for compatibility is offered the opportunity to run the methods from the Arduino Ethernet Library inside Souliss based sketches. This only works for the Ethernet controller Wiznet W5100/W5200/W5500, but isn't supported for Ethernet or WiFi transceiver based on uIP (Microchip ENC28J60 and MRF24WB0MA) and other IP devices not using Wiznet devices.
 
