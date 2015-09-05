@@ -87,8 +87,8 @@ On some Android phones this may not work, so you are required to identify your n
 |:---:|:---:|:---:|:---:|
 | W5x00 | In software | conf/webhook.h | - |
 | ESP8266 | Embedded Stack | - | - |
-| ENC28J60 | - | - | Device based on uIP stack, no support for DHCP |
-| MRF24 | - | - | Device based on uIP stack, no support for DHCP |
+| ENC28J60 | - | - | uIP stack, no support for DHCP |
+| MRF24 | - | - | uIP stack, no support for DHCP |
 
 ## Arduino Ethernet Library compatibility mode for AVR
 
