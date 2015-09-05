@@ -109,6 +109,9 @@ Souliss_SetAddress(0x6501, 0xFF00, 0x0000);
 
 **Gateway Node configured with IP Unicast and IP Broadcast**
 
+This is generally useful when a peer-to-peer communication between Ethernet/WiFi nodes is required but the IP addresses are not defined in the sketch, like in case of DHCP. Using a vNet address that is not bonded to the IP one gives flexibility.
+This is not enabled by default and need the configuration file ```#include "conf/IPBroadcast.h"```.
+
 ```C
 // Define the network configuration according to your router settings
 uint8_t ip_address[4]  = {192, 168, 1, 77};
@@ -121,7 +124,6 @@ SetAsGateway(77);  // Use the last byte of the IP address if using a static IP a
 
 Souliss_SetAddress(0xAB01, 0xFF00, 0x0000);
 ```
-
 
 ## Arduino Ethernet Library compatibility mode for AVR
 
