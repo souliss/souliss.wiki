@@ -30,6 +30,7 @@
   * [openHAB Binding](openHAB Binding)
   * [Modbus TCP/IP and RTU](InteractModbus)
   * [Interact HTTP](InteractHTTP)
+  * [WebConfig](WebConfigInterface)
 * Hacks
   * [Souliss and RCSwitch](Use RCSwitch)
   * [Remote RC Switches](Distributed RC Switches)
