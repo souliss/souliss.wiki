@@ -30,7 +30,8 @@ The following files are located in the `/conf` folder and are used to specify a 
 
 | File Name | Description |
 |-----|-----|
-| DynamicAddressing.h | Enable the dynamic addressing ([details](Addressing)|
+| DisableEEPROM.h | Disable configuration save on EEPROM |
+| DynamicAddressing.h | Enable the dynamic addressing ([details](Addressing))|
 | ethENC28J60.h | Use the Ethernet transceiver Microchip ENC28J60 |
 | ethW5100.h | Use the Ethernet transceiver Wiznet W5100 |
 | ethW5200.h | Use the Ethernet transceiver Wiznet W5200 |
@@ -43,11 +44,14 @@ The following files are located in the `/conf` folder and are used to specify a 
 | ModbusRTU.h | Enable Modbus RTU Interface |
 | ModbusTCP.h | Enable Modbus TCP Interface |
 | nRF24L01.h | Use the nRF24L01(+) 2.4 GHz radio |
+| RuntimeGateway.h | Build a node that can switch between Gateway and Peer at runtime |
 | Sleep.h | Enable the Sleep functionality for battery operated devices | 
-| SmallNetwork.h | Reduce the network size and the relevant RAM usage |
+| SmallNetwork.h | Reduce the network size and the relevant RAM usage (must be applied on all nodes) |
 | SuperNode.h | Set the node as SuperNode |
 | usart.h | Use the USART to communicate with other nodes (RS485 and wireless-usart) |
 | usart_fast.h | Use the USART to communicate between two microcontroller directly connected |
+| UserinterfaceLockDown.h | Enable the User Inteface [Lockdown](Security) |
+| WEBCONFinterface.h | Enable the WebConfig Interface |
 | Webhook.h | Include DNS and DHCP, for Wiznet based devices |
 | wifiMRF24.h | Use the Microchip MRF24 WiFi transceiver |
 | WirelessExtender.h | Set the node as wireless extender |
@@ -67,6 +71,7 @@ The following files are located in the `/bconf` folder and are used to specify a
 | DINo_v2.h | Arduino Leonardo (compatible) with relay, Wiznet W5200 Ethernet transceiver |
 | DINo_v2_EthernetBridge_RS485.h  | Arduino Leonardo (compatible) with relay, Wiznet W5200 Ethernet transceiver and RS485 |
 | DINo_v2_RS485.h | Arduino Leonardo (compatible) with relay and RS485 |
+| LYT88_LEDBulb_Radio.h | Authometion LYT88 Shield |
 | MCU_ESP8266.h | Expressif ESP8266 WiFi SoC |
 | Moteino.h | Arduino compatible with MRF69 900 MHz radio |
 | OlimexAVRT32U4.h | Arduino Leonardo (compatible) with special pinout and UEXT |
