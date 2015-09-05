@@ -1,6 +1,6 @@
 # Introduction
 
-Communication between Souliss nodes is based on vNet a transport protocol that allow the handling of multiple communication interface and the [routing and bridging](Add%20Multiple%20Media) between them, so each node has one or more addresses according to the table below
+Communication between Souliss nodes is based on vNet a transport protocol that allow the handling of multiple communication interface and the routing and bridging between them, so each node has one or more addresses according to the table below
 
 | Media | Range Start |  Range End |
 |---|---|---|
@@ -18,14 +18,34 @@ Communication between Souliss nodes is based on vNet a transport protocol that a
 | 0xFEFF | Broadcast (that has been re-broadcasted) |
 | 0xFFFF | Broadcast (that can be re-broadcasted) |
 
-The vNet frames themselves can be included in other transport protocols used for the communication, this happens when IP is used, and** in that case a match between the vNet and relevant IP address is required**.
+Each node can have one or multiple vNet address, Ethernet/WiFi nodes has additionally an IP address. The vNet protocol itself can be transported in UDP/IP frames, but has an its own addressing scheme.
 
-Assign an address require the use of
-```SetAddress(address,subnet, supernode); ``` more details [here.](Supported Network Architecture)
+Set a vNet address is simple as adding the following line of code in the ```setup()``` of your sketch, that line shall be included once for each vNet address that shall be assigned to a node.
 
-## Use of Ethernet nodes with static IP address
+```C
+SetAddress(address,subnet, supernode); 
+``` 
 
-Nodes that communicate over Ethernet need an address on Media 1, that shall match the assigned IP address in the last byte. An example to assign both IP address and vNet one for Media 1 follows
+Nodes with multiple vNet address has multiple communication interface, details on the supported [network architectures](Supported Network Architecture) can give a better overview of the features provided by the networking layer of Souliss.
+
+Examples of possible network configuration with the scope of extending the listening range of a wireless radio or providing routing between different communication interfaces (e.g.: Ethernet and RS485) are [available](Add Multipl Media).
+
+## Nodes with Ethernet/WiFi Connectivity
+
+Nodes with Ethernet or WiFi connectivity has one or more vNet addresses as well as an IP address and the relevant configuration, there are two configuration available for this case:
+
+* **M1** vNet Address bonded with the IP Address
+* **M3** vNet Address not bonded with the IP Address
+
+Using the *M1* vNet interface result into a vNet address that equals the last byte of the IP address, all nodes are always assumed to be in the same broadcast domain with subnet mask 255.255.255.0, the result is a full relation between the two address. A node, starting from the vNet address on *M1* is able to compute the IP address and start an *unicast* communication based on UDP/IP that will carry vNet as payload.
+
+Using the *M3* vNet interface result into a vNet address that isn't related to the IP address, in this case the nodes use a *broadcast* UDP/IP communication. The communication is in *unicast* on the vNet transportation, because each vNet frame has its own addresses.
+
+In the possible configuration scenario you will always have at least one node on *M1* used to communicate with the [user interfaces](User Interfaces) and other nodes that can be either on *M1* or *M3*. Generally once configured an IP address, the framework setup automatically the relevant *M1* interface.
+
+### Use of Ethernet nodes with static IP address (M1)
+
+The ```SetIPAddress``` assign both IP address and vNet one for Media 1, so that with a single line of code the node is completely configured from the vNet point of view.
 
 ```C 
 // Define the network configuration according to your router settings
@@ -44,9 +64,9 @@ void setup()
 }
 ```
 
-The *myvNet_address* match the last (it's the third, because array starts from zero) byte of the IP address, this gives to every node a simple way to get an IP address starting from the vNet one. For this reason, the first three bytes are called *BASE_IP_ADDRESS* and **the last byte is the vNet address**.
+In this example the node is also a [Gateway](Gateway) and the vNet address (*myvNet_address* match the last (it's the third, because array starts from zero) byte of the IP address) is passed.
 
-## Use of Ethernet nodes dynamic static IP address
+### Use of Ethernet nodes dynamic static IP address (M1)
 
 Some transceiver allows the use of DHCP to dynamically get an IP address, refer to the [hardware](Supported Hardware Platform) documentation to identify devices that support this feature. If supported, you do not longer need to specify an IP address, but
 
