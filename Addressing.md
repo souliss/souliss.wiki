@@ -34,8 +34,8 @@ Examples of possible network configuration with the scope of extending the liste
 
 Nodes with Ethernet or WiFi connectivity has one or more vNet addresses as well as an IP address and the relevant configuration, there are two configuration available for this case:
 
-* **M1** vNet Address bonded with the IP Address
-* **M3** vNet Address not bonded with the IP Address
+* **M1 - IP Unicast** vNet Address bonded with the IP Address
+* **M3 - IP Broadcast** vNet Address not bonded with the IP Address
 
 Using the *M1* vNet interface result into a vNet address that equals the last byte of the IP address, all nodes are always assumed to be in the same broadcast domain with subnet mask 255.255.255.0, the result is a full relation between the two address. A node, starting from the vNet address on *M1* is able to compute the IP address and start an *unicast* communication based on UDP/IP that will carry vNet as payload.
 
@@ -85,10 +85,43 @@ On some Android phones this may not work, so you are required to identify your n
 
 | Transceiver | DHCP | Configuration Option | Remarks |
 |:---:|:---:|:---:|:---:|
-| W5x00 | In software | conf/webhook.h | - |
+| W5x00 | In software | conf/Webhook.h | - |
 | ESP8266 | Embedded Stack | - | - |
 | ENC28J60 | - | - | uIP stack, no support for DHCP |
 | MRF24 | - | - | uIP stack, no support for DHCP |
+
+# An example of nodes with multiple address
+
+**Gateway Node configured with Static IP and Wireless RF interface**
+
+```C
+// Define the network configuration according to your router settings
+uint8_t ip_address[4]  = {192, 168, 1, 77};
+uint8_t subnet_mask[4] = {255, 255, 255, 0};
+uint8_t ip_gateway[4]  = {192, 168, 1, 1};
+
+// Set network IP parameters
+Souliss_SetIPAddress(ip_address, subnet_mask, ip_gateway);
+SetAsGateway(77);  // Use the last byte of the IP address if using a static IP address
+
+Souliss_SetAddress(0x6501, 0xFF00, 0x0000);
+```
+
+**Gateway Node configured with IP Unicast and IP Broadcast**
+
+```C
+// Define the network configuration according to your router settings
+uint8_t ip_address[4]  = {192, 168, 1, 77};
+uint8_t subnet_mask[4] = {255, 255, 255, 0};
+uint8_t ip_gateway[4]  = {192, 168, 1, 1};
+
+// Set network IP parameters
+Souliss_SetIPAddress(ip_address, subnet_mask, ip_gateway);
+SetAsGateway(77);  // Use the last byte of the IP address if using a static IP address
+
+Souliss_SetAddress(0xAB01, 0xFF00, 0x0000);
+```
+
 
 ## Arduino Ethernet Library compatibility mode for AVR
 
