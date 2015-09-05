@@ -10,6 +10,7 @@
   * [Add Nodes](Add Nodes)
   * [Bridging and Routing](Add Multiple Media)
   * [Peer to Peer](Peer2Peer)
+  * [Runtime Configuration](RuntimeConfiguration)
   * [inSketch Conf Mode](inSketch)
   * [Souliss API](SoulissAPI) 
   * [Logic Profiles (Typicals)](Typicals)
