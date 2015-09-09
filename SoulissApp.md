@@ -2,9 +2,10 @@
 
 ## Installation
 
-Souliss for Android is available on the official Google Play Market, it takes about 4MB of sdcard space. The app is compatible with Android > 2.3 (Gingerbread) and let you send almost all available Souliss commands with ease. The app will download Souliss nodes data and auto-configure its structure.
+Souliss for Android is available on the official Google Play Market, it takes about 4MB of sdcard space. The app is compatible with Android > 3 (Honeycomb) and let you send almost all available Souliss commands with ease. The app will download Souliss nodes data and auto-configure its structure.
 
-![](https://lh4.googleusercontent.com/-VzfLmoYt8sg/UkyxqtOyxLI/AAAAAAAAAW0/LSLpqSjuD18/w240-h400-no/Screenshot_2013-09-08-13-55-30.png)  | ![](https://lh6.googleusercontent.com/-koFvHqiEDcI/UkyxrDbeJCI/AAAAAAAAAW4/_DNveroZSJs/w240-h400-no/Screenshot_2013-10-03-01-45-12.png)
+ | ![gif that shows SoulissApp Material UI](https://lh5.googleusercontent.com/cfYyVrVaGa_WmBpVWJ_Sly1Whp2FjLSGtrF02bdafKukCz0A6KDgCL_6_yeVvjZMyhO22m8JG-S1KM8=w1886-h823)|![](https://lh4.googleusercontent.com/-VzfLmoYt8sg/UkyxqtOyxLI/AAAAAAAAAW0/LSLpqSjuD18/w240-h400-no/Screenshot_2013-09-08-13-55-30.png)  | ![](https://lh6.googleusercontent.com/-koFvHqiEDcI/UkyxrDbeJCI/AAAAAAAAAW4/_DNveroZSJs/w240-h400-no/Screenshot_2013-10-03-01-45-12.png)
+
 
 ## Options and Configuration
 
@@ -46,3 +47,5 @@ For each device are shown its controls and/or a further detail screen, for examp
 * Define Scenarios and Programs (timed, geo-referenced, Sensor-based)
 * Background Service to Set&Forget
 * Customize objects renaming nodes, devices and icons
+
+See project [README](https://github.com/souliss/soulissapp/blob/master/README.md) file for other details
