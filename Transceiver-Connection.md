@@ -87,7 +87,7 @@ The microcontroller has an embed USART that can be used for direct communication
 | ATmega2560 | Serial1, | 19, 18 |
 | ATmega2560 | Serial2, | 17, 16 |
 | ATmega2560 | Serial3, | 15, 14 |
-
+| ESP8266 | Serial | 1, 3 |
 
 Define the USART to include in the configuration option at top of the sketch (before  ```#include "Souliss.h"```)
 ```C
