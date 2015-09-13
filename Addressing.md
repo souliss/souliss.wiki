@@ -90,6 +90,14 @@ On some Android phones this may not work, so you are required to identify your n
 | ENC28J60 | - | - | uIP stack, no support for DHCP |
 | MRF24 | - | - | uIP stack, no support for DHCP |
 
+### Arduino Ethernet Library compatibility mode (ATmega AVR only)
+
+Souliss doesn't use the standard Arduino Ethernet Library for several reasons, but for compatibility is offered the opportunity to run the methods from the Arduino Ethernet Library inside Souliss based sketches. This works only for the Ethernet controller Wiznet W5100/W5200/W5500, but isn't supported for Ethernet or WiFi transceiver based on uIP (Microchip ENC28J60 and MRF24WB0MA) and other IP devices not using Wiznet transceivers.
+
+Start the compatibility mode require to include ```#include "conf/Webhook.h"``` as [configuration](Framework Configuration) parameter, once done is expected that all library based on Arduino Ethernet Library can work directly, **just consider that the IP stack is setup by Souliss itself and you don't need to use those methods**.
+
+Have care, the Arduino Ethernet library support **software based** DHCP and DNS for AVR, those require large amount of RAM and FLASH. 
+
 # An example of nodes with multiple address
 
 **Gateway Node configured with Static IP and Wireless RF interface**
@@ -124,13 +132,3 @@ SetAsGateway(77);  // Use the last byte of the IP address if using a static IP a
 
 Souliss_SetAddress(0xAB01, 0xFF00, 0x0000);
 ```
-
-## Arduino Ethernet Library compatibility mode for AVR
-
-Souliss doesn't use the standard Arduino Ethernet Library for several reasons, but for compatibility is offered the opportunity to run the methods from the Arduino Ethernet Library inside Souliss based sketches. This only works for the Ethernet controller Wiznet W5100/W5200/W5500, but isn't supported for Ethernet or WiFi transceiver based on uIP (Microchip ENC28J60 and MRF24WB0MA) and other IP devices not using Wiznet devices.
-
-Start the compatibility mode require to include ```#include "conf/Webhook.h"``` as [configuration](Framework Configuration) parameter, once done is expected that all library based on Arduino Ethernet Library can work directly without or with minor modification. 
-
-The only difference comparing it with a standard sketch is that Arduino Ethernet library is used in the setup of the IP address, this continue to follow what is previously described on this wiki page.
-
-Have care, the Arduino Ethernet library support software based DHCP and DNS for AVR, those require large amount of RAM and FLASH. 
