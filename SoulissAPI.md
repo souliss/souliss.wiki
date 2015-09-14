@@ -221,12 +221,24 @@ The pull-down resistor must be applied and tuned properly, too high resistor val
 U8 DigInHold(U8 pin, U8 value_state1, U8 value_state2, U8 slot);
 ```
 
+This method recognize a single short and long press, keeping pressed the button will give just one execution of the *value_state2*, if you need to detect long press multiple time use:
+
+```C
+U8 DigKeepHold(U8 pin, U8 value_state1, U8 value_state2, U8 slot);
+```
+
 ### LowDigInHold 
 
-As LowDigInHold but active on LOW input values.
+As LowDigInHold but active on LOW input values. With single long press detection
 
 ```C
 U8 LowDigInHold(U8 pin, U8 value_state1, U8 value_state2, U8 slot);
+```
+
+and multiple long press detection,
+
+```C
+U8 LowDigKeepHold(U8 pin, U8 value_state1, U8 value_state2, U8 slot);
 ```
 
 ### DigOut 
@@ -316,4 +328,3 @@ U8 RemoteLowDigInHold(U8 pin, U8 value, U8 value_hold, UU16 addr, U8 slot);
 ## Read the Memory Area
 
 You can have direct access at the [memory area](Data Structure) using ```mInput(slot)```, ```mOutput(slot)```, ```mOutputAsFloat(slot)``` and ```mTypical(slot)``` this allow direct handling of data and interaction with [typicals](Typicals). If you are using a [persistance](Gateway) use ```pOutput(node,slot)``` , ```pOutputAsFloat(node,slot)``` and ```pTypical(node,slot)```.	
-
