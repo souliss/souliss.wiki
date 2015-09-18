@@ -4,7 +4,7 @@
 
 Souliss for Android is available on the official Google Play Market, it takes about 4MB of sdcard space. The app is compatible with Android > 3 (Honeycomb) and let you send almost all available Souliss commands with ease. The app will download Souliss nodes data and auto-configure its structure.
 
- | ![gif that shows SoulissApp Material UI](https://lh5.googleusercontent.com/cfYyVrVaGa_WmBpVWJ_Sly1Whp2FjLSGtrF02bdafKukCz0A6KDgCL_6_yeVvjZMyhO22m8JG-S1KM8=w1886-h823)|![](https://lh4.googleusercontent.com/-VzfLmoYt8sg/UkyxqtOyxLI/AAAAAAAAAW0/LSLpqSjuD18/w240-h400-no/Screenshot_2013-09-08-13-55-30.png)  | ![](https://lh6.googleusercontent.com/-koFvHqiEDcI/UkyxrDbeJCI/AAAAAAAAAW4/_DNveroZSJs/w240-h400-no/Screenshot_2013-10-03-01-45-12.png)
+|![](https://lh4.googleusercontent.com/-VzfLmoYt8sg/UkyxqtOyxLI/AAAAAAAAAW0/LSLpqSjuD18/w240-h400-no/Screenshot_2013-09-08-13-55-30.png)  | ![](https://lh6.googleusercontent.com/-koFvHqiEDcI/UkyxrDbeJCI/AAAAAAAAAW4/_DNveroZSJs/w240-h400-no/Screenshot_2013-10-03-01-45-12.png)
 
 
 ## Options and Configuration
@@ -44,10 +44,10 @@ For each device are shown its controls and/or a further detail screen, for examp
 
 From version 1.5.4 you can use your voice to issue commands to Souliss. After having enabled the relevant option, tap on the mic icon and use one of the following:
 
- - [<turn on>|<turn off>|<open>|<close>] [typicalName]
- - [<execute> <scene>] [sceneName | sceneId]
+` - [<turn on>|<turn off>|<open>|<close>] [typicalName+]`
+ `- [<execute> <scene>] [sceneName | sceneId]`
 
-You should talk in the same language of your android device, using <all> keyword to activate massive commands. Renaming devices is suggested in order to ease the recognition process.
+You should talk in the same language of your android device, using <all> keyword to activate massive commands. More devices can be enumerated: the same command will be sent to each one of them. Renaming devices is suggested in order to ease the recognition process.
 
 ## Features
 
