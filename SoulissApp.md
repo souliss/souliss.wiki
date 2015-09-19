@@ -44,10 +44,10 @@ For each device are shown its controls and/or a further detail screen, for examp
 
 From version 1.5.4 you can use your voice to issue commands to Souliss. After having enabled the relevant option, tap on the mic icon and use one of the following:
 
-` - [<turn on>|<turn off>|<open>|<close>] [typicalName+]`
- `- [<execute> <scene>] [sceneName | sceneId]`
+*  ` [<turn on>|<turn off>|<open>|<close>] [typicalName+]`
+*  ` [<execute> <scene>] [sceneName | sceneId]`
 
-You should talk in the same language of your android device, using <all> keyword to activate massive commands. More devices can be enumerated: the same command will be sent to each one of them. Renaming devices is suggested in order to ease the recognition process.
+You should talk in the same language of your android device, using <all> keyword to activate massive commands. More devices can be enumerated within a single voice command: the same output command will be sent to each one of them. Renaming devices is suggested in order to ease the recognition process.
 
 ## Features
 
