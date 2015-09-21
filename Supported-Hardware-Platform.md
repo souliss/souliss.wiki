@@ -1,6 +1,6 @@
 # Supported Boards
 
-Souliss runs over [multiple microcontrollers and network transceivers](Supported Hardware), those are used in Arduino and compatible boards like the one listed below. Boards that are not listed may also be compatible using a proper configuration.
+Souliss runs over [multiple microcontrollers and network transceivers](Supported Hardware), those are used in Arduino and compatible boards like the one listed below. Boards that are not listed may also be compatible using a proper [configuration](Framework Configuration).
 
 ## KMP Electronics DINo II / ProDINo
 
