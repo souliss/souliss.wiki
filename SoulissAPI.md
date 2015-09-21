@@ -259,10 +259,20 @@ nDigOut(U8 pin, U8 value, U8 slot);
 
 ### LowDigOut 
 
-As DigOut, but drives the pin LOW when activated. In normal condition the output pin is at HIGH value.
+As DigOut, but drives the pin LOW when activated. In normal condition the output pin is at HIGH value, to avoid spurius activation at first boot you have to force the output register to an HIGH value before set the pin as output.
 
 ```C
-LowDigOut(U8 pin, U8 value, UU8 slot);
+LowDigOut(U8 pin, U8 value, U8 slot);
+```
+
+
+```C
+setup()
+{
+  ...
+  digitalWrite(pin, HIGH);
+  pinMode(pin, OUTPUT);
+}
 ```
 
 ### nLowDigOut 
