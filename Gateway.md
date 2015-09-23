@@ -57,8 +57,8 @@ void loop()
   FAST_GatewayComms();
   
   // Just after processing the communication look for the alive topic
-  if(subscribe(Notify_GatewayAlive)) SetAsGateway(address);
-  else RemoveAsGateway();
+  if(subscribe(Notify_GatewayAlive)) RemoveAsGateway();
+  else SetAsGateway(address);
 
   ...
 }
