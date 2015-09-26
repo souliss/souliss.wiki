@@ -2,6 +2,8 @@
 
 Souliss runs over [multiple microcontrollers and network transceivers](Supported Hardware), those are used in Arduino and compatible boards like the one listed below. Boards that are not listed may also be compatible using a proper [configuration](Framework Configuration).
 
+If you are looking for consumer product that may run Souliss, refer to [this](Product) page.
+
 ## KMP Electronics DINo II / ProDINo
 
 This is complete board, it include:
