@@ -23,6 +23,7 @@
   * [ESP8266 as WiFi to USART](Example_ESP8266_as_Bridge)
 * Boards
   * [Boards](Supported Hardware Platform)
+  * [Product](Product)
   * [Micro and Transceiver](Supported Hardware)
   * [Connections](Transceiver Connection)
 * [User Interfaces](User Interfaces)
