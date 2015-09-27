@@ -47,3 +47,7 @@ At this point you are free to create and modify your code, test it and ask peopl
 ### Get your code merged
 
 Once you are ready, request a pull so that you code will be merged back into the main repository. At this time you can be asked for minor modification before your code get included in the main repository.
+
+### Use Git with Arduino IDE
+
+There isn't a seamless way to use Git and the Arduino IDE, the easiest way is to **clone** your Git repository in the **/libraries** folder of the Arduino IDE. In this way you can change your code and test it directly and push it once ready.
