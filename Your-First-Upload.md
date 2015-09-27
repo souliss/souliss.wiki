@@ -2,6 +2,8 @@
 
 If you are not used with Arduino and its enviroments, here there is a step by step guide with relevant screenshots. Is based on Windows, but is similar for people that use Arduino IDE under Linux.
 
+Even if Souliss **allows you to run on wireless and RS485** ([see supported transceivers](Supported Hardware)) the first examples are always based on Ethernet/WiFi because it gives a *quick starting point and out-of-the-box* Android control with [SoulissApp](SoulissApp).
+
 ## Prerequisites ##
 
 You should be able at least to compile and have the [Blink](http://www.arduino.cc/en/Tutorial/Blink) example running on your board, if not start from the [Getting started guide](http://www.arduino.cc/en/Guide/HomePage) from Arduino.
@@ -35,6 +37,14 @@ In the description of the example are listed the hardware devices for which that
 ![](https://github.com/souliss/wiki-images/blob/master/yourfirstupload/04_Runthiscodeon.png?raw=true)
 
 The example [e01_HelloWorld](https://github.com/souliss/souliss/blob/friariello/examples/ethernet/e01_HelloWorld/e01_HelloWorld.ino) get the IP address in DHCP from your router, so you don't need to setup any network configuration in your sketch. This isn't always true, but is the easiest way to start.
+
+### For ESP8266 WiFi Nodes
+
+The ESP8266 is a SoC that can run as standalone, you can load Souliss using [the ESP8266 cores for Arduino IDE](https://github.com/souliss/souliss/wiki/Supported%20Hardware#expressif-esp8266-based-board). 
+
+The example [e01_Hello_ESP8266](https://github.com/souliss/souliss/tree/friariello/examples/WiFi/e01_Hello_ESP8266) is a starting point that use DHCP to get an IP address from your router. You static IP addressing as per other example released with Souliss, just need to change the [configuration](Frame Configuration) accordingly.
+
+As option you can use the [ESP8266 as bridge with another AVR node using the USART](Example_ESP8266_as_Bridge) or an RS485 transceiver for longer distances.
 
 ### For Arduino Ethernet or Shield based on Microchip ENC28J60
 
