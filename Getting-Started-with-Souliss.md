@@ -25,7 +25,7 @@ There are two main option, get a board that contains all the required hardware (
 
 ## Step 2 : Get the latest supported Arduino IDE
 
-The [Arduino IDE](http://www.arduino.cc/downloads) is a tool to write, compile and load the Souliss *framework* on your nodes. You should download [Arduino IDE 1.6.4 for Windows ZIP file for non admin install](http://arduino.cc/download_handler.php?f=/arduino-1.6.4-windows.zip) as Souliss has been tested on that release.
+The [Arduino IDE](http://www.arduino.cc/downloads) is a tool to write, compile and load the Souliss *framework* on your nodes. You should download [Arduino IDE 1.6.5 for Windows ZIP file for non admin install](https://www.arduino.cc/download_handler.php?f=/arduino-1.6.5-r5-windows.zip) as Souliss has been tested on that release.
 
 Consider that the Arduino IDE is shipped by default with support for some ATmega microcontrollers and others based on the official Arduino products, however some boards may require you to install additional cores to support specific microcontrollers (like Moteino boards and ESP8266 ones).
 
@@ -41,7 +41,7 @@ From the Arduino website (http://www.arduino.cc/) you can get the starting guide
 
 The *framework* source code is available from the [Library Manager](http://www.arduino.cc/en/guide/libraries), follow the guide on the Arduino website, just search **souliss** in the Library Manager and install the latest available release.
 
-You can also install manually the library, from the [download](Downloads) page use the *zip* file and import into the Arduino IDE, this allow you to use latest commit that hasn't yet been released on the Library Manager.
+You can also install manually the library, from the [download](Downloads) page use the *zip* file and import into the Arduino IDE, this allow you to use latest commit that hasn't yet been released on the Library Manager. Before install Souliss manually delete previous Souliss release from the [Library Manager](http://www.arduino.cc/en/guide/libraries) and the download the ZIP file and use the **Import** function from the Arduino IDE.
 
 Once installed you have can see under **File -> Example-> Souliss** a list of examples, each one has a small description on the top. Have care, the examples include yet the configuration of a specific board and transceiver type. You can easily use the same example over different board or transceiver, changing the configuration files.
 
