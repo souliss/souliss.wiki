@@ -10,7 +10,7 @@ You should be able at least to compile and have the [Blink](http://www.arduino.c
 
 ## Lets start ##
 
-At time of this guide the Arduino IDE supported in Souliss is the 1.6.3, the latest Souliss release is the v7.0.3 and latest SoulissApp is the 1.5.1, use the latest [available](Download) at your time.
+At time of this guide the Arduino IDE supported in Souliss is the 1.6.5, the latest Souliss release is the v7.0.6 and latest SoulissApp is the 1.5.4, use the latest [available](Download) at your time.
 
 In this guide it will be shown how to load the [e01_HelloWorld](https://github.com/souliss/souliss/blob/friariello/examples/ethernet/e01_HelloWorld/e01_HelloWorld.ino) sketch on an Arduino Ethernet or any other compatible board/shield based on Wiznet W5100, if you have an Ethernet Shield based on Microchip ENC28J60 the reference example is [e01_HelloWorld_uIP](https://github.com/souliss/souliss/blob/friariello/examples/ethernet/e01_HelloWorld_uIP/e01_HelloWorld_uIP.ino)
 
