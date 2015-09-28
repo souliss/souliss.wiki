@@ -40,15 +40,6 @@ Manual mode let you manipulate Souliss devices directly, informing on current de
 
 For each device are shown its controls and/or a further detail screen, for example a graph (for sensors) or fine control for particular devices (RGB lights, air conditioners). From the node detail screen it is possible to rename node and to choose node's icon, as well as devices' names and icons.
 
-## Voice Commands
-
-From version 1.5.4 you can use your voice to issue commands to Souliss. After having enabled the relevant option, tap on the mic icon and use one of the following:
-
-*  ` [<turn on>|<turn off>|<open>|<close>] [typicalName+]`
-*  ` [<execute> <scene>] [sceneName | sceneId]`
-
-You should talk in the same language of your android device, using <all> keyword to activate massive commands. More devices can be enumerated within a single voice command: the same output command will be sent to each one of them. Renaming devices is suggested in order to ease the recognition process.
-
 ## Features
 
 * Souliss Android interface
