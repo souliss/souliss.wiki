@@ -30,4 +30,4 @@ One of the underlying transportation protocol used for vNet is UDP/IPv4, the nod
 | :---: | :---: | :---: | :---: | :---: | :---: |
 |  0x0C | 0x0B | 0x17 | 0x11, 0x00 | 0x12, 0x00 | 0x05, 0x6D, 0x02, 0xCB, 0x08 |
 
-The source IP port is used only in case of User Mode (source address between 0x0101 and 0x64FE) and the reply frame is send back to the used source port, otherwise the port 230 is used. The port used for the MaCaco protocol over vNet is 0x17.
+Nodes assumes that all peers are listening on port 230 and so source and destination IP port are the same (230), this doesn't apply in case of User Mode (source address between 0x0101 and 0x64FE) where a client-server approach is used and the reply is sent to the source IP port used in the previous request.
