@@ -58,6 +58,7 @@ Once you are ready to learn more, the following topic will be of interest
 ### Advanced Configuration and Customization
 * [Data Structure for Interaction](Data Structure)
 * [Supported Network Architectures](Supported Network Architectures)
+* [SoulissApp - Voice Commands](SoulissAppVoiceCommands)
 
 ### Troubleshooting
 * [Data Sniffing](Data Sniffing)
