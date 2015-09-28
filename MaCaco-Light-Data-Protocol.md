@@ -2,6 +2,8 @@
 
 MaCaco is a *binary* **event based** data protocol designed for microcontrollers with few bytes of RAM, it define the data structure and the protocol to exchange the data. It has a peer-to-peer structure and shall be transported over a peer-to-peer layer, however it can be used a master/slave protocol at the application level. MaCaco is almost a stateless protocol, means that while receiving a frame, it will include all the information to parse it and execute (if any) an action, is not required to store the history of the previous interaction.
 
+In Souliss MaCaco frames are transported over [vNet](vNet Details) using 0x17 as vNet port.
+
 ## Data Structure
 
 The Data Structure is an arrangement of the information defined into the node and exchanged with the MaCaco protocol, it drives the communication between different nodes and user interfaces. A value into a Data Structure assumes a different meaning depending on its position in the structure, giving a common interpretation to all other devices that has access to that data.
