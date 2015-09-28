@@ -44,6 +44,7 @@
   * [Protocol Capture](Protocol Capture)
   * [Network Architectures](Supported Network Architecture) 
   * [Security](Security and Remote Access)
+  * [SoulissApp - Voice Commands](SoulissAppVoiceCommands)
 * Troubleshoot 
   * [Data Sniffing](Data Sniffing)
   * [Troubleshoot Souliss](TroubleShootSouliss)
