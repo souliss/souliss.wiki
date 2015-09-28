@@ -5,6 +5,7 @@
   * [Your first upload](Your First Upload)
   * [Addressing](Addressing) 
   * [SoulissApp](SoulissApp) 
+  * [Voice Commands](SoulissApp-VoiceCommands)
 * Build your Souliss
   * [Gateway](Gateway)
   * [Add Nodes](Add Nodes)
