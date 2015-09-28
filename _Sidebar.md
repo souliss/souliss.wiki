@@ -51,7 +51,7 @@
   * [Troubleshoot SoulissApp](TroubleShootSoulissApp)
 * Source Code
  * [Source Code](Source Code)
- * [Build SoulissApp](Build SoulissApp)
+ * [Build SoulissApp](Compile-SoulissApp)
  * [Contribute](Contribute)
  * [Use Git](Use Git)
 * [Downloads](Downloads)
