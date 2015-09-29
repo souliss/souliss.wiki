@@ -5,7 +5,7 @@ As per design is assumed that you should run your Souliss network in a secure an
 If you have a Souliss system you probably have multiple networks (Ethernet/WiFi, Wireless RF, RS485) and all of them can be point for an external attach, generally the most common entry point is the Ethernet/WiFi network. Your network is considered trusted by default, so once there is access to the network any device is allowed to communicate with all the others.
 
 **Wired Networks**
-A wired network is considered secure by default, because if someone has access to your Ethernet or RS485 network is because is yet in your home. This cannot be always true and depends on your network architecture.
+A wired network is considered secure by default, because if someone has access to your Ethernet or RS485 network is because is yet in your home. If you are running cables outside, that is a potential security problem.
 
 **Wireless Networks**
 A wireless WiFi network is considered secure if protected with WPA2 and a *strong* password, rather for a wireless RF network that works in peer-to-peer without a point to point encryption cannot be considered secure.
