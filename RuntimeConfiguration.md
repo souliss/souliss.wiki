@@ -188,6 +188,7 @@ void loop()
         SLOW_PeerJoin(); 
    }
 }
+```
 
 ## Mandatory note, erase the EEPROM
 
