@@ -145,7 +145,49 @@ The *Gateway* will keep the *Peer* address in the EEPROM and this makes the link
          
         // Here we periodically check for a gateway to join
         SLOW_PeerJoin(); 
+   }
 ```
+
+## Dynamic Join
+
+Is allowed the use of static assigned vNet address and **Dynamic Addressing**, in this case the *Peer* node will not require an address but will simply **join** the *Gateway*, the **EEPROM** is used only on the *Gateway* side to store the addresses of the Peer that has joined and preserve across reboots.
+
+The *Gateway* shall be configured as per previous **Dynamic Addressing** example and should have static address, rather the *Peer*
+
+```C
+#include "conf/DynamicAddressing.h"         // Use dynamic address
+
+// Include framework code and libraries
+#include <SPI.h>
+#include <EEPROM.h>
+#include "Souliss.h"
+
+void setup()
+{   
+    Initialize();
+    
+    ...
+    SetAddress(0xAB02, 0xFF00, 0xAB01);
+}
+
+void loop()
+{
+   EXECUTEFAST() {                     
+        UPDATEFAST();   
+        
+         ...
+
+         // Join the Gateway
+         Start_PeerJoin();
+   }
+
+    EXECUTESLOW() { 
+        UPDATESLOW();
+         
+        // Here we periodically check for a gateway to join
+        SLOW_PeerJoin(); 
+   }
+}
 
 ## Mandatory note, erase the EEPROM
 
