@@ -56,7 +56,7 @@ void loop()
 
 The Peer node share the same code used for the gateway with the only differences listed below
 
-* The ```#include "conf/Gateway.h" is no longer required and shall be removed from the Peer sketch
+* The ```#include "conf/Gateway.h"``` is no longer required and shall be removed from the Peer sketch
 * The communication is processed using ```FAST_PeerComms()``` instead of  ```FAST_GatewayComms()```
 * The Peer nodes shall not be listed in the Peer itself, so ```SetAsGateway(...)``` and ```SetAsPeerNode(...)``` are not required
 
