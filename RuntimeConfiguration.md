@@ -137,7 +137,7 @@ void setup()
 } 
 ```
 
-The *Gateway* will keep the *Peer* address in the EEPROM and this makes the link persistent over reboot of the nodes, but a periodically refresh can be required with the code below:
+The *Gateway* will keep the *Peer* address in the EEPROM and this makes the link persistent over reboot of the nodes, but a periodically broadcast of the Peer position allow the other nodes to build automatically their routing tables, as per below code:
 
 ```C
     EXECUTESLOW() { 
