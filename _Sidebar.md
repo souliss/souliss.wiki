@@ -4,8 +4,11 @@
   * [Configuration](Framework Configuration) 
   * [Your first upload](Your First Upload)
   * [Addressing](Addressing) 
+* User Interfaces
+  * [Introduction](User Interfaces)
   * [SoulissApp](SoulissApp) 
   * [Voice Commands](SoulissApp-VoiceCommands)
+  * [openHAB Binding](openHAB Binding)
 * Build your Souliss
   * [Gateway](Gateway)
   * [Add Nodes](Add Nodes)
@@ -27,10 +30,8 @@
   * [Product](Product)
   * [Micro and Transceiver](Supported Hardware)
   * [Connections](Transceiver Connection)
-* [User Interfaces](User Interfaces)
 * [Interfaces](Interfaces)
   * [HTTP/XML](XML Interface)
-  * [openHAB Binding](openHAB Binding)
   * [Modbus TCP/IP and RTU](InteractModbus)
   * [Interact HTTP](InteractHTTP)
   * [WebConfig](WebConfigInterface)
