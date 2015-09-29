@@ -1,4 +1,6 @@
-In the market there are consumer products that can run Souliss, this could be either because the product is designed to be programmed by the user or because has been found inside a consumer product a compatible hardware. Please be extremely careful, changing the firmware into a consumer product may void your warranty or let the device operate out of spec, with possible damages.
+In the market there are consumer products that can run Souliss, this could be either because the product is designed to be programmed by the user or because has been found inside a consumer product a compatible hardware. 
+
+**Please be extremely careful**, changing the firmware of a consumer product **may void your warranty** or *let the device operate out of spec*, with possible damages.
 
 ## Authometion LYT Multicolor Light Bulb
 
