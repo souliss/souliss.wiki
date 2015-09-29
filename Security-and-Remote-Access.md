@@ -45,8 +45,10 @@ To use the Lockdown just add the configuration file:
 #include "conf/UserinterfaceLockDown.h"
 ```
 
-This by default saves in EEPROM the allowed user interface, to have them persistent across a reboot and have them configured at run-time. If you want to define the allowed user interfaces at compile-time use in the ```setup()```, in this case you can disable the saves in EEPROM using ```#include "conf/DisableEEPROM.h"```
+This by default saves in EEPROM the allowed user interface, to have them persistent across a reboot and have them configured at run-time. If you want to define the allowed user interfaces at compile-time use in the ```setup()```,
 
 ```C
 SetUserInterface(addr);
 ```
+
+In this case you can disable the saves in EEPROM using ```#include "conf/DisableEEPROM.h"```, so that at reboot all entries out of the once defined with *SetUserInterface* are cleared.
