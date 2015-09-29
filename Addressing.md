@@ -115,6 +115,13 @@ SetAsGateway(77);  // Use the last byte of the IP address if using a static IP a
 Souliss_SetAddress(0x6501, 0xFF00, 0x0000);
 ```
 
+**Peer Node configured with Wireless RF interface**
+
+```C
+// Set network IP parameters
+Souliss_SetAddress(0x6502, 0xFF00, 0x6501);
+```
+
 **Gateway Node configured with IP Unicast and IP Broadcast**
 
 This is generally useful when a peer-to-peer communication between Ethernet/WiFi nodes is required but the IP addresses are not defined in the sketch, like in case of DHCP. Using a vNet address that is not bonded to the IP one gives flexibility.
