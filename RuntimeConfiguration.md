@@ -178,7 +178,7 @@ void loop()
          ...
 
          // Join the Gateway
-         Start_PeerJoin();
+         START_PeerJoin();
    }
 
     EXECUTESLOW() { 
