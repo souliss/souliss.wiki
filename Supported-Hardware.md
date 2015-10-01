@@ -51,3 +51,14 @@ Drivers for listed **network transceiver** are provided in the framework
 
 * ESP8266 embedded WiFi radio
 * Any differential RS485 transceiver (through USART)
+
+# Supported Cores
+
+The following table list the supported core for Souliss, using a different core release may result in unstable behavior or compilation errors.
+
+**Souliss v.7.0.6**
+
+| Microcontroller | Core Release | Core Mantainers |
+|:---:|:---:|:---:|
+| Arduino AVR | 1.6.7 | [Arduino.cc](https://github.com/arduino) |
+| ESP8266 | 1.6.5-974-g39819F0 | [ESP8266 Team](https://github.com/esp8266/Arduino) |
