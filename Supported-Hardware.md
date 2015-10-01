@@ -62,4 +62,4 @@ The following table list the supported core for Souliss, using a different core 
 | Moteino AVR | - | [LowPower Lab](https://github.com/LowPowerLab/Moteino) | v7.x |
 | ESP8266 | 1.6.5-974-g39819F0 | [ESP8266 Team](https://github.com/esp8266/Arduino) | v7.0.5 - v7.0.6 |
 
-The **Alpha 6** release of Souliss compiles under Arduino IDE 1.6.x, previous release of Souliss compiles in Arduino IDE 1.6.x and 1.5.x.
+Previous release of Souliss compiles in Arduino IDE 1.6.x and 1.5.x.
