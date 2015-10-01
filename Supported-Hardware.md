@@ -61,6 +61,7 @@ The following table list the supported core for Souliss, using a different core 
 | Microcontroller | Core Release | Core Mantainers |
 |:---:|:---:|:---:|
 | Arduino AVR | 1.6.7 | [Arduino.cc](https://github.com/arduino) |
+| Moteino AVR | - | [LowPower Lab](https://github.com/LowPowerLab/Moteino) |
 | ESP8266 | 1.6.5-974-g39819F0 | [ESP8266 Team](https://github.com/esp8266/Arduino) |
 
 **Souliss v.7.0.5**
@@ -68,6 +69,7 @@ The following table list the supported core for Souliss, using a different core 
 | Microcontroller | Core Release | Core Mantainers |
 |:---:|:---:|:---:|
 | Arduino AVR | 1.6.5 | [Arduino.cc](https://github.com/arduino) |
+| Moteino AVR | - | [LowPower Lab](https://github.com/LowPowerLab/Moteino) |
 | ESP8266 | 1.6.5-974-g39819F0 | [ESP8266 Team](https://github.com/esp8266/Arduino) |
 
 **Souliss v7.0.1 to v.7.0.3**
@@ -75,5 +77,6 @@ The following table list the supported core for Souliss, using a different core 
 | Microcontroller | Core Release | Core Mantainers |
 |:---:|:---:|:---:|
 | Arduino AVR | 1.6.5 | [Arduino.cc](https://github.com/arduino) |
+| Moteino AVR | - | [LowPower Lab](https://github.com/LowPowerLab/Moteino) |
 
 The **Alpha 6** release of Souliss compiles under Arduino IDE 1.6.x, previous release compiles in 1.6.x and previous.
