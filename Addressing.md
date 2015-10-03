@@ -98,6 +98,30 @@ Start the compatibility mode require to include ```#include "conf/Webhook.h"``` 
 
 Have care, the Arduino Ethernet library support **software based** DHCP and DNS for AVR, those require large amount of RAM and FLASH. 
 
+### Define a MAC Address
+
+Based on the transceiver, there are three possible option for the MAC address as per below list:
+
+* Locally Administered MAC Address, these address are for local use and are configured in Souliss by default with the ```AUTO_MAC``` option in *ethUsrCfg.h*. In this case the node use a unique local address within you network, based on the received IP address.
+* MAC Address defined in the transceiver, if the transceiver has a MAC address burned in by the factory that address is used.
+* Manual Defined MAC Address, disabling ```AUTO_MAC``` allow the user to insert its own MAC address.
+
+As example of MAC address defined inSketch
+
+```C
+#define MAC_INSKETCH
+uint8_t MAC_ADDRESS[] = {0x1A, 0xA6, 0x49, 0x6B, 0x00, 0x01};
+
+...
+
+#include "Souliss.h"
+
+setup()
+{
+   ...
+}
+```
+
 # An example of nodes with multiple address
 
 **Gateway Node configured with Static IP and Wireless RF interface**
