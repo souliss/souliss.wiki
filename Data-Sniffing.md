@@ -13,13 +13,26 @@ Data capture is useful for debugging and troubleshooting, a common case is missi
 
 Lets consider the following case: you would capture data between your Android device and a Souliss board, the Android device is connected using a mobile connection and the board is on your local LAN connected via a router to the internet.
 
-To access the data stream between Android and Souliss you need an architecture similar to the one shown below, bridging !WiFi and LAN adapters. This solution uses your PC as a bridge between the !WiFi network (connected to Internet) and Souliss. No special IP setup are required in this case.
+To access the data stream between Android and Souliss you need an architecture similar to the one shown below, bridging WiFi and LAN adapters. This solution uses your PC as a bridge between the !WiFi network (connected to Internet) and Souliss. No special IP setup are required in this case.
 
 ![](https://lh3.googleusercontent.com/-awFe718OvZE/Ua-zlJ6PUHI/AAAAAAAAAeg/A8S7wjrcYYw/s800/CaptureArchitecture.png)
 
 Running a capture software like WireShark let you sniff incoming and outgoing data from your PC, so you have full access to the stream. Souliss packets travel on UDP ports 230 (to boards) and 23000 (to Android)
 
 ![](https://lh3.googleusercontent.com/-u5EcmG0F5i0/Ua-zlJs7yEI/AAAAAAAAAec/gPj_iN-VbcY/s800/Catpure.png)
+
+### MAC Broadcast
+
+A different approach that may not work on all switches is the use of **MAC Broadcast**, this is a set of addresses that router should threat as broadcast, so that can be sniffed on any other device on the broadcast domain (switch).
+
+Use the following *inSketch* statements to define a custom MAC address with *DEBUG* option enabled.
+
+```C
+#define MAC_INSKETCH
+uint8_t MAC_ADDRESS[] = {0x1A, 0xA6, 0x49, 0x6B, 0x00, 0x01};
+#define AUTO_MAC      1
+#define MAC_DEBUG     1
+```
 
 ### Other Data Capture Architectures
 
