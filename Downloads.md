@@ -1,6 +1,6 @@
 # Souliss Download #
 
-Here you can download directly the following parts of the Souliss project
+Here you can download directly the following parts of the Souliss project, if you need a *getting started* have a look [here](Getting Started with Souliss).
 
 * Souliss framework
 * SoulissApp for Android
@@ -11,10 +11,12 @@ Here you can download directly the following parts of the Souliss project
 
 The framework that runs on AVRs is shared as code that you have to compile by yourself using the Arduino IDE or any other tool to compile and upload the code into your board.
 
-**Get the latest code via Git**
-Use Git gives you the opportunity to have your code always updated and share it back easily, is a bit more tricky compared with a simple download (see next paragraph) but we encourage to use it. Refer to [Use Git](Use Git) to have a quick introduction.
+**Get the latest public release via Library Manager**
+The Arduino IDE has a Library Manager that you can use to download Arduino libraries, just search **souliss** and select the latest available release. 
 
 ### Standard Download
+Install Souliss manually using the **Add .ZIP Library** option, you can download the latest release as *zip* archive from the following links.
+
 You can download the library via [Google Drive folder](https://drive.google.com/a/souliss.net/folderview?id=0BzyjHRwlzov4SHFmVm9lTmhPVUU&usp=drive_web#list).
 
 *Description* | *Name* | *Link*
