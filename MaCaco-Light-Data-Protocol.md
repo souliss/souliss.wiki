@@ -198,7 +198,7 @@ In the request of the example, is requested one node starting from the first one
 
 ### Typicals
 
-The   typical  is   a   polling  request  of   the   typicals   contained  into  the   extended  data structure, as per State functional code the request is relevant the whole nodes contained into the extended data structure.
+The   typical  is   a   polling  request  of   the   [Typicals](Typicals)   contained  into  the   extended  data structure, as per State functional code the request is relevant the whole nodes contained into the extended data structure.
 
 Functional Codes :
 
@@ -211,7 +211,7 @@ Typicals Request :
 | :---: | :---: | :---: | :---: |
 | 0x22 | 0xABCD | 0x00 | 0x02 |
 
-Are requested two nodes, the answer contains 16 bytes in the payload where the first 8 bytes are related to the first node (defined by the **Start Offset**) and the following eight are relevant the next node.
+Are requested two nodes, the answer contains will be split in two frames (coming directly from the relevant node) with 8 bytes in the payload containing the Typical values.
 
 While parsing this frame shall be known the number of *SLOTS* (and so of bytes) received for each requested node. This information shall be retrieved by the user interface at first interaction before subscribing data.
 
@@ -219,15 +219,19 @@ Typicals Answer :
 
 | **Functional Code (1 byte)** | **Put in (2 bytes)** | **Start Offset (1 byte)** | **Number Of (1 byte)**||
 | :---: | :---: | :---: | :---: | :---: |
-| 0x32 | 0xABCD | 0x00 | 0x10| 
+| 0x32 | 0xABCD | 0x00 | 0x8| 
 | **Payload (byte 0)** | **Payload (byte 1)** | **Payload (byte 2)** | **Payload (byte 3)** | **Payload (byte 4)**| 
-|0x11 | 0x11 | 0x12| 0x12 | 0x00 |
-| **Payload (byte 5)** | **Payload (byte 6)** | **Payload (byte 7)** | **Payload (byte 8)** | **Payload (byte 9)**| 
-|0x00 | 0x00 | 0x00| 0x11 | 0x11 |
-| **Payload (byte 10)** | **Payload (byte 11)** | **Payload (byte 12)** | **Payload (byte 13)** | **Payload (byte 14)| 
-|0x12 | 0xA0 | 0x12| 0x00 | 0x00 |
-| **Payload (byte 15)** | **Payload (byte 16)** | **Payload (byte 17)** | **Payload (byte 18)** | **Payload (byte 19)**| 
-|0x00 | 0x00 | - | - | - |
+|0x11 | 0x11 | 0x12| 0x12 | 0x21 |
+| **Payload (byte 5)** | **Payload (byte 6)** | **Payload (byte 7)** | **Payload (byte 8)** | **Payload (byte 9)** |
+|0x11 | 0x11 | 0x12| - | - |
+
+| **Functional Code (1 byte)** | **Put in (2 bytes)** | **Start Offset (1 byte)** | **Number Of (1 byte)**||
+| :---: | :---: | :---: | :---: | :---: |
+| 0x32 | 0xABCD | 0x01 | 0x8| 
+| **Payload (byte 0)** | **Payload (byte 1)** | **Payload (byte 2)** | **Payload (byte 3)** | **Payload (byte 4)**| 
+|0x11 | 0x11 | 0x12| 0x12 | 0x21 |
+| **Payload (byte 5)** | **Payload (byte 6)** | **Payload (byte 7)** | **Payload (byte 8)** | **Payload (byte 9)** |
+|0x11 | 0x11 | 0x12| - | - |
 
 ### Force
 
