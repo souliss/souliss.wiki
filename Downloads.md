@@ -12,6 +12,7 @@ Here you can download directly the following parts of the Souliss project, if yo
 The framework that runs on AVRs is shared as code that you have to compile by yourself using the Arduino IDE or any other tool to compile and upload the code into your board.
 
 **Get the latest public release via Library Manager**
+
 The Arduino IDE has a Library Manager that you can use to download Arduino libraries, just search **souliss** and select the latest available release. 
 
 ### Standard Download
