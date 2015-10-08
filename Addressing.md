@@ -28,7 +28,7 @@ SetAddress(address,subnet, supernode);
 
 Nodes with multiple vNet address has multiple communication interface, details on the supported [network architectures](Supported Network Architecture) can give a better overview of the features provided by the networking layer of Souliss.
 
-Examples of possible network configuration with the scope of extending the listening range of a wireless radio or providing routing between different communication interfaces (e.g.: Ethernet and RS485) are [available](Add Multipl Media).
+Examples of possible network configuration with the scope of extending the listening range of a wireless radio or providing routing between different communication interfaces (e.g.: Ethernet and RS485) are [available](Add Multiple Media).
 
 ## Nodes with Ethernet/WiFi Connectivity
 
