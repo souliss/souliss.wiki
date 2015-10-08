@@ -4,20 +4,6 @@ Souliss communication between nodes is based on vNet, a network virtualization l
 
 From the network point of view, vNet offers functionalities that are placed at Layer 3 of the ISO/OSI model without using full broadcast at Layer 2. This technique builds up a sort of Layer 2.5 useful for low performance/consume devices like tiny microcontroller with a few thousand bytes of RAM.
 
-## Why a Layer 2.5 
-If you are interested in more details about the design idea behind vNet, these few words should give a better understanding, if not interested skip this.
-
-Building a complete Layer 2 / Layer 3 stack needs a discovering protocol (an example is ARP) to detect the communication path at Layer 2, in case of Ethernet network the use of hubs/switches with ARP is used to find the communication path. These two devices are basically the two approaches for that discovery:
-
-* In case of Ethernet HUB all frames are broadcasted over the Layer 2, every node in the network records for each IP address of interest the relevant MAC address obtained via ARP.
-
-* In case of Ethernet Switch frames are redirected directly and broadcasted only if the MAC address is not know at the switch, so the switch use the ARP requests to record a communication path. The network nodes are still requested to record relevant MAC
-addresses of their interest.
-
-If we move this concept to a distributed network, like a wireless one without a central device, the facility provided by hub or switches must become distributed over the nodes; this is basically the concept behind the **mesh networks**.
-
-The mesh network are quite complicated and cannot run on microcontrollers with few thounsand bytes of RAM. This is the reason for a Layer 2.5, that discovers the network path at the address level (that is Layer 3 prerogative for IP networks) with a local geographical distribution (that is a Layer 2 prerogrative, for example LANs).
-
 ## Peer to Peer Network 
 
 vNet is intended as a software layer for peer-to-peer communications, so all the drivers for the available communication media are forced as peer-to-peer. There is no concept of server/client, master/slave or similar. The applications on the top of vNet can use out of peer-to-peer its own server/client, master/slave or similar modality.
