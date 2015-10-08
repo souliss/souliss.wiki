@@ -24,7 +24,7 @@
   * [Range Extender](example Radio range extender)
   * [Analog Values](Analog Values)
   * [openHAB Example](openHAB Example)
-  * [ESP8266 WiFi to USART](Example_ESP8266_as_Bridge)
+  * [ESP8266 WiFi to USART](ESP8266 to RS485)
 * Boards
   * [Boards](Supported Hardware Platform)
   * [Product](Product)
