@@ -21,6 +21,29 @@ This board has been largely used in Souliss installation, can be used in network
 
 A previous release has been produced by KMTronics, it has worst power supply regulator circuit and is based on Microchip ENC28J60 and so bigger RAM usage. This board is still supported in Souliss for Ethernet and RS485 usage, combined Ethernet+RS485 is possible but not directly supported due to excessive usage of RAM.
 
+## IONO Relay Board
+
+This is an I/O board with CE certification that holds an Arduino Ethernet, it has
+
+* Six power relay outputs rated for 12A at 250V, which can tolerate large peak currents
+(inrush current) up to 80A, with bistable coil, to minimize the current consumption
+* One analog output 0÷10V controlled by PWM signal
+* Four multi-mode inputs: either to be used as digital or as 0÷10V or 0÷20mA analog
+signals
+* Two digital inputs for potential-free contacts
+* 12/24Vdc or 12/18Vac power supply
+
+## Industruino
+
+This is an Arduino based PLC (with CE certification) available with two Atmel AVR microcontroller, using the relevant I/O board (INDIO) there are
+
+* Eight channels of 24V I/O (no relay)
+* Four channels of 0-10V/4-20mA 18bit Input 
+* Two channels of 0-10V/4-20mA 12bit Output
+* Isolated RS485 transceiver and  isolated power zones
+
+Is supported in Souliss for RS-485 and Ethernet (with an additional Ethernet module based on Wiznet W5500)
+
 ## Freaklabs Chibiduino
 
 The Chibiduino (v1) is a wireless prototyping Arduino compatible board, 
@@ -64,9 +87,9 @@ Generally boards based on AVR microcontroller listed [here](Supported Hardware) 
 
 Refer to [transceiver connection and configuration details](Transceiver Connection) page for details on how wire the supported transceiver and how change the configuration option.
 
-## Expressif ESP8266 based boards
+## Espressif ESP8266 Based Boards
 
-A set of ESP8266 based boards is available from several manufacturer (the main is Expressif) and all can be used with Souliss running directly on the module, this is based on porting of Arduino cores for this SoC. The use of ESP8266 is supported for WiFi and USART-based communication.
+A set of ESP8266 based boards is available from several manufacturer and all can be used with Souliss running directly on the module, this is based on porting of Arduino cores for this SoC. The use of ESP8266 is supported for WiFi and USART-based communication.
 
 Using a 3V3 RS485 transceiver connected to the USART the ESP8266 became a WiFi to RS485 bridge with full Souliss features.
 
