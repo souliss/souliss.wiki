@@ -74,13 +74,15 @@ In order to use ESP8266, you have to install the relevant [cores](Supported Hard
 
 ## Olimex Boards
 
-Olimex has several products based on AVRs with Arduino bootloader that can be used with Souliss as listed below,
+Olimex has several products based on ATmel AVR and Espressif ESP8266 that are actually supported in Souliss,
+
+**Atmel AVR**
 
 * Olimexino-328  (Arduino Duemilanove compatible)
 * Olimexino-32U4 (Arduino Leonardo compatible)
 * AVR T-32U4         (Arduino Leonardo compatible)
 
-Those board has UEXT connector and can be expanded with following modules,
+You can use the following modules through UEXT connector,
 
 * Olimex MOD-ENC28J60
 * Olimex MOD-WIFI
@@ -88,9 +90,13 @@ Those board has UEXT connector and can be expanded with following modules,
 * Olimex MOD-IO2 
 * Olimex MOD-RGB 
 
-Refer to the wiki's [Olimex Support](Olimex Support) page for further details.
-
-A set of products based on ESP8266 are also supported in Souliss, for those no support of UEXT extension is actually available.
+**Espressif ESP8266**
 
 * ESP8266-EVB
 * MOD-WIFI-ESP8266-DEV
+
+You can use the following modules through UEXT connector,
+
+* MOD-RS485
+
+Refer to the wiki's [Olimex Support](Olimex Support) page for further details.
