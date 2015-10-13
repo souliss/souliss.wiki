@@ -109,7 +109,7 @@ This transfer *value* when *pin* is activated into the node *addr* into the assi
 
 ## Send and SendData
 
-The **send and sanddata** are peer-to-peer unicast communication, used to force a logic into a remote node in the Souliss network. Doesn't include any network flooding protection and user code shall care about (see Network Usage).
+The **send** and **senddata** are peer-to-peer unicast communication, used to force a logic into a remote node in the Souliss network. Doesn't include any network flooding protection and user code shall care about (see Network Usage).
 
 ```C
 if(...) Send(addr, slot, command);
