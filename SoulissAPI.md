@@ -332,7 +332,7 @@ U8 RemoteDigInHold(U8 pin, U8 value, U8 value_hold, U16 addr, U8 slot);
 ### RemoteLowDigInHold
 
 ```C
-U8 RemoteLowDigInHold(U8 pin, U8 value, U8 value_hold, UU16 addr, U8 slot);
+U8 RemoteLowDigInHold(U8 pin, U8 value, U8 value_hold, U16 addr, U8 slot);
 ```
 
 ## Read the Memory Area
