@@ -198,7 +198,7 @@ In the request of the example, is requested one node starting from the first one
 
 ### Typicals
 
-The   typical  is   a   polling  request  of   the   [Typicals](Typicals)   contained  into  the   extended  data structure, as per State functional code the request is relevant the whole nodes contained into the extended data structure.
+The   typical  is   a   polling  request  of   the   [Typicals](Typicals)   defined in the nodes, the user interface can request one or multiple node with a single frame and each node will provide its own data.
 
 Functional Codes :
 
@@ -215,7 +215,7 @@ Are requested two nodes, the answer contains will be split in two frames (coming
 
 While parsing this frame shall be known the number of *SLOTS* (and so of bytes) received for each requested node. This information shall be retrieved by the user interface at first interaction before subscribing data.
 
-Typicals Answer :
+Typicals Answer from Node 0 :
 
 | **Functional Code (1 byte)** | **Put in (2 bytes)** | **Start Offset (1 byte)** | **Number Of (1 byte)**||
 | :---: | :---: | :---: | :---: | :---: |
@@ -224,6 +224,8 @@ Typicals Answer :
 |0x11 | 0x11 | 0x12| 0x12 | 0x21 |
 | **Payload (byte 5)** | **Payload (byte 6)** | **Payload (byte 7)** | **Payload (byte 8)** | **Payload (byte 9)** |
 |0x11 | 0x11 | 0x12| - | - |
+
+Typicals Answer from Node 1 :
 
 | **Functional Code (1 byte)** | **Put in (2 bytes)** | **Start Offset (1 byte)** | **Number Of (1 byte)**||
 | :---: | :---: | :---: | :---: | :---: |
