@@ -459,10 +459,10 @@ This example set the node as 192.168.1.17 as IP address with 255.255.255.0 subne
 
 | **Mode** | **Start Offset Value** |
 |:---:|:---:|
-| Gateway with Static IP Address | 0x01 |
-| Gateway with DHCP IP Address | 0x02 |
-| Peer with Static IP Address | 0x03 |
+| Peer with Static IP Address | 0x01 |
 | Peer with DHCP IP Address | 0x04 |
+| Gateway with DHCP IP Address | 0x02 |
+| Gateway with Static IP Address | 0x03 |
 
 Set the WiFi SSID :
 
