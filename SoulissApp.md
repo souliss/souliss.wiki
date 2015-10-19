@@ -47,5 +47,10 @@ For each device are shown its controls and/or a further detail screen, for examp
 * Define Scenarios and Programs (timed, geo-referenced, Sensor-based)
 * Background Service to Set&Forget
 * Customize objects renaming nodes, devices and icons
+* [Voice Commands](SoulissApp-VoiceCommands)
+
+# Partecipate
+
+To SoulissApp2 launcher screen. We are discussing details on a [separate page](SoulissApp - launcher2)
 
 See project [README](https://github.com/souliss/soulissapp/blob/master/README.md) file for other details
