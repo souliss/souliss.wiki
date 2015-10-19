@@ -1,6 +1,6 @@
 # Introduction #
 
-The User Interface is generally the set of tools used to interact with the nodes of the network, an User Interface could be a simple wall switch to power a device remotely or a complex software. 
+The User Interface is generally the set of tools used to interact with the nodes of the network, the _front-end_ needed to illustrate and manipulate a model, in our case made up of many independent nodes. an User Interface could also be a 'real' one, like a wall switch to power a device remotely, a thermostat, or a complex software. 
 
 # User Interfaces for Souliss #
 
@@ -14,8 +14,8 @@ SoulissApp follow a configuration-less approach, it detects automatically the [g
 ![](https://lh4.googleusercontent.com/-nQo-SRuYFOw/Ue3IhgWw33I/AAAAAAAAAVs/kyFEE0RjT48/w283-h471-no/Screenshot_2013-07-08-01-52-41.png) 
 ![](https://lh4.googleusercontent.com/-vrlbcY4uiCU/Ue3IiPGGvyI/AAAAAAAAAV4/YDXT9b_bC5c/w283-h471-no/Screenshot_2013-07-23-01-53-19.png)
 
-SoulissApp allow time and geo-referenced actions, so that you can control your devices based on the information collected by your smartphone. 
-Last, but extremely important, SoulissApp use MaCaco, the Souliss event-based protocol. The time required to notify an event over your network and also event into your smartphone is impressive low.
+SoulissApp allows time and geo-referenced actions, so that you can control your devices based on the information collected by your smartphone, on a higher level of abstraction.
+Last, but extremely important, SoulissApp uses MaCaco, the Souliss event-based protocol. The time required to notify an event over your network and also event into your smartphone is impressively low.
 
 ## openHAB as User Interface ##
 
