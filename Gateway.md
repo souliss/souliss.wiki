@@ -1,10 +1,10 @@
 # Introduction #
 
-Inside a distributed network as the Souliss one, it can be sometimes useful to be able to collect data into a single point. This is in contrast with the distributed architecture, but gives freedom for some application.
+Inside a distributed network like the Souliss one, it can be sometimes useful to be able to collect data into a single point. This is in contrast with the distributed architecture, but gives freedom for some application.
 
 The Gateway is typically used only for the user interfaces that get all data without a prior knowledge of the network itself; the result is a distributed network for the execution of logics, but data collection is centralized and flowing from a single node to an user interface.
 
-## Configure a Gateway ##
+## Configuring a Gateway ##
 
 The Gateway functionality can be enabled using the followinig configuration files, all contained in ```conf/``` folder
 
@@ -15,19 +15,19 @@ The Gateway functionality can be enabled using the followinig configuration file
 | Gateway_wLastin.h | Enable Gateway and partial data persistence |
 | RuntimeGateway.h | Allow the node to be set as Gateway or not at runtime |
 
-As example, to enable a standard Gateway is enough the following configuration file on top of your sketch
+As example, the following configuration file (on top of your sketch) is enough to **enable a standard Gateway**   
 
 ```C
 #include "conf/Gateway.h"
 ```
 
-A Gateway selected node is able to collect data from other nodes via MaCaco on an event basis, data isn't stored, it just goes through the Gateway to the user interfaces (like [SoulissApp](SoulissApp)) that have subscribed it.
+A Gateway selected node is able to collect data from other nodes via MaCaco on an event basis, data isn't stored, it just goes through the Gateway to the user interfaces (like [SoulissApp](SoulissApp)) that have subscribed to it.
 To locally store data from other nodes and serve them through the interfaces, use Persistence and LastIn mode, otherwise only data owned by the node is available.
 
 
 ### Define the Gateway at run-time
 
-In some cases could be useful to enable the Gateway behavior at run-time, for example you can define a backup node to act as a Gateway only if the main one is offline. The following configuration applies:
+In some other cases it could be useful to enable the Gateway behavior at run-time, for example defining a backup node to act as a Gateway only if the main one is off-line. The following configuration applies:
 
 ```C
 #include "conf/RuntimeGateway.h"
@@ -35,7 +35,7 @@ In some cases could be useful to enable the Gateway behavior at run-time, for ex
 
 The **RuntimeGateway** option is mostly similar to the standard **Gateway** but it does not set by default the node as **SuperNode**; this is a configuration setting to be applied at compile time that just requires you to add ```#include "conf/SuperNode.h"``` when needed. Enable the **SuperNode** option only if your node uses multiple communication media.
 
-The node starts behaving as a *Gateway* if ```SetAsGateway(address_of_the_gateway)``` is called, and stops with ```RemoveAsGateway()```, you can know if the node is actually set as *Gateway* using ```GetAsGateway()```.
+The node starts behaving as a *Gateway* if ```SetAsGateway(address_of_the_gateway)``` is called, and stops with ```RemoveAsGateway()```, you can know if the node is actually set as *Gateway* using ```GetAsGateway()``` function.
 
 ### Automatic switch-over between Gateways
 
@@ -84,7 +84,7 @@ _increasedRAM_ = 2 * MaCaco_SLOT * MaCaco_NODES
 70, 4 | 560 bytes
 8, 10 | 160 bytes
 
-By default, the number of nodes and slot is set as (45, 24) and in this case the increase of RAM is of 2160 bytes. In order to run the Persistence mode with this number of nodes and slot, a microcontroller with more than 4 Kbytes of RAM is required.
+By default, the number of nodes and slot is set as (45, 24) and in this case the increase of RAM is of 2160 bytes. In order to run the Persistence mode with this number of nodes and slot, a microcontroller with more than 4 Kbytes of RAM is required, like the cheap [ESP8266](Supported%20Hardware#supported-cores).
 
 If you are using a microcontroller with less RAM, you can reduce the number of nodes and slot to fit the needed RAM into the limits. 
 
@@ -103,7 +103,7 @@ Using _pTypical(node, slot)_ and _pOutput(node, slot)_ considering that _node_ n
 
 # LastIn Mode #
 
-The LastIn Mode is a functionality available on Gateway nodes that stores the last incoming data and offers it for further processing via Interfaces. **It suits the needs of event-based** (rather than polling) **interfaces**. 
+The LastIn Mode is a functionality available on Gateway nodes that stores the last incoming data, then offers it for further processing via Interfaces. **It suits the needs of event-based** (rather than polling) **interfaces**. 
 
 Using the LastIn Mode there is a lower RAM usage if compared to Persistance one
 
