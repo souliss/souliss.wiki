@@ -17,7 +17,7 @@ To read updated commands in your language, look for _strings_voicecommands.xml_ 
 
 * [Italian](https://github.com/souliss/soulissapp/blob/master/soulissLib/src/main/res/values-it/strings_voicecommands.xml)
 
-* [Dutch - TODO]https://github.com/souliss/soulissapp/blob/master/soulissLib/src/main/res/values-nl/strings_voicecommands.xml)
+* [Dutch - TODO](https://github.com/souliss/soulissapp/blob/master/soulissLib/src/main/res/values-nl/strings_voicecommands.xml)
 
 * [Polish](https://github.com/souliss/soulissapp/blob/master/soulissLib/src/main/res/values-pl/strings_voicecommands.xml)
 
