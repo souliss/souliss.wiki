@@ -1,12 +1,12 @@
 # Framework Configuration
 
-The framework configuration is just a collection of settings required to specify the architecture, transceiver and I/O module used in your node, in this way the proper code is automatically compiled and you can run the same sketch over different architectures.
+The framework configuration is just a collection of settings required to specify the architecture, transceiver and I/O module used in your node, in this way the proper code is automatically compiled and you can run the same sketch logic over different architectures.
 
-The configuration is done through `#define` statements that are listed into the general configuration files that are located in `/conf` and `/bconf` folders, you can `#define` most of these setting into the sketch having the opportunity to bind sketch and relevant configuration together, this is called [**INSKETCH**](inSketch).
+The configuration is done through `#define` statements that are listed into the general configuration files. They are located inside `/conf` and `/bconf` folders, you can `#define` most of these setting into the sketch having the opportunity to bind sketch and relevant configuration together, this is called [**INSKETCH**](inSketch).
 
 ## An example configuration
 
-Is easier see how a sketch is configured than explain it, consider the [e01_HelloWorld](https://github.com/souliss/souliss/blob/friariello/examples/ethernet/e01_HelloWorld/e01_HelloWorld.ino), this is configured to run over an Arduino Ethernet or Arduino UNO/Leonardo/Mega with Ethernet shield. The configuration looks like the followings:
+It's easier to see how a sketch is configured than explaining it; consider the [e01_HelloWorld](https://github.com/souliss/souliss/blob/friariello/examples/ethernet/e01_HelloWorld/e01_HelloWorld.ino), this is configured to run over an Arduino Ethernet or Arduino UNO/Leonardo/Mega with Ethernet shield. The configuration looks like the followings:
 
 ```C
 // Configure the framework
@@ -20,13 +20,13 @@ Is easier see how a sketch is configured than explain it, consider the [e01_Hell
 #include "Souliss.h"
 ```
 
-The `#include "bconf/StandardArduino.h"` specify the board type (`bconf` stands for *board configuration*) as Standard Arduino, with a Wiznet W5100 Ethernet Shield (or embed on board like in Arduino Ethernet) `#include "conf/ethW5100.h"` and configured as a [Gateway](Gateway).
+The `#include "bconf/StandardArduino.h"` specifies the board type (`bconf` stands for *board configuration*) as Standard Arduino with a Wiznet W5100 Ethernet Shield (or an embedded one, like in Arduino Ethernet) `#include "conf/ethW5100.h"` and configured as a [Gateway](Gateway).
 
-The files **must be included before the `#include "Souliss.h"` statement, otherwise will not have any effect**.
+The files **must be included before the `#include "Souliss.h"` statement, otherwise it will not have any effect**.
 
 ## List of available configuration files
 
-The following files are located in the `/conf` folder and are used to specify a single piece or functionality required
+The following files are located inside `/conf` folder and are used to specify a single piece or functionality required
 
 | File Name | Description |
 |-----|-----|
@@ -49,7 +49,7 @@ The following files are located in the `/conf` folder and are used to specify a 
 | SmallNetwork.h | Reduce the network size and the relevant RAM usage (must be applied on all nodes) |
 | SuperNode.h | Set the node as SuperNode |
 | usart.h | Use the USART to communicate with other nodes (RS485 and wireless-usart) |
-| usart_fast.h | Use the USART to communicate between two microcontroller directly connected |
+| usart_fast.h | Use the USART to communicate between two microcontrollers directly connected |
 | UserinterfaceLockDown.h | Enable the User Inteface [Lockdown](Security) |
 | WEBCONFinterface.h | Enable the WebConfig Interface |
 | Webhook.h | Include DNS and DHCP, for Wiznet based devices |
@@ -57,11 +57,11 @@ The following files are located in the `/conf` folder and are used to specify a 
 | WirelessExtender.h | Set the node as wireless extender |
 | XMLinterface.h | Enable the XML Interfaface |
 
-You should refer to the guide of each of this functionality to understand when and how those can be used.
+You should refer to the guide of each of these functionalities to fully understand when and how they can be used.
 
 ## List of available board configuration files
 
-The following files are located in the `/bconf` folder and are used to specify a full board including all available functionality.
+The following files are located inside `/bconf` folder and are used to specify a full board including all available functionalities.
 
 | File Name | Description |
 |---|---|
