@@ -17,7 +17,6 @@ As general rule, all the AVR ATmega microcontroller that has an Arduino core can
 
 Drivers for listed **network transceiver** are provided in the framework 
 
-* Atmel AT86RF230 (Wireless - 2.4 GHz IEEE 802.15.4)
 * Nordic nRF24L01 and nRF24L01+ (via Hardware SPI or Software SPI)
 * Wiznet W5100 (Ethernet)
 * Wiznet W5200 (Ethernet)
@@ -25,15 +24,17 @@ Drivers for listed **network transceiver** are provided in the framework
 * Atmel AVR USART
 * Ciseco XRF 900 MHz Radio (through USART)
 * Any differential RS485 transceiver (through USART)
-* HopeRF RFM69HW (Wireless 800-900 MHz)
 
 **Legacy Support**
 
-The following transceiver are supported in Souliss but are not getting the latest features.
+The following transceiver are supported in Souliss but are not getting the latest features:
 
-These Microchip transceiver doesn't include a TCP/IP stack and for this reason runs on *uIP TCP/IP*, this stack support only static IP configuration (doesn't include DHCP), for the same there is no provision of *Dynamic Addressing* features to assign at runtime the **vNet** addresses:
+* Atmel AT86RF230 (Wireless - 2.4 GHz IEEE 802.15.4)
+* HopeRF RFM69HW (Wireless 800-900 MHz)
 * Microchip ENC28J60 (Ethernet)
 * Microchip MRF24WB0MA (WiFi) up to firmware release 0x120C
+
+As general note Microchip transceiver doesn't include a TCP/IP stack and for this reason runs on *uIP TCP/IP*, this stack support only static IP configuration (doesn't include DHCP), for the same there is no provision of *Dynamic Addressing* features to assign at runtime the **vNet**.
 
 ## Additional Atmel ATmega AVR Microcontroller
 
