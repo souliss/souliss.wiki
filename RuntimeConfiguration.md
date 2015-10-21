@@ -108,7 +108,8 @@ void setup()
     SetAsGateway(myvNet_dhcp);                                                     
     SetAddressingServer();
 
-    // Optionally you can specify static addressing
+    // Optionally you can specify static addressing for nodes that has a
+    // static address configured
     SetAsPeerNode(peer_address1, 1);
     SetAsPeerNode(peer_address2, 2);
     
