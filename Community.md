@@ -6,6 +6,7 @@ The following way can be used to communicate:
 
 * **Mailing List / Google Group** : Is a forum accessible via web and email, that can be used to share your result and ask for assistance and support.
 * **Issue Tracker** : Is used to report problems, bug or feature request. Is a way to organize requests and bugs and track the solutions.
+* **Gitter Chat** : Is an open [chat](https://gitter.im/orgs/souliss/rooms#) for *development only* discussion. Start a discussion in the **Mailing List / Google Group** before to propose your development ideas.
 
 ## Souliss Group
 
