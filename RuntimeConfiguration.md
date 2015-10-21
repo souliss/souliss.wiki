@@ -67,7 +67,7 @@ void loop()
 
 ## Dynamic Addressing
 
-In case of *Dynamic Addressing* the [Gateway](Gateway) node acts as addressing server, providing a subnet and an address to nodes. Values are then stored in the EEPROM and reused each time. This features works for all medias and can be mixed in network that has also nodes with static vNet address assigned.
+In case of *Dynamic Addressing* the [Gateway](Gateway) node acts as addressing server, providing a subnet and an address to nodes. Values are then stored in the EEPROM and reused each time. This features works for all medias and can be mixed in network that has also nodes with static vNet address assigned, the addressing server must be an IP (Ethernet / WiFi) device.
 
 To enable the dynamic addressing use ```#include "conf/DynamicAddressing.h"``` configuration option and ```#include "EEPROM.h"```, then on the [Gateway](Gateway) node use 
 
@@ -106,8 +106,11 @@ void setup()
     // Set network parameters
     Souliss_GetIPAddress();                         
     SetAsGateway(myvNet_dhcp);                                                     
-
+    SetAddressingServer();
     ...
+    // Optionally you can specify static addressing
+    SetAsPeerNode(peer_address1, 1);
+    SetAsPeerNode(peer_address2, 2);
 }
 
 ```
