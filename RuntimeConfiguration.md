@@ -107,10 +107,12 @@ void setup()
     Souliss_GetIPAddress();                         
     SetAsGateway(myvNet_dhcp);                                                     
     SetAddressingServer();
-    ...
+
     // Optionally you can specify static addressing
     SetAsPeerNode(peer_address1, 1);
     SetAsPeerNode(peer_address2, 2);
+    
+    ...
 }
 
 ```
