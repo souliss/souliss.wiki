@@ -26,6 +26,14 @@ FAST_50ms() {
 }
 ```
 
+You can create multiple execution with the same periodic rate but with a different **shift** in time, use any value in the *0-255* range to select different shift to balance load between different phases. The ```SHIFT``` can be used only in the FAST group.
+
+```C
+SHIFT_50ms(shift) {
+  ...
+}
+```
+
 ## Souliss APIs List 
 
 The Application Programming Interface are the methods used into an user sketch, those are grouped based on their scope and are defined as C Macro in the [SpeakEasy](https://github.com/souliss/souliss/blob/friariello/base/SpeakEasy.h):
