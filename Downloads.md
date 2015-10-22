@@ -19,11 +19,11 @@ The Arduino IDE has a Library Manager that you can use to download Arduino libra
 ### Standard Download
 Install Souliss manually using the **Add .ZIP Library** option, you can download the latest release as *zip* archive from the following links.
 
-You can download the library via [Google Drive folder](https://drive.google.com/a/souliss.net/folderview?id=0BzyjHRwlzov4SHFmVm9lTmhPVUU&usp=drive_web#list).
+You can download the library via [Google Drive folder](https://drive.google.com/a/souliss.net/folderview?id=0BzyjHRwlzov4SHFmVm9lTmhPVUU&usp=drive_web#list) or via [GitHub release](https://github.com/souliss/souliss/releases).
 
 *Description* | *Name* | *Link*
 ---|---|---
-Stable release | Souliss v7.0.6 | [Download](https://drive.google.com/folderview?id=0BzyjHRwlzov4SmFkUXNNcFJ0LTg&usp=sharing#list)
+Stable release | Souliss v7.1.0 | [Download](https://drive.google.com/folderview?id=0BzyjHRwlzov4SmFkUXNNcFJ0LTg&usp=sharing#list)
 Latest code (may be unstable) | Souliss friariello | [Download](https://github.com/souliss/souliss/archive/friariello.zip)
 Older release | - | [Download](https://drive.google.com/folderview?id=0BzyjHRwlzov4SHFmVm9lTmhPVUU&usp=sharing#list)
 
