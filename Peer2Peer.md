@@ -125,4 +125,4 @@ In case of **SendData** *command* is a pointer to an array of command that has *
 
 A special care in the user sketch should be used in order to avoid communication flood, as rule of thumb the number of frames per second should never be greater than 1 per second. Have always in mind that Souliss communication is *event-based* and all user code shall always publish or send commands on event basis.
 
-So for example, if you connect *RemoteInput* or *publish* to a pushbutton, ensure that only on first press data are sent and avoid to send data for all long time while the button is press.
+So for example, if you connect *SendData* or *publish* to a pushbutton, ensure that only on first press data are sent and avoid to send data for all long time while the button is press.
