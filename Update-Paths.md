@@ -25,30 +25,30 @@ A _Partial Compatibility_ means that your network will mostly continue to work w
 
 Migrating your nodes from a release that has _No Compatibility_ with the new one will result in a break of networking and features until all nodes will be upgraded.
 
-| / | v7 | Alpha 6.1.x | Alpha 6.0.x | Alpha 5.2.x | Alpha 5.1.x | Alpha 4.0.x | Alpha 3.0.x |
+| / | v7.x | Alpha 6.1.x | Alpha 6.0.x | Alpha 5.2.x | Alpha 5.1.x | Alpha 4.0.x | Alpha 3.0.x |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **v7** | F | FN | FN | P | P | - | - |
+| **v7.x** | F | FN | FN | P | P | - | - |
 
-| / | v7 | Alpha 6.1.x | Alpha 6.0.x | Alpha 5.2.x | Alpha 5.1.x | Alpha 4.0.x | Alpha 3.0.x |
+| / | v7.x | Alpha 6.1.x | Alpha 6.0.x | Alpha 5.2.x | Alpha 5.1.x | Alpha 4.0.x | Alpha 3.0.x |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Alpha 6.1.x** | FN | F | FN | P | P | - | - |
 
-| / | v7 | Alpha 6.1.x | Alpha 6.0.x | Alpha 5.2.x | Alpha 5.1.x | Alpha 4.0.x | Alpha 3.0.x |
+| / | v7.x | Alpha 6.1.x | Alpha 6.0.x | Alpha 5.2.x | Alpha 5.1.x | Alpha 4.0.x | Alpha 3.0.x |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Alpha 6.0.x** | FN |FN| F | P | P | - | - |
 
-| / | v7 | Alpha 6.1.x | Alpha 6.0.x | Alpha 5.2.x | Alpha 5.1.x | Alpha 4.0.x | Alpha 3.0.x |
+| / | v7.x | Alpha 6.1.x | Alpha 6.0.x | Alpha 5.2.x | Alpha 5.1.x | Alpha 4.0.x | Alpha 3.0.x |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Alpha 5.2.x** | P |P | P | F | F | - | - |
 
-| / | v7 | Alpha 6.1.x | Alpha 6.0.x | Alpha 5.2.x | Alpha 5.1.x | Alpha 4.0.x | Alpha 3.0.x |
+| / | v7.x | Alpha 6.1.x | Alpha 6.0.x | Alpha 5.2.x | Alpha 5.1.x | Alpha 4.0.x | Alpha 3.0.x |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Alpha 5.1.x** | P | P | P | F | F | - | - |
 
-| / | v7 | Alpha 6.1.x | Alpha 6.0.x | Alpha 5.2.x | Alpha 5.1.x | Alpha 4.0.x | Alpha 3.0.x |
+| / | v7.x | Alpha 6.1.x | Alpha 6.0.x | Alpha 5.2.x | Alpha 5.1.x | Alpha 4.0.x | Alpha 3.0.x |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Alpha 4.0.x** | - | - | - | - | - | F | - |
 
-| / | v7 | Alpha 6.1.x | Alpha 6.0.x | Alpha 5.2.x | Alpha 5.1.x | Alpha 4.0.x | Alpha 3.0.x |
+| / | v7.x | Alpha 6.1.x | Alpha 6.0.x | Alpha 5.2.x | Alpha 5.1.x | Alpha 4.0.x | Alpha 3.0.x |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Alpha 3.0.x** | - | - | - | - | - | -| F |
