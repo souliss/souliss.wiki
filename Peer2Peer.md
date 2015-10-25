@@ -121,6 +121,12 @@ if(...) SendData(addr, slot, command, commandsize);
 
 In case of **SendData** *command* is a pointer to an array of command that has *commadsize* as lenght. Note that **Send** and **SendData** was previously referred as **RemoteInput** and **RemoteInputs**, as legacy option you can still use the old names.
 
+The **Send** and **SendData** is used when the node that owns the data have to send those to another node, rather reading data from the remote node that own the data can be done via **PullData**
+
+```C
+PullData(addr, slot, remote_slot, remote_numbof)
+```
+
 ### Network Usage
 
 A special care in the user sketch should be used in order to avoid communication flood, as rule of thumb the number of frames per second should never be greater than 1 per second. Have always in mind that Souliss communication is *event-based* and all user code shall always publish or send commands on event basis.
