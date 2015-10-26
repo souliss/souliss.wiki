@@ -1,5 +1,7 @@
 # Introduction #
 
+**THIS IS ACTUALLY DEPRECATED, USE OPENHAB INSTEAD**
+
 ZozOt Open Energy Monitor is an Android application that pushes values from [SoulissApp](SoulissApp) (e.g. temperature sensors, humidity sensors, power sensors) on Emoncms Cloud Server (http://www.emoncms.org).
 
 
