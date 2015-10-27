@@ -4,12 +4,17 @@ The class `AutomateReceiver` extends `BroadcastReceiver`, so that [Automate](htt
 
 ![FlowChart](https://lh5.googleusercontent.com/-_ee7pkwjrPE/Vi_31nwvN5I/AAAAAAAAAis/KVVc95tG8js/w483-h859-no/unnamed.png)
 
+## Broadcast Intent method
+
 Use the **Send Broadcast** component under "APPS" blocks. Connect it in your custom flow, like on the example above.
 
 ![Automate Send Broadcast settings](https://lh5.googleusercontent.com/-oMAXgsJoC5Y/Vi_4A3Q0_1I/AAAAAAAAAi0/EpKMFGTs3ik/w483-h859-no/unnamed.png)
 
 use "ACTION" field to specify desired command, using [voice commands](SoulissApp-VoiceCommands) syntax. Receiver class must be `it.angelic.receivers.AutomateReceiver`
 
+## Tasker plug-in method
+
+Another way of controlling SoulissApp via Automate app, is using Tasker compliant plugin. Since SoulissApp supports Tasker, too, this feature is also available. To use it, just choose "Plug-in action" block and select SoulissApp plugin. 
 
 # Tasker Integration
 
