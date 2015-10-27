@@ -53,6 +53,7 @@
  * [Build](Compile-SoulissApp)
  * [Voice Commands](SoulissApp-VoiceCommands)
  * [Tasker and Automate Integrations](SoulissApp-API)
+ * [Troubleshoot](TroubleShootSoulissApp)
 * Source Code
  * [Source Code](Source Code)
  * [Contribute](Contribute)
