@@ -18,9 +18,16 @@ Another way of controlling SoulissApp via Automate app, is using Tasker complian
 
 # Tasker Integration
 
+> Tasker is an app which lets users perform actions based on conditions being met or events occuring. For example, the user may stipulate when an SMS arrives from my brother (event), and the day is Friday (condition), close the [garage door](https://github.com/souliss/souliss/blob/f36f411658460cb47db25c8faec4f4e11f39c5f5/examples/usart/e01_GarageDoor_n2/e01_GarageDoor_n2.ino) (action)
+
+
 ## Action Plugin
 
-Tasker integration implements Tasker's [Action Plugin](http://tasker.dinglisch.net/plugins-intro.html). The plugin lets the user control soulissApp via String commands, pretty much like [voice commands](SoulissApp-VoiceCommands).
+action plugins (also called a setting plugin) will extend the number of things that a user can cause Tasker to do e.g. to allow the user to execute a [scenario](SoulissApp#scenes)
+
+![Tasker Action Plugin](https://lh6.googleusercontent.com/-6NLpPpHBNu8/Vi_70HVowlI/AAAAAAAA1gE/96QAofDJs0A/w500-h889-no/15%2B-%2B1)
+
+This integration implements Tasker's [Action Plugin](http://tasker.dinglisch.net/plugins-intro.html). The plugin lets the user control soulissApp via String commands, pretty much like [voice commands](SoulissApp-VoiceCommands). Just select appropriate plugin and configure it providing desired command.
 
 ## Condition Plugins
 
