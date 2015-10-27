@@ -8,9 +8,19 @@ Use the **Send Broadcast** component under "APPS" blocks. Connect it in your cus
 
 ![Automate Send Broadcast settings](https://lh5.googleusercontent.com/-oMAXgsJoC5Y/Vi_4A3Q0_1I/AAAAAAAAAi0/EpKMFGTs3ik/w483-h859-no/unnamed.png)
 
-use "ACTION" field to specify desired command, using [voice commands]() syntax. Receiver class must be it.angelic.soulissclient.AutomateReceiver
+use "ACTION" field to specify desired command, using [voice commands](SoulissApp-VoiceCommands) syntax. Receiver class must be `it.angelic.receivers.AutomateReceiver`
 
 
 # Tasker Integration
 
-Tasker integration implements Tasker's [Action Plugin](http://tasker.dinglisch.net/plugins-intro.html). The plugin lets the user control soulissApp via String commands, pretty much like [voice commands]().
+## Action Plugin
+
+Tasker integration implements Tasker's [Action Plugin](http://tasker.dinglisch.net/plugins-intro.html). The plugin lets the user control soulissApp via String commands, pretty much like [voice commands](SoulissApp-VoiceCommands).
+
+## Condition Plugins
+
+Implementation is currently [being discussed](https://gitter.im/orgs/souliss/rooms#)
+
+## Event Plugins
+
+Implementation is currently [being discussed](https://gitter.im/orgs/souliss/rooms#)
