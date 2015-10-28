@@ -58,8 +58,8 @@ This integration implements Tasker's [Action Plugin](http://tasker.dinglisch.net
 
 ## Condition Plugins
 
-Implementation is currently [being discussed](https://gitter.im/orgs/souliss/rooms#)
+Implementation is currently [being discussed](https://gitter.im/souliss/soulissapp-intents?source=orgpage)
 
 ## Event Plugins
 
-Implementation is currently [being discussed](https://gitter.im/orgs/souliss/rooms#)
+Implementation is currently [being discussed](https://gitter.im/souliss/soulissapp-intents?source=orgpage)
