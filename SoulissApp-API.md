@@ -30,21 +30,24 @@ The class `AutomateReceiver` extends `BroadcastReceiver`, so that [Automate](htt
 
 Use the **Send Broadcast** component under "APPS" blocks. Connect it in your custom flow, like on the example above.
 
-![Automate Send Broadcast settings](https://lh5.googleusercontent.com/-oMAXgsJoC5Y/Vi_4A3Q0_1I/AAAAAAAAAi0/EpKMFGTs3ik/w483-h859-no/unnamed.png)
+![Automate Send Broadcast settings](https://github.com/souliss/souliss.github.io/blob/master/images/wiki/automate_send_broadcast.png)
 
-use "ACTION" field to specify desired command, using [voice commands](SoulissApp-VoiceCommands) syntax. Receiver class must be `it.angelic.receivers.AutomateReceiver` (choose it from the list), while ACTION must be manually set to "it.angelic.soulissclient.SEND_COMMAND"
+Specify "PACKAGE it.angelic.soulissclient. Use "DATA URI" field to specify desired command, using [voice commands](SoulissApp-VoiceCommands) syntax. Receiver class must be `it.angelic.receivers.AutomateReceiver` (choose it from the list), while ACTION must be manually set to "it.angelic.soulissclient.SEND_COMMAND". Available commands, just to recall them, are:
 
 *  ` [<turn on>|<turn off>|<open>|<close>] [deviceName+] [nodeName+]`
 *  ` [sceneName]`
+*  ` [PING]`
 
 ## Send Command - Tasker plug-in method
 
-Another way of controlling SoulissApp via Automate app, is using Tasker compliant plugin. Since SoulissApp supports Tasker, too, this feature is also available. To use it, just choose "Plug-in action" block and select SoulissApp plugin. 
+Another way of controlling SoulissApp via Automate app, is using Tasker compliant plugin. Since SoulissApp supports Tasker, too, this feature is also available. To use it, just choose "Plug-in action" block and select SoulissApp plugin. You can configure it exactly as it was a [Tasker Souliss plug-in](Action Plugin).
 
  
 ## Receive Broadcast Intent
 
-SoulissApp may be 'overridden' with this receiver, that simply wraps [Macaco](Macaco) frames received from the UDP socket. Create a new Automate block, choosing the *Broadcast Receive* component.
+SoulissApp may be 'overridden' with this receiver, that simply wraps [Macaco](MaCaco%20Light-Data%20Protocol) frames received from the UDP socket. Create a new Automate block, choosing the *Broadcast Receive* component.
+
+![Automate Receive Broadcast flow](https://github.com/souliss/souliss.github.io/blob/master/images/wiki/automate_receive_intent.png)
 
 Data is made available with action `it.angelic.soulissclient.RAW_MACACO_DATA`, the extras will contain raw Macaco datagrams. You could use "OUTPUT VARIABLES" to store received data, in order to make it available to the rest of the flow (the _fiber_)
 
