@@ -6,11 +6,6 @@ Intents are Android asynchronous messages which allow application components to 
 
 ## Interact with SoulissApp
 
-The use of *Intents* allows external application to interact with SoulissApp, the intents share the same syntax of [Voice Commands](SoulissApp VoiceCommands), an external application can send a command via SoulissApp using,
-
-*  ` [<turn on>|<turn off>|<open>|<close>] [deviceName+] [nodeName+]`
-*  ` [sceneName]`
-
 Read the actual state using,
 
 *  ` [<get state>] [deviceName+] [nodeName+]`
@@ -25,23 +20,34 @@ It can be useful to force SoulissApp to get "connected" with the [Gateway](Gatew
 
 You need to use the language settings of your smartphone, refer to [Voice Commands](SoulissApp VoiceCommands) for details.
 
-## Automate Integration
+# Automate Integration
 
 The class `AutomateReceiver` extends `BroadcastReceiver`, so that [Automate](https://play.google.com/store/apps/details?id=com.llamalab.automate) users can use it and interact with SoulissApp.
 
 ![FlowChart](https://lh5.googleusercontent.com/-_ee7pkwjrPE/Vi_31nwvN5I/AAAAAAAAAis/KVVc95tG8js/w483-h859-no/unnamed.png)
 
-## Broadcast Intent method
+## Send Command - Broadcast Intent method
 
 Use the **Send Broadcast** component under "APPS" blocks. Connect it in your custom flow, like on the example above.
 
 ![Automate Send Broadcast settings](https://lh5.googleusercontent.com/-oMAXgsJoC5Y/Vi_4A3Q0_1I/AAAAAAAAAi0/EpKMFGTs3ik/w483-h859-no/unnamed.png)
 
-use "ACTION" field to specify desired command, using [voice commands](SoulissApp-VoiceCommands) syntax. Receiver class must be `it.angelic.receivers.AutomateReceiver`
+use "ACTION" field to specify desired command, using [voice commands](SoulissApp-VoiceCommands) syntax. Receiver class must be `it.angelic.receivers.AutomateReceiver` (choose it from the list), while ACTION must be manually set to "it.angelic.soulissclient.SEND_COMMAND"
 
-## Tasker plug-in method
+*  ` [<turn on>|<turn off>|<open>|<close>] [deviceName+] [nodeName+]`
+*  ` [sceneName]`
+
+## Send Command - Tasker plug-in method
 
 Another way of controlling SoulissApp via Automate app, is using Tasker compliant plugin. Since SoulissApp supports Tasker, too, this feature is also available. To use it, just choose "Plug-in action" block and select SoulissApp plugin. 
+
+ 
+## Receive Broadcast Intent
+
+SoulissApp may be 'overridden' with this receiver, that simply wraps [Macaco](Macaco) frames received from the UDP socket. Create a new Automate block, choosing the *Broadcast Receive* component.
+
+Data is made available with action `it.angelic.soulissclient.RAW_MACACO_DATA`, the extras will contain raw Macaco datagrams. You could use "OUTPUT VARIABLES" to store received data, in order to make it available to the rest of the flow (the _fiber_)
+
 
 # Tasker Integration
 
