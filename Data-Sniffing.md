@@ -15,11 +15,11 @@ Lets consider the following case: you would capture data between your Android de
 
 To access the data stream between Android and Souliss you need an architecture similar to the one shown below, bridging WiFi and LAN adapters. This solution uses your PC as a bridge between the !WiFi network (connected to Internet) and Souliss. No special IP setup are required in this case.
 
-![](https://lh3.googleusercontent.com/-awFe718OvZE/Ua-zlJ6PUHI/AAAAAAAAAeg/A8S7wjrcYYw/s800/CaptureArchitecture.png)
+![](https://raw.githubusercontent.com/souliss/wiki-images/master/misc/CaptureArchitecture.png)
 
 Running a capture software like WireShark let you sniff incoming and outgoing data from your PC, so you have full access to the stream. Souliss packets travel on UDP ports 230 (to boards) and 23000 (to Android)
 
-![](https://lh3.googleusercontent.com/-u5EcmG0F5i0/Ua-zlJs7yEI/AAAAAAAAAec/gPj_iN-VbcY/s800/Catpure.png)
+![](https://raw.githubusercontent.com/souliss/wiki-images/master/misc/Catpure.png)
 
 ### MAC Broadcast
 

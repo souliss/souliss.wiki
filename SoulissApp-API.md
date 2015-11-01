@@ -20,7 +20,7 @@ You need to use the language settings of your smartphone, refer to [Voice Comman
 
 The class `AutomateReceiver` extends `BroadcastReceiver`, so that [Automate](https://play.google.com/store/apps/details?id=com.llamalab.automate) users can use it and interact with SoulissApp.
 
-![FlowChart](https://lh5.googleusercontent.com/-_ee7pkwjrPE/Vi_31nwvN5I/AAAAAAAAAis/KVVc95tG8js/w483-h859-no/unnamed.png)
+![FlowChart](https://raw.githubusercontent.com/souliss/wiki-images/master/misc/unnamed.png)
 
 ## Send Command - Broadcast Intent method
 
@@ -57,7 +57,7 @@ Data is made available with action `it.angelic.soulissclient.RAW_MACACO_DATA`, t
 
 action plugins (also called a setting plugin) will extend the number of things that a user can cause Tasker to do e.g. to allow the user to execute a [scenario](SoulissApp#scenes)
 
-![Tasker Action Plugin](https://lh6.googleusercontent.com/-6NLpPpHBNu8/Vi_70HVowlI/AAAAAAAA1gE/96QAofDJs0A/w500-h889-no/15%2B-%2B1)
+![Tasker Action Plugin](https://raw.githubusercontent.com/souliss/wiki-images/master/misc/Tasker_Screenshot.png)
 
 This integration implements Tasker's [Action Plugin](http://tasker.dinglisch.net/plugins-intro.html). The plugin lets the user control soulissApp via String commands, pretty much like [voice commands](SoulissApp-VoiceCommands). Just select appropriate plugin and configure it providing desired command.
 

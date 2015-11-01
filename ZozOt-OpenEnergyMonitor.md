@@ -27,12 +27,12 @@ ZozOt Open Energy Monitor is an Android application that pushes values from [Sou
 If the commands are correctly executed an *Ok* should appear on the windows browser;
 * On the Emoncms "Input" tab the inputs created before should be visible (see the following screenshot);
 
-![](https://lh4.googleusercontent.com/-K4RyrDeoeKA/U-io73UddVI/AAAAAAAABEw/KLcabMHKDNg/w747-h567-no/ZozOt_1.png)
+![](https://raw.githubusercontent.com/souliss/wiki-images/master/misc/ZozOt_1.png)
 
 * Create at least one feed for each input using the config tool (see Emoncms help for details);
 * Create a dashboard with your preferred visualizations diagram, widgets and text (see Emoncms help for details);
 
-![](https://lh3.googleusercontent.com/-C9c6GmG4bA8/U-io8CVRtrI/AAAAAAAABEs/E7QZEgZDd70/w747-h567-no/ZozOt_2.png)
+![](https://raw.githubusercontent.com/souliss/wiki-images/master/misc/ZozOt_2.png)
 
 ## Step 2 - SoulissApp Setup ##
 
@@ -59,8 +59,8 @@ Option-> Background Services -> Zozzariello (Webserver)
 For each Souliss devices, listed on the left, that you need to bind at an Emoncms input, select the relevant input that appear tapping the Windows at the right. Remember to enable that device tapping it (a blu line should appear under the device name).
 At the end push the *Confirm* button at the bottom of the screen;
 
-![](https://lh3.googleusercontent.com/-hW0DSyzZqaY/U-io8EH56QI/AAAAAAAABEg/I4-eeiNoyzs/w332-h567-no/ZozOt_3.png)
-![](https://lh5.googleusercontent.com/-YlCc5GEVB9c/U-io9PAvGyI/AAAAAAAABE0/OE7RZoDXTtc/w332-h567-no/ZozOt_4.png)
+![](https://raw.githubusercontent.com/souliss/wiki-images/master/misc/ZozOt_3.png)
+![](https://raw.githubusercontent.com/souliss/wiki-images/master/misc/ZozOt_4.png)
 
 * Push the **Enable** button, on ZozOt OpenEnergyMonitor main screen, for start sending data on Emoncms server.
   

@@ -50,7 +50,7 @@ The same would not be implemented for devices that may be battery operated, in t
 
 The easiest way to share the UEXT bus is the use of a ribbon cable with more three headers on it, like the one in the picture
 
-![](https://lh6.googleusercontent.com/-zwhEYhWbAHo/UX5rnaSSB4I/AAAAAAAAATQ/TKd277PtYl4/s800/DarioRibbon.JPG)
+![](https://raw.githubusercontent.com/souliss/wiki-images/master/misc/DarioRibbon.JPG)
 
 To share I2C and SPI is requested to remove from the header where the SPI (trasceiver) device will be connected the pins that are for I2C (and eventually USART), this lets extend only the needed wires to the transceiver.
 
@@ -60,7 +60,7 @@ This is applicable for :
 
 In the picture below we have removed the pins that are used by I2C (SDA, SCK) and in that header will be installed the transceiver.
 
-![](https://lh3.googleusercontent.com/-P5ARnqLxDqw/USFefsTj4oI/AAAAAAAAAOw/Gu_DNu-x2TY/s640/SDC12776.JPG)
+![](https://raw.githubusercontent.com/souliss/wiki-images/master/misc/SDC12776.JPG)
 
 ## Details on I2C Connection ##
 

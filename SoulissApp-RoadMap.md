@@ -11,7 +11,7 @@ App's menus will be inflated with a new _add to..._ option: **add to main screen
 ##Tiles design
 
 * **TAG** will be adopted the same square group view used in TAG screen, with same behaviour. Tapping on it will bring up the TAG detail panel.
-      ![TAG CardView](https://lh5.googleusercontent.com/-1kDmLPSfypo/ViVkA5kNtII/AAAAAAAAAhs/G5sZLjBS7lQ/w534-h463-no/Screenshot_2015-10-19-22-56-20.png)
+      ![TAG CardView](https://raw.githubusercontent.com/souliss/wiki-images/master/misc/Screenshot_2015-10-19-22-56-20.png)
 
 * **Static Buttons** the buttons currently shown. These need to be small, and shall not be removed. This buttons will launch separate activities, exactly like now, to manually handle nodes and devices
     1.  "**Scenes**"
