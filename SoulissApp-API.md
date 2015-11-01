@@ -20,13 +20,13 @@ You need to use the language settings of your smartphone, refer to [Voice Comman
 
 The class `AutomateReceiver` extends `BroadcastReceiver`, so that [Automate](https://play.google.com/store/apps/details?id=com.llamalab.automate) users can use it and interact with SoulissApp.
 
-![FlowChart](https://raw.githubusercontent.com/souliss/wiki-images/master/misc/unnamed.png)
+![FlowChart](https://raw.githubusercontent.com/souliss/wiki-images/master/misc/Automate_SendBroadcast.jpg)
 
 ## Send Command - Broadcast Intent method
 
 Use the **Send Broadcast** component under "APPS" blocks. Connect it in your custom flow, like on the example above.
 
-![Automate Send Broadcast settings](https://github.com/souliss/souliss.github.io/blob/master/images/wiki/automate_send_broadcast.png)
+![Automate Send Broadcast settings](https://raw.githubusercontent.com/souliss/wiki-images/master/misc/automate_send_broadcast.jpg)
 
 Specify "PACKAGE it.angelic.soulissclient. Use "DATA URI" field to specify desired command, using [voice commands](SoulissApp-VoiceCommands) syntax. Receiver class must be `it.angelic.receivers.AutomateReceiver` (choose it from the list), while ACTION must be manually set to "it.angelic.soulissclient.SEND_COMMAND". Available commands, just to recall them, are:
 
@@ -43,22 +43,21 @@ Another way of controlling SoulissApp via Automate app, is using Tasker complian
 
 SoulissApp may be 'overridden' with this receiver, that simply wraps [Macaco](MaCaco%20Light-Data%20Protocol) frames received from the UDP socket. Create a new Automate block, choosing the *Broadcast Receive* component.
 
-![Automate Receive Broadcast flow](https://github.com/souliss/souliss.github.io/blob/master/images/wiki/automate_receive_intent.png)
+![Automate Receive Broadcast flow](https://raw.githubusercontent.com/souliss/wiki-images/master/misc/automate_receive_intent.png)
 
 Data is made available with action `it.angelic.soulissclient.RAW_MACACO_DATA`, the extras will contain raw Macaco datagrams. You could use "OUTPUT VARIABLES" to store received data, in order to make it available to the rest of the flow (the _fiber_)
 
 
 # Tasker Integration
 
-> Tasker is an app which lets users perform actions based on conditions being met or events occuring. For example, the user may stipulate when an SMS arrives from my brother (event), and the day is Friday (condition), close the [garage door](https://github.com/souliss/souliss/blob/f36f411658460cb47db25c8faec4f4e11f39c5f5/examples/usart/e01_GarageDoor_n2/e01_GarageDoor_n2.ino) (action)
+> Tasker is an app which lets users perform actions based on conditions being met or events occuring. For example, the user may stipulate when an SMS arrives from my brother (event), and the day is Friday (condition), close the [garage door](https://github.com/souliss/souliss/tree/friariello/examples/ethernet/e02_GarageDoor_n1) (action)
 
 
 ## Action Plugin
 
 action plugins (also called a setting plugin) will extend the number of things that a user can cause Tasker to do e.g. to allow the user to execute a [scenario](SoulissApp#scenes)
 
-![Tasker Action Plugin](https://raw.githubusercontent.com/souliss/wiki-images/master/misc/Tasker_Screenshot.png)
-
+![Tasker Action Plugin](https://raw.githubusercontent.com/souliss/wiki-images/master/misc/Tasker_Screenshot.jpg)
 This integration implements Tasker's [Action Plugin](http://tasker.dinglisch.net/plugins-intro.html). The plugin lets the user control soulissApp via String commands, pretty much like [voice commands](SoulissApp-VoiceCommands). Just select appropriate plugin and configure it providing desired command.
 
 ## Condition Plugins
