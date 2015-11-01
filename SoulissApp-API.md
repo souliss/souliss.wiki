@@ -58,6 +58,7 @@ Data is made available with action `it.angelic.soulissclient.RAW_MACACO_DATA`, t
 action plugins (also called a setting plugin) will extend the number of things that a user can cause Tasker to do e.g. to allow the user to execute a [scenario](SoulissApp#scenes)
 
 ![Tasker Action Plugin](https://raw.githubusercontent.com/souliss/wiki-images/master/misc/Tasker_Screenshot.jpg)
+
 This integration implements Tasker's [Action Plugin](http://tasker.dinglisch.net/plugins-intro.html). The plugin lets the user control soulissApp via String commands, pretty much like [voice commands](SoulissApp-VoiceCommands). Just select appropriate plugin and configure it providing desired command.
 
 ## Condition Plugins
