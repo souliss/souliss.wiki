@@ -51,3 +51,7 @@ Once you are ready, request a pull so that you code will be merged back into the
 ### Use Git with Arduino IDE
 
 There isn't a seamless way to use Git and the Arduino IDE, the easiest way is to **clone** your Git repository in the **/libraries** folder of the Arduino IDE. In this way you can change your code and test it directly and push it once ready.
+
+### Use Git with Android Studio
+
+Android Studio comes fully GitHub integrated. Just import the project as described on SoulissApp [Readme.md](https://github.com/souliss/soulissapp) and start creating your branches.
