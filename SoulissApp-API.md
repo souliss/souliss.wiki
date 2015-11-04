@@ -63,8 +63,11 @@ This integration implements Tasker's [Action Plugin](http://tasker.dinglisch.net
 
 ## Condition Plugins
 
-Implementation is currently [being discussed](https://gitter.im/souliss/soulissapp-intents?source=orgpage)
+**Condition plugins** are designed to asynchronously reply to a user-specified query. The result value is a boolean, that specificates if the given condition is true. Query must contain the desired status value, to let souliss determine whether the condition is verified or not. For example, the query string "Dining Room light on" would be true if the specified device's output contains "on".
 
-## Event Plugins
+The Souliss condition plugin is available as a "Status Context" in the "Plugin" Tasker category; you can choose it and specify desired condition query.
 
-Implementation is currently [being discussed](https://gitter.im/souliss/soulissapp-intents?source=orgpage)
+Additionally, the query includes the following variables, that will be visible in any tasks that run as a result of a change in plugin state.
+* %devicename - name of the device matched
+* %numtipici - total number of devices in the accessed souliss network
+
