@@ -68,6 +68,6 @@ This integration implements Tasker's [Action Plugin](http://tasker.dinglisch.net
 The Souliss condition plugin is available as a "Status Context" in the "Plugin" Tasker category; you can choose it and specify desired condition query.
 
 Additionally, the query includes the following variables, that will be visible in any tasks that run as a result of a change in plugin state.
-* %devicename - name of the device matched
+* %devicename - name of the matched device (if any)
 * %numtipici - total number of devices in the accessed souliss network
-
+* %devicestatus - actual status of the recognized device (if any)
