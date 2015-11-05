@@ -26,4 +26,4 @@ To read updated commands in your language, look for _strings_voicecommands.xml_ 
 
 * [Russian](https://github.com/souliss/soulissapp/blob/master/soulissLib/src/main/res/values-ru/strings_voicecommands.xml)
 
-A Widget is available to send commands from the launcher screen, too. This feature is still experimental
+A Widget is available to send commands from the launcher screen, too.
