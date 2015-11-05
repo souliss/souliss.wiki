@@ -48,5 +48,6 @@ For each device are shown its controls and/or a further detail screen, for examp
 * Background Service to Set&Forget
 * Customize objects renaming nodes, devices and icons
 * [Voice Commands](SoulissApp-VoiceCommands)
+* [Tasker and Automate Integrations](SoulissApp-API)
 
 See project [README](https://github.com/souliss/soulissapp/blob/master/README.md) file for other details
