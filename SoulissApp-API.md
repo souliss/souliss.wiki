@@ -4,70 +4,80 @@
 
 Intents are Android asynchronous messages which allow application components to request functionality from other Android components. Intents allow the interaction with components from the same applications as well as with components contributed by other applications.
 
-## Yet to be implemented
+> SoulissApp intents can be used from any other Android to interact with SoulissApp and with the Souliss network, so that external application can send commands and receive status.
 
-Read the actual state using,
+There are several implementation of *Itents* in SoulissApp and has been designed to integrate with [Automate](https://play.google.com/store/apps/details?id=com.llamalab.automate&hl=en) and [Tasker](https://play.google.com/store/apps/details?id=net.dinglisch.android.taskerm&hl=en) application for Android.
 
-*  ` [<get state>] [deviceName+] [nodeName+]`
+If you don't want to spend much time on the theory, skip *Generic Intents* and go directly to Automate and Tasker integration.
 
-Open SoulissApp and get directly into a list of devices using,
+## Generic Intents
 
-*  ` [<see node>] [nodeName+]`
+The following intents are available
 
-You need to use the language settings of your smartphone, refer to [Voice Commands](SoulissApp VoiceCommands) for details.
+| **PACKAGE** | **ACTION** |
+|:---:|:---:|
+| it.angelic.soulissclient | it.angelic.soulissclient.SEND_COMMAND |
+| it.angelic.soulissclient | it.angelic.soulissclient.RAW_MACACO_DATA |
 
-# Automate Integration
+**SEND_COMMAND**
 
-The class `AutomateReceiver` extends `BroadcastReceiver`, so that [Automate](https://play.google.com/store/apps/details?id=com.llamalab.automate) users can use it and interact with SoulissApp.
+The *SEND_COMMAND* is used to issue a command through the *DATA URI* that should match the command as per [Voice Commands](SoulissApp VoiceCommands) as per below list:
 
-![FlowChart](https://raw.githubusercontent.com/souliss/wiki-images/master/misc/Automate_SendBroadcast.jpg)
-
-## Send Command - Broadcast Intent method
-
-Use the **Send Broadcast** component under "APPS" blocks. Connect it in your custom flow, like on the example above.
-
-![Automate Send Broadcast settings](https://raw.githubusercontent.com/souliss/wiki-images/master/misc/automate_send_broadcast.jpg)
-
-Specify "PACKAGE it.angelic.soulissclient. Use "DATA URI" field to specify desired command, using [voice commands](SoulissApp-VoiceCommands) syntax. Receiver class must be `it.angelic.receivers.AutomateReceiver` (choose it from the list), while ACTION must be manually set to "it.angelic.soulissclient.SEND_COMMAND". Available commands, just to recall them, are:
-
-*  ` [<turn on>|<turn off>|<open>|<close>] [deviceName+] [nodeName+]`
+*  ` [<turn on>|<turn off>|<open>|<close>] [deviceName+] [nodeName]`
 *  ` [sceneName]`
-*  ` [PING]` (may be useful to force SoulissApp to get "connected" with the [Gateway](Gateway))
+*  ` [PING]` useful to force SoulissApp to get "connected" with the [Gateway](Gateway)
 
-## Send Command - Tasker plug-in method
+As example, an Intent like the below one will turn on a light called *Main Light* in SoulissApp. You have to use the language setting for SoulissApp, the commands available in the supported languages are listed [here](SoulissApp-VoiceCommands).
 
-Another way of controlling SoulissApp via Automate app, is using Tasker compliant plugin. Since SoulissApp supports Tasker, too, this feature is also available. To use it, just choose "Plug-in action" block and select SoulissApp plugin. You can configure it exactly as it was a [Tasker Souliss plug-in](Action Plugin).
+```
+PACKAGE  =  it.angelic.soulissclient
+ACTION   =  it.angelic.soulissclient.SEND_COMMAND
+DATA URI =  turn on main light
+```
 
- 
-## Receive Broadcast Intent
+You can use multiple deviceName in the same command, renaming your devices with a unique name is reccomended. Consider to don't use spaces in names if you have multiple devices with similar name. 
 
-SoulissApp may be 'overridden' with this receiver, that simply wraps [Macaco](MaCaco%20Light-Data%20Protocol) frames received from the UDP socket. Create a new Automate block, choosing the *Broadcast Receive* component.
+**RAW_MACACO_DATA**
 
-![Automate Receive Broadcast flow](https://raw.githubusercontent.com/souliss/wiki-images/master/misc/automate_receive_intent.png)
+The *RAW_MACACO_DATA* is used to receive raw frames from the Souliss network, these can be used to identify the state of the network.
 
-Data is made available with action `it.angelic.soulissclient.RAW_MACACO_DATA`, the extras will contain raw Macaco datagrams. You could use "OUTPUT VARIABLES" to store received data, in order to make it available to the rest of the flow (the _fiber_)
+## Automate and Tasker Plugin
 
+The **Plugin** is a special Intent case defined by Tasker and supported in many automation application for Android as Automate. Using the *Plugin* you can send command or receive state in Automate and Tasker.
 
-# Tasker Integration
+### Action Plugin
 
-> Tasker is an app which lets users perform actions based on conditions being met or events occuring. For example, the user may stipulate when an SMS arrives from my brother (event), and the day is Friday (condition), close the [garage door](https://github.com/souliss/souliss/tree/friariello/examples/ethernet/e02_GarageDoor_n1) (action)
+Action Plugin (also called a Setting Plugin) will extend the number of things that a user can cause Tasker to do as execute a [scenario](SoulissApp#scenes), use the following syntax matching the language settings of SoulissApp.
 
+*  ` [<turn on>|<turn off>|<open>|<close>] [deviceName+] [nodeName]`
+*  ` [sceneName]`
+*  ` [PING]` useful to force SoulissApp to get "connected" with the [Gateway](Gateway)
 
-## Action Plugin
+![Action Plugin](https://raw.githubusercontent.com/souliss/wiki-images/master/misc/ActionPlugin.png)
 
-action plugins (also called a setting plugin) will extend the number of things that a user can cause Tasker to do e.g. to allow the user to execute a [scenario](SoulissApp#scenes)
+This integration implements Tasker's [Action Plugin](http://tasker.dinglisch.net/plugins-intro.html). The plugin lets the user control soulissApp via String commands, pretty much like [voice commands](SoulissApp-VoiceCommands).
 
-![Tasker Action Plugin](https://raw.githubusercontent.com/souliss/wiki-images/master/misc/Tasker_Screenshot.jpg)
+Find the Action Plugin in
 
-This integration implements Tasker's [Action Plugin](http://tasker.dinglisch.net/plugins-intro.html). The plugin lets the user control soulissApp via String commands, pretty much like [voice commands](SoulissApp-VoiceCommands). Just select appropriate plugin and configure it providing desired command.
+|  | **Menu** |
+|:---:|:---:|
+| Automate | Apps, Plugin Action |
+| Tasker | Task, Plugin, SoulissApp |
 
-## Condition Plugins
+### Condition Plugins
 
-**Condition plugins** are designed to asynchronously reply to a user-specified query. The result value is a boolean, that specificates if the given condition is true. Query must contain the desired status value, to let souliss determine whether the condition is verified or not. For example, the query string "Dining Room light on" would be true if the specified device's output contains "on".
+**Condition Plugins** are designed to asynchronously reply to a user-specified query. The result value is a boolean, that specify if the given condition is true. Query must contain the desired status value, to let SoulissApp determine whether the condition is verified or not. For example, the query string "Dining Room Light On" would be true if the specified device's output is "On".
 
-The Souliss condition plugin is available as a "Status Context" in the "Plugin" Tasker category; you can choose it and specify desired condition query.
+![Condition Plugin](https://raw.githubusercontent.com/souliss/wiki-images/master/misc/ConditionPlugin.png)
+
+Find the Condition Plugin in
+
+|  | **Menu** |
+|:---:|:---:|
+| Automate | Apps, Plugin Decision |
+| Tasker | Profile, Plugin, SoulissApp |
 
 Additionally, the query includes the following variables, that will be visible in any tasks that run as a result of a change in plugin state.
 * %devicename - name of the matched device (if any)
-* %numtipici - total number of devices in the accessed souliss network
+* %numtipici - total number of devices in the accessed Souliss network
 * %devicestatus - actual status of the recognized device (if any)
