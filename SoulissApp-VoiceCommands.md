@@ -2,7 +2,7 @@
 
 From version 1.5.4 you can use your voice to issue commands to Souliss, using phone's language settings. After having enabled the relevant option (in *Services* menu), tap on the mic icon and use one of the following:
 
-*  ` [<turn on>|<turn off>|<open>|<close>] [deviceName+] [nodeName]`
+*  ` [<toggle>|<turn on>|<turn off>|<open>|<close>] [deviceName+] [nodeName]`
 *  ` [sceneName]`
 
 You should talk in the same language of your android device, using <all> keyword to activate multiple commands. 
