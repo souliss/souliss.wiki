@@ -23,7 +23,7 @@ The following intents are available
 
 The *SEND_COMMAND* is used to issue a command through the *DATA URI* that should match the command as per [Voice Commands](SoulissApp VoiceCommands) as per below list:
 
-*  ` [<turn on>|<turn off>|<open>|<close>] [deviceName+] [nodeName]`
+*  ` [<toggle>|<turn on>|<turn off>|<open>|<close>] [deviceName+] [nodeName]`
 *  ` [sceneName]`
 *  ` [PING]` useful to force SoulissApp to get "connected" with the [Gateway](Gateway)
 
