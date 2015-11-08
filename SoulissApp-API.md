@@ -49,7 +49,7 @@ The **Plugin** is a special Intent case defined by Tasker and supported in many 
 
 Action Plugin (also called a Setting Plugin) will extend the number of things that a user can cause Tasker to do as execute a [scenario](SoulissApp#scenes), use the following syntax matching the language settings of SoulissApp.
 
-*  ` [<turn on>|<turn off>|<open>|<close>] [deviceName+] [nodeName]`
+*  ` [<toggle>|<turn on>|<turn off>|<open>|<close>] [deviceName+] [nodeName]`
 *  ` [sceneName]`
 *  ` [PING]` useful to force SoulissApp to get "connected" with the [Gateway](Gateway)
 
