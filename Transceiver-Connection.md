@@ -60,7 +60,7 @@ The HopeRF RFM69HW is a wireless 900 MHz transceiver used in Moteino boards and 
 
 | Microcontroller | Communication Protocol | Chip Select |
 | --- | --- | --- |
-| ATmega328, ATmega1284, ATmega2560 | SPI | SS | 
+| ATmega328, ATmega32U4, ATmega1284 | SPI | SS | 
 
 Each microcontroller use different pin for SPI and SS, refer to [Arduino SPI](http://www.arduino.cc/en/Reference/SPI) for details.
 
@@ -69,14 +69,11 @@ The drivers for RFM69HW use the default SS pins, if you are using an Ethernet tr
 | Microcontroller | Ethernet Transceiver| Communication Protocol | Chip Select |
 | --- | --- | --- | --- |
 | ATmega328 | W5100/W5200 | SPI | 7 | 
+| ATmega32U4 | W5100/W5200 | SPI | 11 | 
 | ATmega1284 | W5100/W5200 | SPI | 49 |
-| ATmega2560 | W5100/W5200 | SPI | 10 |
 | ATmega328 | W5500 | SPI | 8 | 
+| ATmega32U4 | W5500 | SPI | 11 | 
 | ATmega1284 | W5500 | SPI | 49 |
-| ATmega2560 | W5500 | SPI | 10 |
-| ATmega328 | ENC28J60 | SPI | 7 | 
-| ATmega1284 | ENC28J60 | SPI | 49 |
-| ATmega2560 | ENC28J60 | SPI | 10 |
 
 ## USART (RS485)
 
