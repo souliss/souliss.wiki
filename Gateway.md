@@ -74,7 +74,7 @@ If the Persistence Mode is active, the static use of RAM will increase drastical
 
 As rule of thumb, the RAM usage growth can be calculated as (refer to [MaCacoCfg.h](https://github.com/souliss/souliss/blob/friariello/conf/frame/MaCacoCfg.h)
 ```C
-_increasedRAM_ = 2 * MaCaco_SLOT * MaCaco_NODES
+increasedRAM = 2 * MaCaco_SLOT * MaCaco_NODES
 ```
 
 (Nodes, Slot) | Increase in RAM
@@ -109,7 +109,7 @@ Using the LastIn Mode there is a lower RAM usage if compared to Persistance one
 
 As rule of thumb the RAM usage growth can be calculated as
 ```C
-_increasedRAM_ = 2 * MaCaco_NODES + 2 * MaCaco_SLOT * MaCaco_L_BUFSIZE
+increasedRAM = 2 * MaCaco_NODES + 2 * MaCaco_SLOT * MaCaco_L_BUFSIZE
 ```
 
 With default configuration the number of data frames stored (MaCaco_L_BUFSIZE) is 3.
