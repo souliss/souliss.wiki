@@ -80,3 +80,21 @@ Using the ```RoutingTable``` you can specify the network structure with a great 
 
 Use the ```START_PeerJoin();``` in the *FAST* phases of *loop()* to let the node broadcast a *join* frame until it receives a subscription from the [Gateway](Gateway). The same broadcast frame is used by all SuperNode to understand where the node is located in the network and the path to reach it.
 In order to refresh periodically the routing table of SuperNodes the use of ```SLOW_PeerJoin();``` in the *SLOW* phases of *loop()* is required.
+
+## Multiple segment of the same Media
+
+For wireless and RS485 you can have multiple segment that are not directly interconnected, but are bridged through an Ethernet/WiFi node. In this case simply assign a new subnet for each segment and provide routing path where required.
+
+An addressing scheme is shown below, nodes are bridged through **M3** and subnet *0xAB00* and each of the RS485 segment has its own subnet *0xD000* and *0xD100*.
+
+| Node ID | Node Type | Node Description | IP Address | vNet Address M3 | vNet Address M5 |
+|:---:|---|---|:---:|:---:|:---:|
+|0| Arduino AVR with W5100 | Gateway Node |  192.168.1.77 | 0xAB01 | - |
+|1| ESP8266 | Bridge Node | DHCP | 0xAB02 | 0xD001 |
+|2| Arduino AVR | Peer Node | - | - | 0xD002 |
+|3| ESP8266 | Bridge Node | DHCP | 0xAB03 | 0xD101 |
+|4| Arduino AVR | Peer Node | - | - | 0xD102 |
+
+If you are not using any automatic path detection (see below) your Gateway will not be able to recognize the two segments until adding a proper routing path that will instruct to route data for *0xD000* subnet trough *0xAB02* and *0xD100* through *0xAB03*.
+
+An [example](ESP8266%20to%20RS485) is available.
