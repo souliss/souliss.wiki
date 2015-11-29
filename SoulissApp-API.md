@@ -1,7 +1,5 @@
 # Intents
 
-**FEATURE ON THIS PAGE ARE UNDER DEVELOPMENT**
-
 Intents are Android asynchronous messages which allow application components to request functionality from other Android components. Intents allow the interaction with components from the same applications as well as with components contributed by other applications.
 
 > SoulissApp intents can be used from any other Android to interact with SoulissApp and with the Souliss network, so that external application can send commands and receive status.
