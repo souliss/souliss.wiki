@@ -7,6 +7,10 @@
 * User Interfaces
   * [Introduction](User Interfaces)
   * [SoulissApp](SoulissApp) 
+    * [Build](Compile-SoulissApp)
+    * [Voice Commands](SoulissApp-VoiceCommands)
+    * [Tasker and Automate Integrations](SoulissApp-API)
+    * [Troubleshoot](TroubleShootSoulissApp)
   * [openHAB Binding](openHAB Binding)
 * Build your Souliss
   * [Gateway](Gateway)
@@ -47,11 +51,6 @@
   * [Security](Security and Remote Access)
   * [Data Sniffing](Data Sniffing)
   * [Troubleshoot Souliss](TroubleShootSouliss)
-* SoulissApp
-  * [Build](Compile-SoulissApp)
-  * [Voice Commands](SoulissApp-VoiceCommands)
-  * [Tasker and Automate Integrations](SoulissApp-API)
-  * [Troubleshoot](TroubleShootSoulissApp)
 * Source Code
   * [Source Code](Source Code)
   * [Contribute](Contribute)
