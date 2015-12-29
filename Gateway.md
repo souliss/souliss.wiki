@@ -131,7 +131,8 @@ Assuming that you are looking for the value in *node 1, slot 2*:
 #include "conf/Gateway_wLastin.h"
 
 uint8_t value_node1_slot2=0;
-float   value_node1_slot4=0; 
+float   value_node1_slot4=0;
+
 setup() {
 
   ...
