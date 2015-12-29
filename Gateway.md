@@ -2,7 +2,7 @@
 
 Inside a distributed network like the Souliss one, it can be sometimes useful to be able to collect data into a single point. This is in contrast with the distributed architecture, but gives freedom for some application.
 
-The Gateway is used only for the user interfaces that get all data without a prior knowledge of the network itself; the result is a distributed network for the execution of logics, but data collection is centralized and flowing from a single node to an user interface.
+The Gateway is used only for the user interfaces that get all data without a prior knowledge of the network itself; the result is a distributed network for the execution of logic, but data collection is centralized and flowing from a single node to an user interface.
 
 ## Configuring a Gateway ##
 
@@ -23,7 +23,6 @@ As example, the following configuration file (on top of your sketch) is enough t
 
 A Gateway selected node is able to collect data from other nodes via MaCaco on an event basis, data isn't stored, it just goes through the Gateway to the user interfaces (like [SoulissApp](SoulissApp)) that have subscribed to it.
 To locally store data from other nodes and serve them through the interfaces, use Persistence and LastIn mode, otherwise only data owned by the node is available.
-
 
 ### Define the Gateway at run-time
 
@@ -73,6 +72,7 @@ The Persistance Mode is an available functionality for Gateway nodes that makes 
 If the Persistence Mode is active, the static use of RAM will increase drastically according to the number of NODES and SLOT configured in your network. 
 
 As rule of thumb, the RAM usage growth can be calculated as (refer to [MaCacoCfg.h](https://github.com/souliss/souliss/blob/friariello/conf/frame/MaCacoCfg.h)
+
 ```C
 increasedRAM = 2 * MaCaco_SLOT * MaCaco_NODES
 ```
@@ -101,22 +101,59 @@ Using _pTypical(node, slot)_ and _pOutput(node, slot)_ considering that _node_ n
 #define	pOutput(node,slot)      memory_map[pOUT+slot+(node*MaCaco_NODES*MaCaco_SLOT)]
 ```
 
-# LastIn Mode #
+# LastIn Mode
 
-The LastIn Mode is a functionality available on Gateway nodes that stores the last incoming data, then offers it for further processing via Interfaces. **It suits the needs of event-based** (rather than polling) **interfaces**. 
+**FEATURE IN DEVELOPMENT, ASK ON THE COMMUNITY MAILING LIST**
 
-Using the LastIn Mode there is a lower RAM usage if compared to Persistance one
+The LastIn Mode is a functionality available on Gateway nodes that stores the last incoming data, then offers it for further processing via Interfaces. **It suits the needs of event-based** (rather than polling) **interfaces** and can be used to intercept data and pushing them to external interfaces, like a cloud service or others.
 
-As rule of thumb the RAM usage growth can be calculated as
+The LastIn Mode has been designed to easily transfer few data, it doesn't suit an intensive data use. Using the LastIn Mode there is a lower RAM usage if compared to Persistance one, as rule of thumb the RAM usage growth can be calculated as
 ```C
-increasedRAM = 2 * MaCaco_NODES + 2 * MaCaco_SLOT * MaCaco_L_BUFSIZE
+increasedRAM = MaCaco_L_BUFSIZE + MaCaco_SLOT * MaCaco_L_BUFSIZE
 ```
 
-With default configuration the number of data frames stored (MaCaco_L_BUFSIZE) is 3.
+With default configuration the number of data frames stored (MaCaco_L_BUFSIZE) is 5.
 
 (Nodes, Slot) | Increase in RAM
 --- | ---
-30, 35 | 330 bytes
-45, 24 | 234 bytes
-70, 4 | 164 bytes
-8, 10 | 76 bytes
+30, 35 | 180 bytes
+45, 24 | 125 bytes
+70, 4 |  25 bytes
+8, 10 | 55 bytes
+
+## Retrieve data in LastIn Mode 
+
+The LastIn Mode is a queue that fits a number of nodes equal to MaCaco_L_BUFSIZE, new data overwrite the older ones. Data transferred by Peer nodes to the Gateway in subcription, are then stored in the LastIn buffer until used or overwritten, for this reason the best is check for data just after the data processing of the Gateway.
+
+Assuming that you are looking for the value in *node 1, slot 2*:
+
+```C
+#include "conf/Gateway_wLastin.h"
+
+uint8_t value_node1_slot2=0;
+float   value_node1_slot4=0; 
+setup() {
+
+  ...
+
+}
+
+loop(){
+
+  ...
+  
+  FAST_GatewayComms();
+
+  FAST_90ms() {
+    if(LastIn_IsData(1)) {
+      value_node1_slot2 = LastIn_GetData(1, 2);
+      value_node2_slot4 = LastIn_GetAnalog(1, 4);
+      LastIn_ClearData(1);
+    }
+  }
+}
+```
+
+In this way the variable *value_node1_slot2* will be constantly updated with the target value, with a lower RAM consumption compared to a **Persistence** mode where all values are stored.
+
+The Peer node always transfer the whole set of data it owns, so you can access multiple times the values from different slot in a node before use the ```LastIn_ClearData(id)``` that frees the space.
