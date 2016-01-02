@@ -121,11 +121,31 @@ if(...) SendData(addr, slot, command, commandsize);
 
 In case of **SendData** *command* is a pointer to an array of command that has *commadsize* as lenght. Note that **Send** and **SendData** was previously referred as **RemoteInput** and **RemoteInputs**, as legacy option you can still use the old names.
 
-The **Send** and **SendData** is used when the node that owns the data have to send those to another node, rather reading data from the remote node that own the data can be done via **PullData**
+## PullData
+
+The **Send** and **SendData** is used when the node that owns the data have to send those to another node, rather reading data from the another node in the network can be done via **PullData**
 
 ```C
 PullData(addr, slot, remote_slot, remote_numbof)
 ```
+
+Where *addr* is the *vNet address* of the node from where data shall be read, *slot* is the input slot where data will be placed, *remote_slot* is the starting node from where data should be read a number of *remote_numof* bytes will be read.
+Consider that *PullData* reads the output state from a node in the network and place the result in the input slot, so you may need to manipulate data before use it.
+
+As example, a [Lamp/T11](https://github.com/souliss/souliss/wiki/Typical_T1n) has the following input and outputs values:
+
+    Input values: 
+    -  1(hex) as command, toggle the output 
+    -  2(hex) as command, the output move to ON
+    -  4(hex) as command, the output move to OFF
+    - >30(hex) as command, time the output to ON
+    -  0(hex) as command, no action
+
+    Output values:
+    -  0(hex) for output OFF,
+    -  1(hex) for output ON.
+
+As result, reading a T11 the output values will be available as 0 for lamp OFF and 1 for lamp ON. These values cannot be used directly as command into another T11 as this doesn't reflect the input values. So just after *PullData* use an *if, else* statement to convert the values.
 
 ### Network Usage
 
