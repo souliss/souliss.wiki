@@ -404,7 +404,7 @@ void setup() {
     SetAddress(network_address, network_my_subnet, network_my_supern);
 
     // Set the typical to use
-    SetT13(SWITCH_NODE3);
+    Set_T13(SWITCH_NODE3);
 }
 
 //*******************************************************
