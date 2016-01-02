@@ -38,8 +38,8 @@ Suppose to setup a node with a single lamp you want to control. At first, setup(
 
 // Set the typical logic to use, T11 is a ON/OFF Digital Output with Timer Option
 
-SetT11(SLOT_LIGHT1);
-SetT11(SLOT_LIGHT2);
+Set_T11(SLOT_LIGHT1);
+Set_T11(SLOT_LIGHT2);
 ```
 
 Writing a command in the INPUT assigned for that lamp will result in a command, no matter from where this is coming. The code below attaches hardware PIN 2 and 3 to relevant slots, so that inputs on those pins are translated to toggle (ON / OFF) commands:
