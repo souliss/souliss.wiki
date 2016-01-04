@@ -1,7 +1,5 @@
 # Introduction #
 
-  **SOME OF THE FEATURES ARE DEVELOPMENT, ASK ON THE COMMUNITY MAILING LIST**
-
 Inside a distributed network like the Souliss one, it can be sometimes useful to be able to collect data into a single point. This is in contrast with the distributed architecture, but gives freedom for some application.
 
 The Gateway is used only for the user interfaces that get all data without a prior knowledge of the network itself; the result is a distributed network for the execution of logic, but data collection is centralized and flowing from a single node to an user interface.
