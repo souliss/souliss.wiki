@@ -86,10 +86,10 @@ void setup()
     pinMode(3, INPUT);
 
     // Set network parameters
-    SetIPAddress(ip_address, subnet_mask, myvNet_supern);
+    SetIPAddress(ip_address, subnet_mask, ip_gateway);
     SetAsGateway(myvNet_address);                                   // Set this node as gateway for SoulissApp  	
     
-    SetAddress(rf24_bridge, myvNet_subnet, network_my_supern);
+    SetAddress(rf24_bridge, myvNet_subnet, myvNet_supern);
 
     // The gateway is always node 0, so remote nodes begin at node 1, nodes has to be numbered without gaps.
     SetAsPeerNode(0x6502, 1); // Node on same subnet this is node 1
