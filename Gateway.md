@@ -1,5 +1,7 @@
 # Introduction #
 
+**FEATURE IN DEVELOPMENT, ASK ON THE COMMUNITY MAILING LIST**
+
 Inside a distributed network like the Souliss one, it can be sometimes useful to be able to collect data into a single point. This is in contrast with the distributed architecture, but gives freedom for some application.
 
 The Gateway is used only for the user interfaces that get all data without a prior knowledge of the network itself; the result is a distributed network for the execution of logic, but data collection is centralized and flowing from a single node to an user interface.
@@ -114,8 +116,6 @@ if(Persistence_IsData(node)) {
 ```
 
 # LastIn Mode
-
-**FEATURE IN DEVELOPMENT, ASK ON THE COMMUNITY MAILING LIST**
 
 The LastIn Mode is a functionality available on Gateway nodes that stores the last incoming data, then offers it for further processing via Interfaces. **It suits the needs of event-based** (rather than polling) **interfaces** and can be used to intercept data and pushing them to external interfaces, like a cloud service or others.
 
