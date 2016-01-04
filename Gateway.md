@@ -101,6 +101,18 @@ Using _pTypical(node, slot)_ and _pOutput(node, slot)_ considering that _node_ n
 #define	pOutput(node,slot)      memory_map[pOUT+slot+(node*MaCaco_NODES*MaCaco_SLOT)]
 ```
 
+Even if data are always available, you could use triggers to identify changed data using
+
+```C
+if(Persistence_IsData(node)) {
+  // Data in node with number id are changed and available as pOutput(node, slot)
+  ...
+
+  // Once completed flag data as used
+  Persistence_ClearData(node);
+}
+```
+
 # LastIn Mode
 
 **FEATURE IN DEVELOPMENT, ASK ON THE COMMUNITY MAILING LIST**
