@@ -81,6 +81,8 @@ Using the ```RoutingTable``` you can specify the network structure with a great 
 Use the ```START_PeerJoin();``` in the *FAST* phases of *loop()* to let the node broadcast a *join* frame until it receives a subscription from the [Gateway](Gateway). The same broadcast frame is used by all SuperNode to understand where the node is located in the network and the path to reach it.
 In order to refresh periodically the routing table of SuperNodes the use of ```SLOW_PeerJoin();``` in the *SLOW* phases of *loop()* is required.
 
+Generally only bridging data with a SuperNode that has Ethernet/WiFi with *M1* and/or *M3* allow the automatic detection of the path, because frames carries also the address of the middle SuperNode in between and this allow the build of the routing table at runtime.
+
 ## Multiple segment of the same Media
 
 For wireless and RS485 you can have multiple segment that are not directly interconnected, but are bridged through an Ethernet/WiFi node. In this case simply assign a new subnet for each segment and provide routing path where required.
