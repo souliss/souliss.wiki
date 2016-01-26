@@ -167,4 +167,12 @@ loop(){
 
 In this way the variable *value_node1_slot2* will be constantly updated with the target value, with a lower RAM consumption compared to a **Persistence** mode where all values are stored.
 
-The Peer node always transfer the whole set of data it owns, so you can access multiple times the values from different slot in a node before use the ```LastIn_ClearData(id)``` that frees the space.
+The Peer node always transfer the whole set of data it owns, so you can access multiple times the values from different slot in a node before use the ```LastIn_ClearData(nodeid)``` that frees the space.
+
+The following are available for **LastIn**
+
+```C
+LastIn_IsData(nodeid);
+LastIn_GetData(nodeid, nodeslot);
+LastIn_GetAnalog(nodeid, nodeslot);
+```
