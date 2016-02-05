@@ -4,13 +4,28 @@ In some cases, you are not able to get in communication with nodes within your S
 
 ## Serial Console ##
 
-Using the serial connection between the board(s) and your PC you can retrieve the log and follow the frames that are processed by your node. By default is used the hardware USART of your microcontroller that in most of the boards is available as _Virtual COM_ to your USB connector.
+Using the serial connection between the board(s) and your PC you can retrieve the log and follow the frames that are processed by your node. By default is used the hardware USART of your microcontroller that in most of the boards is available as *Virtual COM* to your USB connector.
 
-You can use the _Serial Monitor_ of the Arduino IDE or other equivalent softwares. We strongly suggest the use of !PuTty that allows you to flush the content into a file.
+You can use the *Serial Monitor* of the Arduino IDE or other equivalent software. We strongly suggest the use of PuTty that allows you to flush the content into a file. By default the log is printed trough *Serial* object, you can define a different object [inSketch](inSketch) using the following statements:
+
+```
+#define SERIALPORT_INSKETCH
+#define LOG          Serial
+```
+Any object that support the same API as the Arduino Serial is allowed, so that you can print logs on any interface (example over a TCP/IP channel). Is required to setup manually the object used to print, using the default *Serial* object you need to add into the setup the following code:
+
+```C
+Serial.begin(9600);
+```
+
+Most of the debug messages are loaded into the FLASH, some are instead in the RAM. Please consider this when using debugs, because it can crash the nodes. Is mandatory to remove the debug mode for normal operation.
+
+Please note that microcontroller that use a *simulated virtual COM* (like ATMega32U4 on Arduino Leonardo) can be affected in case of large use of RAM. This can prevent the microcontroller to simulate the virtual COM and this will brick your board and require to reload the boot-loader through ICSP.
+Compile your sketch without downloading it to the board, check the RAM and load it only if you are not hitting the 80% threshold of used RAM.
 
 ## Enable the Debug Mode ##
 
-Some components of Souliss has a _Debug / Logging mode_ that can be activated from the _user configuration files_ located into the _souliss/conf_ folder of your IDE. Below the list of such components:
+Some components of Souliss has a *Debug / Logging mode* that can be activated from the *user configuration files* located into the *souliss/conf* folder. Below the list of such components:
 
 | Component or Layer | Debug Option | Configuration File |
 |---|---|---|
@@ -20,18 +35,6 @@ Some components of Souliss has a _Debug / Logging mode_ that can be activated fr
 | Modbus | MODBUS_DEBUG | SoulissCfg.h |
 | XML Interface | XMLSERVER_DEBUG | SoulissCfg.h |
 | Souliss | SOULISS_DEBUG | SoulissCfg.h |
-
-Into the sketch, add into the setup() the following code:
-
-```C
-Serial.begin(9600);
-```
-
-As important note, the debugging messages are loaded into the RAM and consume a quite big amount of, based on your configuration you can have one or more debugging mode set at same time. Using debugging mode can cause crash of the nodes due to the high RAM usage.
-Is mandatory to reset the debug mode for normal operations.
-
-Please note that microcontroller that use a _simulated virtual COM_ (like ATMega32U4 on Arduino Leonardo) can be affected in case of large use of RAM. This can prevent the microcontroller to simulate the virtual COM and this will brick your board and require to reload the boot-loader through ICSP.
-Compile your sketch without downloading it to the board, check the RAM and load it only if you are not hitting the 80% threshold of used RAM.
 
 ## A sample Log ##
 
