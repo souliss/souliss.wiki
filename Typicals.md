@@ -10,6 +10,18 @@ The node has a [data structure](Data Structure) build in *SLOT* and each *TYPICA
 
 Each *TYPICAL* has a predefined set of acceptable input commands and relevant outputs, this allows an easy interaction since it works like an agreement between low-level layer and various clients (android, iOS, whatever)
 
+**NEVER FORGET**
+
+Souliss SLOT are related to the node itself, as example, you can have two **Typicals** with SLOT 0 in the same **souliss network**, but you can't have two **Typicals** with SLOT 0 in the same node.
+
+Be careful that each **Typical** (as you can see below) use one or more slots, ensure that you never overlap *slots*. As example: *T11* use only **one slot**, *T16* **use four slot** and *T19* **two slot**. 
+
+```
+#define MyT19Node 0 //this typical use 2 slot so the next slot available is 2
+#define MyT16Node 2 //this tipical use 4 slot so the next slot available is 6
+#define MyT11Node 6 //this typical use 1 slot so the next slot available is 7
+```
+
 ## Group of Typicals 
 
 The Typicals are grouped in 5 collections
