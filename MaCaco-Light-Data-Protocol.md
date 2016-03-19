@@ -21,7 +21,7 @@ The header of a MaCaco frame has 5 bytes length grouped as follow, due its peer-
 
 The  **Functional  Code**  is  an  identification  code,  while  parsing  the  frame  give information on what have to be done, example of functional codes are : Read request,  Read  answer, Ping  request, Ping  answer, Subscription request, Subscription answer. 
 
-The **Put-in** is an identification code for the frame it-self, the node that starts the communication shall fill in that code and the answer will just echo that value. When receiving an incoming frame, the Put is used to link the received frame to the original request  issued.  Each  device  can  define  the  Put-in  independently.
+The **Put-in** is an identification code for the frame it-self, the node that starts the communication shall fill in that code and the answer will just echo that value. When receiving an incoming frame, the Put-in is used to link the received frame to the original request  issued.  Each  device  can  define  the  Put-in  independently.
 
 The **Start Offset** is the first slot of the [data area](Data Structure) of the node that will receive the request, is used to identify data to read or write on the node, the number of data is specified with **Number Of**. A request frame is the header itself, an answer is the header plus a payload that contains an amount of data equal to **Number Of**. 
 
@@ -31,9 +31,9 @@ Due to it peer-to-peer nature, each node could handle both answer and request, m
 
 Potentially any node can start a communication, MaCaco is connection-less and each iteration is build of just two messages : the answer and the request. There is no acknowledge and consistency check, those are assumed to be carried by the transportation layer. 
 
-There are three types of data flow in MaCaco : **Polling, Pushing and Subscribing**. In **polling mode** a node start a communication with a request, then it will receive the answer once. In **pushing mode** a node start a communication with a force request, and will not receive any answer. In **subscribing mode** a node start a communication with a subscribe request, that notify the interest in some data, after a request an answer follow immediately and later every time that an event occur on the subscribed node a new frame is sent automatically without any new request.
+There are three types of data flow in MaCaco : **Polling, Pushing and Subscribing**. In **polling mode** a node start a communication with a request, then it will receive the answer once. In **pushing mode** a node start a communication with a force request, and will not receive any answer. In **subscribing mode** a node start a communication with a subscribe request, that notify the interest in some data, after a request an answer follow immediately and later every time that an event occur on the subscribed node a new frame is sent automatically.
 
-The subscribing reduce the channel usage, data are transmitted only if necessary and this free resources on nodes. At same time the subscriber may result in long time without any data, so is not know if the subscribed node is still healthy, since subscription are run-time and stored in RAM a reset of a subscribed node result in a broken subscription.
+The subscribing reduce the channel usage, data are transmitted only if necessary and this free resources on nodes. At same time the subscriber may result in long time without any data, so is not known if the subscribed node is still healthy, since subscription are run-time and stored in RAM a reset of a subscribed node result in a broken subscription.
 
 For this reason the subscriber node shall care of periodically renew of it subscriptions, there are no restriction on type of renew method to be used and each subscriber can use its own. The suggested mode is an adaptive polling, for each subscription is defined an healthy value that start from a predefined value, lower is the healthy greater is the polling rate and lower is the timeout time.
 This technique allow an hybrid data flow, at very begin is similar to a polling and if answers are received in time then the time-out is increased, for an healthy node the polling rate is low to hours. In case of dirty communication channel, the healthy value goes to a middle value that result in a greater rate that helps to recover missed frames due to channel errors.
@@ -194,7 +194,7 @@ Subscription answer :
 
 The **Number Of** values in the request is *0x01* and the number of bytes in the answer frame is *0x08*, this because in the communication with the gateway Start Offset and Number Of are no longer related to bytes but to nodes. The **Start Offset** is the first node to consider and the **Number Of** is the number of nodes to retrieve.
 
-In the request of the example, is requested one node starting from the first one and the answer contains a number of bytes equal to the number of *SLOTS* multiplied by the number of requested nodes, in the example is assumed that a node contains slots for 8 bytes. In the answer Number Of is the number of bytes in the payload.
+The subscription answer always refer to a single node, so requesting N nodes will result in N separated frames, one for each node.
 
 ### Typicals
 
