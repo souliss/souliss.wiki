@@ -51,6 +51,6 @@ This by default saves in EEPROM the allowed user interface, to have them persist
 SetUserInterface(addr);
 ```
 
-The ```addr``` is the address combining the User Index (from 0x01 to 0x64) and Node Index (from 0x01 to 0xFE) and is an unique identifier for each user interface. In SoulissApp this is defined at firstboot and is available in the Network menu, rather for openHAB are defined in *.\openhab\configurations\openhab.cfg*.
+The ```addr``` is the address combining the User Index (*from 0x01 to 0x64*) and Node Index (*from 0x01 to 0xFE*) and is an unique identifier for each user interface. In SoulissApp this is defined at firstboot and is available in the Network menu, rather for openHAB are defined in *.\openhab\configurations\openhab.cfg*.
 
 In this case you can disable the saves in EEPROM using ```#include "conf/DisableEEPROM.h"```, so that at reboot all entries out of the once defined with *SetUserInterface* are cleared.
