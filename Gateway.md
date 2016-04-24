@@ -158,7 +158,7 @@ loop(){
   FAST_90ms() {
     if(LastIn_IsData(1)) {
       value_node1_slot2 = LastIn_GetData(1, 2);
-      value_node2_slot4 = LastIn_GetAnalog(1, 4);
+      value_node1_slot4 = LastIn_GetAnalog(1, 4);
       LastIn_ClearData(1);
     }
   }
