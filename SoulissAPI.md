@@ -152,7 +152,7 @@ Let a node act as a remote input for another node, it simply force a command int
 RemoteInput(U16 addr, U8 slot, U8 command);
 ```
 
-### Souliss_RemoteInputs
+### RemoteInputs
 
 As previous one, but transfer an array of commands and not a single one.
 
