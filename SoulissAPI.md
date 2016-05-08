@@ -160,10 +160,12 @@ As previous one, but transfer an array of commands and not a single one.
 RemoteInputs(U16 addr, U8 firstslot, U8 *commands, U8 numberof);
 ```
 
-### Souliss_Watchdog 
+### Watchdog 
 
-Build a network watchdog as a virtual chain of nodes, a token is passed from each node to the next one. If one node goes off, the next in the chain didn't receive the token and goes in alarm.
-Each node in the chain can go in alarm, that shall be transferred to a node able to sound the alarm out. Or all nodes shall be able to sound the alarm out.
+Build a network watchdog as a virtual chain of nodes, a token is passed from each node to the next one. If one node goes off, the next in the chain didn't receive the token and goes in alarm. If the node is in alarm, ```Watchdog``` returns the ```alarm_command```.
+Each node in the chain can go returns the alarm state and shall then send that to another node that has a sounder or any other external notification.
+
+Is mandatory that all nodes in the chain share the same value for ```chain_slot```.
 
 ```C
 Watchdog(U16 chain_address, U8 chain_slot, U8 alarm_command);
