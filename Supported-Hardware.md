@@ -57,7 +57,7 @@ Drivers for listed **network transceiver** are provided in the framework
 
 Starting from Arduino IDE 1.6.4 the cores are no longer bundled with the IDE itself and shall be downloaded from the [Board Manager](https://www.arduino.cc/en/Guide/Cores). The following table list the supported core for Souliss, using a different core release may result in unstable behavior or compilation errors.
 
-The supported Arduino IDE release is **1.6.5** with following cores:
+Verify the supported Arduino.cc IDE release and relevant cores for the Souliss release that you are using:
 
 | Microcontroller | IDE Release | Core Release | Core Mantainers | Souliss Release |
 |:---:|:---:|:---:|:---:|:---:|
