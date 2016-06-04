@@ -34,7 +34,7 @@ The following transceiver are supported in Souliss but are not getting the lates
 * Microchip ENC28J60 (Ethernet)
 * Microchip MRF24WB0MA (WiFi) up to firmware release 0x120C
 
-As general note Microchip transceiver doesn't include a TCP/IP stack and for this reason runs on *uIP TCP/IP*, this stack support only static IP configuration (doesn't include DHCP), for the same there is no provision of *Dynamic Addressing* features to assign at runtime the **vNet**.
+As general note Microchip transceiver doesn't include a TCP/IP stack and for this reason runs on *uIP TCP/IP*, this stack support only static IP configuration (doesn't include DHCP), for the same there is no provision of *Dynamic Addressing* features to assign at runtime the **vNet** address.
 
 ## Additional Atmel ATmega AVR Microcontroller
 
