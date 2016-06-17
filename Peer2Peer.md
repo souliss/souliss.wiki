@@ -44,7 +44,7 @@ if(subscribedata(Alarm, mypayload, &mypayload_len))
 }
 ```
 
-You can send up to ```MaCaco_PAYLOAD``` bytes.
+The Publish/Subscribe use a dedicate queue, so the maximum payload length is restricted by```MaCaco_QUEUELEN```. The queue contains also the header of the MaCaco frame (5 bytes) so for each message stored the payload is reduced.
 
 ### Multicast Publish
 
