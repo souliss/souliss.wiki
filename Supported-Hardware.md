@@ -61,8 +61,10 @@ Verify the supported Arduino.cc IDE release and relevant cores for the Souliss r
 
 | Microcontroller | IDE Release | Core Release | Core Mantainers | Souliss Release |
 |:---:|:---:|:---:|:---:|:---:|
-| Arduino AVR |  >= 1.6.5 | >= 1.6.5 | [Arduino.cc](https://github.com/arduino) | v7.x |
-| Moteino AVR | >= 1.6.5 | - | [LowPower Lab](https://github.com/LowPowerLab/Moteino) | v7.x |
+| Arduino AVR | 1.6.5 | 1.6.5 | [Arduino.cc](https://github.com/arduino) | v7.1.x |
+| Moteino AVR | 1.6.5 | - | [LowPower Lab](https://github.com/LowPowerLab/Moteino) | v7.1.x |
+| Arduino AVR | >=1.6.7 | >=1.6.7 | [Arduino.cc](https://github.com/arduino) | v7.2.0 RC |
+| Moteino AVR | >=1.6.7 | - | [LowPower Lab](https://github.com/LowPowerLab/Moteino) | v7.2.0 RC |
 | ESP8266 | 1.6.5 | [1.6.5-947-g39819f0](http://arduino.esp8266.com/stable/package_esp8266com_index.json) | [ESP8266 Team](https://github.com/esp8266/Arduino) | v7.0.5 - v7.0.6 |
 | ESP8266 | 1.6.5 | [1.6.5-1160-gef26c5f](http://arduino.esp8266.com/versions/2.0.0-rc2/package_esp8266com_index.json) | [ESP8266 Team](https://github.com/esp8266/Arduino) | v7.1.x |
 | ESP8266 | 1.6.8 | [2.2.0](http://arduino.esp8266.com/stable/package_esp8266com_index.json) | [ESP8266 Team](https://github.com/esp8266/Arduino) | v7.2.0 RC |
