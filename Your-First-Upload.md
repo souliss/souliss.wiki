@@ -8,11 +8,15 @@ Even if Souliss **allows you to run on wireless and RS485** ([see supported tran
 
 You should be able at least to compile and have the [Blink](http://www.arduino.cc/en/Tutorial/Blink) example running on your board, if not start from the [Getting started guide](http://www.arduino.cc/en/Guide/HomePage) from Arduino.
 
-## Lets start ##
+Verify that you are using a [supported Arduino.cc IDE](https://github.com/souliss/souliss/wiki/Supported%20Hardware#supported-cores), you may need to install manually the **cores** for your board.
 
-Verify the latest support Arduino.cc IDE for Souliss in the [Getting Started Guide](Getting Started with Souliss) and set the **portable** mode creating a folder called *portable* as shown in the below image
+Is suggested to use the Arduino.cc IDE for Souliss in **portable** mode, create a folder called *portable* in the main IDE folder as shown in the below image
 
 ![](https://raw.githubusercontent.com/souliss/wiki-images/master/yourfirstupload/PortableMode.png)
+
+**Note,** once in portable mode the IDE doesn't longer apply any previous setting and you need to reinstall libraries and cores. Using the portable mode is ensured that previous version of libraries and cores doesn't conflict with your actual configuration.
+
+## Lets start ##
 
 In this guide it will be shown how to load the [e01_HelloWorld](https://github.com/souliss/souliss/blob/friariello/examples/ethernet/e01_HelloWorld/e01_HelloWorld.ino) sketch on an Arduino Ethernet or any other compatible board/shield based on Wiznet W5100, if you have an Ethernet Shield based on Microchip ENC28J60 the reference example is [e01_HelloWorld_uIP](https://github.com/souliss/souliss/blob/friariello/examples/ethernet/e01_HelloWorld_uIP/e01_HelloWorld_uIP.ino)
 
