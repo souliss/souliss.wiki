@@ -10,7 +10,9 @@ You should be able at least to compile and have the [Blink](http://www.arduino.c
 
 ## Lets start ##
 
-Verify the latest support Arduino.cc IDE for Souliss in the [Getting Started Guide](Getting Started with Souliss).
+Verify the latest support Arduino.cc IDE for Souliss in the [Getting Started Guide](Getting Started with Souliss) and set the **portable** mode creating a folder called *portable* as shown in the below image
+
+![](https://raw.githubusercontent.com/souliss/wiki-images/master/yourfirstupload/PortableMode.png)
 
 In this guide it will be shown how to load the [e01_HelloWorld](https://github.com/souliss/souliss/blob/friariello/examples/ethernet/e01_HelloWorld/e01_HelloWorld.ino) sketch on an Arduino Ethernet or any other compatible board/shield based on Wiznet W5100, if you have an Ethernet Shield based on Microchip ENC28J60 the reference example is [e01_HelloWorld_uIP](https://github.com/souliss/souliss/blob/friariello/examples/ethernet/e01_HelloWorld_uIP/e01_HelloWorld_uIP.ino)
 
