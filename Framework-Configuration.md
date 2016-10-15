@@ -71,9 +71,13 @@ The following files are located inside `/bconf` folder and are used to specify a
 | ControllinoMaxi_RS485.h | Controllino Maxi, RS485 only |
 | DevDuino_v2.h | Arduino UNO (compatible) with nRF24L01 socket for battery operated nodes |
 | DINo_v1.h | Arduino Duemilanove (compatible) with relay and Microchip ENC28J60 Ethernet transceiver |
+| DINo_v1.h | Arduino Duemilanove (compatible) with relay and Microchip ENC28J60 Ethernet transceiver and RS485 |
 | DINo_v2.h | Arduino Leonardo (compatible) with relay, Wiznet W5200 Ethernet transceiver |
 | DINo_v2_EthernetBridge_RS485.h  | Arduino Leonardo (compatible) with relay, Wiznet W5200 Ethernet transceiver and RS485 |
 | DINo_v2_RS485.h | Arduino Leonardo (compatible) with relay and RS485 |
+| DINo_WiFi.h | ESP8266 Wroom WiFi with relay and optoinputs |
+| DINo_WiFi_Bridge_RS485.h | ESP8266 Wroom WiFi with relay and optoinputs, with RS485 |
+| DINo_WiFi_RS485.h | ESP8266 Wroom with relay and optoinputs, with RS485 and WiFi disabled |
 | Industruino.h | Industruino  |
 | Industruino_Ethernet.h | Industruino with Ethernet  |
 | Industruino_EthernetBridge_RS485.h | Industruino with Ethernet and RS485 |
@@ -91,7 +95,6 @@ The following files are located inside `/bconf` folder and are used to specify a
 | OlimexMOD-IO2.h | I/O Board for UEXT | 
 | OlimexMOD-RGB.h | LED Board for UEXT |
 | OlimexMOD-RS485.h | RS485 Board for UEXT |
-| OlimexMOD-WIFI.h | Microchip MRF24 WiFi transceiver for UEXT |
 | OlimexMOD-WIFI.h | Microchip MRF24 WiFi transceiver for UEXT |
 | StandardArduino.h | Arduino board (Duemilanove, UNO, Leonardo or Mega) |
 | XBoard.h | Arduino UNO (compatible) | 
