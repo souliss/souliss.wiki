@@ -29,28 +29,30 @@ If you are using the USART of the ESP8266 as RS485 interface, then using the fol
 
 **Before setup()**
 ```C
-// Include a simple Ethernet client
-#include <Ethernet.h>
+// Define a Telnet server
+WiFiServer telnetServer(23);
+WiFiClient serverClient;
 
-// Define a Telnet session
-EthernetServer server(23);
-EthernetClient clients[4];
-
-// Send the LOG to the Telnet client connected
+// Redirect LOG traffic from the USART (default) to the serverClient
 #define SERIALPORT_INSKETCH
-#define LOG          client
+#define LOG          serverClient
 ```
 
 **In setup()**
 ```C
 // Start the Telnet server
-server.begin(); 
+telnetServer.begin();
 ```
 
 **In loop()**
 ```C
-// Accept Telnet connection from the client
-EthernetClient client = server.available();
+// Flush incoming traffic, debug has only outgoing traffic
+if (telnetServer.hasClient()) {
+    if (!serverClient || !serverClient.connected()) {
+      serverClient = telnetServer.available();
+      serverClient.flush();  // clear input buffer, else you get strange characters 
+    }
+}
 ```
 
 ## Enable the Debug Mode ##
