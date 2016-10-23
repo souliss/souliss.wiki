@@ -35,7 +35,7 @@ WiFiClient serverClient;
 
 // Redirect LOG traffic from the USART (default) to the serverClient
 #define SERIALPORT_INSKETCH
-#define LOG          serverClient
+#define LOG    serverClient
 ```
 
 **In setup()**
