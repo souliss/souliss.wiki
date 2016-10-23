@@ -25,7 +25,9 @@ Compile your sketch without downloading it to the board, check the RAM and load 
 
 ### Example of debug over TCP/IP for ESP8266
 
-If you are using the USART of the ESP8266 as RS485 interface, then using the following code will allow to print the debug messages on a Telnet (TCP port 23) session. *Note, the **WiFiServer** and **WiFiClient** libraries are part of the ESP8266 core, this code can be no longer applicable in the future if the core maintainers will change the relevant API.*
+If you are using the USART of the ESP8266 as RS485 interface, then using the following code will allow to print the debug messages on a Telnet (TCP port 23) session. 
+
+**Note**, the **WiFiServer** and **WiFiClient** libraries are part of the ESP8266 core, this code can be no longer applicable in the future if the core maintainers will change the relevant API.*
 
 **Before setup()**
 ```C
