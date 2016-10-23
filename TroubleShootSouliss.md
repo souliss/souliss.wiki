@@ -23,6 +23,36 @@ Most of the debug messages are loaded into the FLASH, some are instead in the RA
 Please note that microcontroller that use a *simulated virtual COM* (like ATMega32U4 on Arduino Leonardo) can be affected in case of large use of RAM. This can prevent the microcontroller to simulate the virtual COM and this will brick your board and require to reload the boot-loader through ICSP.
 Compile your sketch without downloading it to the board, check the RAM and load it only if you are not hitting the 80% threshold of used RAM.
 
+### Example of debug over TCP/IP for ESP8266
+
+If you are using the USART of the ESP8266 as RS485 interface, then using the following code will allow to print the debug messages on a Telnet (TCP port 23) session:
+
+**Before setup()**
+```C
+// Include a simple Ethernet client
+#include <Ethernet.h>
+
+// Define a Telnet session
+EthernetServer server(23);
+EthernetClient clients[4];
+
+// Send the LOG to the Telnet client connected
+#define SERIALPORT_INSKETCH
+#define LOG          client
+```
+
+**In setup()**
+```C
+// Start the Telnet server
+server.begin(); 
+```
+
+**In loop()**
+```C
+// Accept Telnet connection from the client
+EthernetClient client = server.available();
+```
+
 ## Enable the Debug Mode ##
 
 Some components of Souliss has a *Debug / Logging mode* that can be activated from the *user configuration files* located into the *souliss/conf* folder. Below the list of such components:
