@@ -13,6 +13,8 @@ This board is based on Expressif Wroom (ESP8266) WiFi module, it include:
  * Four relays at 250V / 10A
  * Four opto-isolated inputs 4-24V
  * Onboard switching regulator, 9-30 VDC input supply
+ * Grove connectors (expansion with Seeedstudio modules)
+ * UEXT Connector (expansion with Olimex modules)
 
 This board is a natural evolution of previous DINo boards based on AVR and Wiznet microchips. It share similar design solutions and use the new ESP8266 to lower space and price, offering WiFi instead of wired Ethernet.
 
