@@ -4,6 +4,18 @@ Souliss runs over [multiple microcontrollers and network transceivers](Supported
 
 If you are looking for consumer product that may run Souliss, refer to [this](Product) page.
 
+## KMP Electronics PRODINo WiFi-ESP Wroom
+
+This board is based on Expressif Wroom (ESP8266) WiFi module, it include:
+
+ * ESP8266 WiFi based module with 4 Mbyte FLASH memory
+ * RS485 Transceiver
+ * Four relays at 250V / 10A
+ * Four opto-isolated inputs 4-24V
+ * Onboard switching regulator, 9-30 VDC input supply
+
+This board is a natural evolution of previous DINo boards based on AVR and Wiznet microchips. It share similar design solutions and use the new ESP8266 to lower space and price, offering WiFi instead of wired Ethernet.
+
 ## KMP Electronics DINo II / ProDINo
 
 This is complete board, it include:
@@ -87,7 +99,7 @@ Generally boards based on AVR microcontroller listed [here](Supported Hardware) 
 
 Refer to [transceiver connection and configuration details](Transceiver Connection) page for details on how wire the supported transceiver and how change the configuration option.
 
-## Espressif ESP8266 Based Boards
+## Generic Espressif ESP8266 Based Boards
 
 A set of ESP8266 based boards is available from several manufacturer and all can be used with Souliss running directly on the module, this is based on porting of Arduino cores for this SoC. The use of ESP8266 is supported for WiFi and USART-based communication.
 
