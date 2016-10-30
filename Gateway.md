@@ -43,7 +43,7 @@ In order to increase the reliability over hardware faults, you can setup two nod
 In the **main** *Gateway* add:
 
 ```C
-FAST_21110ms() publish(Notify_GatewayAlive);
+FAST_21110ms() pblsh(Notify_GatewayAlive);
 ```
 
 In the **backup** *Gateway* listen for the *Notify_GatewayAlive* topic:
@@ -56,7 +56,7 @@ void loop()
   FAST_GatewayComms();
   
   // Just after processing the communication look for the alive topic
-  if(subscribe(Notify_GatewayAlive)) RemoveAsGateway();
+  if(sbscrb(Notify_GatewayAlive)) RemoveAsGateway();
   else SetAsGateway(address);
 
   ...

@@ -12,12 +12,12 @@ The following code is used to publish and subscribe the **Alarm** topic.
 
 ```C
 // Sender
-if(...)	publish(Alarm);
+if(...)	pblsh(Alarm);
 ```
 
 ```C	
 // Receiver
-if(subscribe(Alarm))
+if(sbscrb(Alarm))
 {
    // If you are here is because the Alarm topic has been recognized
 }
@@ -29,14 +29,14 @@ At your option you can carry a payload using
 // Sender
 uint8_t mypayload[10];
 
-if(...)	publishdata(Alarm, mypayload, 10);
+if(...)	pblshdata(Alarm, mypayload, 10);
 ```
 
 ```C	
 // Receiver
 uint8_t mypayload_len;
 uint8_t mypayload[10];
-if(subscribedata(Alarm, mypayload, &mypayload_len))
+if(sbscrbdata(Alarm, mypayload, &mypayload_len))
 {
    // If you are here is because the Alarm topic has been recognized
    // in the mypayload you will found the data send from the publisher node
@@ -53,8 +53,8 @@ As option you can multicast a **publish** message, consider that is a *vNet* mul
 Similar to the previous case, you just need to specify a multicast address.
 
 ```C
-m_publish(maddress, Alarm);
-m_publishdata(maddress, Alarm, mypayload, 10);
+m_pblsh(maddress, Alarm);
+m_pblshdata(maddress, Alarm, mypayload, 10);
 ```
 
 The receiver node shall listen the relevant multicast address using **vNet_SetMulticastGroup**, the [Addressing](Addressing) page list valid *multicast* addresses.

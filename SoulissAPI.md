@@ -180,7 +180,7 @@ Using this methods gives a communication path that is free from the *SLOT* and *
 Broadcast (a multicast option is available) a topic to other nodes, optionally data can be send together with a specific topic.
 
 ```C
-publish(topic);
+pblsh(topic);
 ```
 
 ### Subscribe
@@ -188,7 +188,7 @@ publish(topic);
 Is a trigger for any user code relevant to specific topic
 
 ```C
-subscribe(topic);
+sbscrb(topic);
 ```
 
 ## Local I/O
