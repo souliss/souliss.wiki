@@ -19,7 +19,6 @@ The following table identifies the release that can be mixed with four levels:
 * No Compatibility (-).
 
 You are allowed to run over your network different release between nodes if there is a _Full Compatibility_ or _Full for Basic Networking Compatibility_ statement. As with Basic Networking, all addresses and network path shall be defined manually.
-Even in case of full compatibility, issues may be related to bugs resolved in later release.
 
 A _Partial Compatibility_ means that your network will mostly continue to work while updating nodes, so you can even upgrade the nodes over a long time frame without losing (or with minor lacks) of functionality.
 
