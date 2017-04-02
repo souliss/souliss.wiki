@@ -50,15 +50,3 @@ The binaries are distributed togheter with openHAB v.1.7 or greater or directly 
 ---|---|---
 Stable release | Bundled with openHAB | [Download](http://www.openhab.org/downloads.html)
 All other release | Available as binaries  | [Download Binaries](https://drive.google.com/folderview?id=0BzyjHRwlzov4WlgtSG0tejJ3aE0&usp=sharing#list)
-
-# Tools #
-
-In order to make the use of Souliss simple user community tools are shared
-
-## Configuration Tools ##
-
-The Configuration Tools build sample configuration code for Souliss, refer to the compatibility note for details.
-
-*Tool Description* | *Name* | *Compatibility* | *Link*
----|---|---|---
-Automatic sketch generator | NodoSouliss | Souliss v7 | [Download](https://drive.google.com/a/souliss.net/folderview?id=0BzyjHRwlzov4OHpxdGRjSzlULTA&usp=drive_web#list)
