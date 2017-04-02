@@ -47,7 +47,7 @@
   * [MaCaco Protocol](MaCaco-Light-Data-Protocol) 
   * [vNet Protocol](vNet-Details)
   * [Protocol Capture](Protocol-Capture)
-  * [Network Architectures](Supported Network Architecture) 
+  * [Supported Network Architectures](Supported-Network-Architecture) 
   * [Security](Security-and-Remote-Access)
   * [Data Sniffing](Data-Sniffing)
   * [Troubleshoot Souliss](TroubleShootSouliss)
