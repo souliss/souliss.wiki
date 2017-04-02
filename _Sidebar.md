@@ -1,8 +1,8 @@
 * [Introduction](Home)
 * Getting started
-  * [Getting Started](Getting Started with Souliss ) 
-  * [Configuration](Framework Configuration) 
-  * [Your first upload](Your First Upload)
+  * [Getting Started](Getting-Started-with-Souliss ) 
+  * [Configuration](Framework-Configuration) 
+  * [Your first upload](Your-First-Upload)
   * [Addressing](Addressing) 
 * User Interfaces
   * [Introduction](User Interfaces)
