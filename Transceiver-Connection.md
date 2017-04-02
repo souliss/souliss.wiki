@@ -1,6 +1,6 @@
 # Transceiver Connection
 
-The below table reports the connection for the [supported transceivers](Supported Hardware), you need this details if you are manually wiring the transceiver on your host microcontroller.
+The below table reports the connection for the [supported transceivers](Supported-Hardware), you need this details if you are manually wiring the transceiver on your host microcontroller.
 
 ## Wiznet W5100 / W5200 / W5500
 

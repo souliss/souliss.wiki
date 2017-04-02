@@ -33,7 +33,7 @@ At this time your [SoulissApp](SoulissApp) should have created the DB structure 
 
 ## Data Sniff and Networking Debug ##
 
-[Data Sniffing](Data Sniffing) may help you if things get serious, to debug complex deployments where packets are flowing like meteors and home lights are behaving like a 70's disco.
+[Data Sniffing](Data-Sniffing) may help you if things get serious, to debug complex deployments where packets are flowing like meteors and home lights are behaving like a 70's disco.
 
 ### Check the Log ###
 

@@ -202,7 +202,7 @@ Souliss_T1n_GoodNight | 0xF1 | Output Feedback ON in GoodNight Mode|
 | T57 | Typical 57 : Power (0, 6500)  W | 2 |
 | T58 | Typical 58 : Pressure measure (0, 1500) hPa | 2 |
 
-All the *T5n* accept as input an half precision floating point and return it as output, this is used to store a value from an sensor and get it available in the [user interfaces](User Interfaces).
+All the *T5n* accept as input an half precision floating point and return it as output, this is used to store a value from an sensor and get it available in the [user interfaces](User-Interfaces).
 
 ### Analog Setpoints (T6n) ###
 
@@ -217,11 +217,11 @@ All the *T5n* accept as input an half precision floating point and return it as 
 | T67 | Typical 67 : Power (0, 6500)  W | 2 |
 | T68 | Typical 68 : Pressure measure (0, 1500) hPa | 2 |
 
-All the *T6n* accept as input an half precision floating point and return it as output, use *T6n* to input a setpoint from an [user interfaces](User Interfaces) and use it into custom logic in the node.
+All the *T6n* accept as input an half precision floating point and return it as output, use *T6n* to input a setpoint from an [user interfaces](User-Interfaces) and use it into custom logic in the node.
 
 ## Use of Typicals Logic ##
 
-As per [Data Structure](Data Structure) each logics (*TYPICAL*) is associated to a slot (one or more than one) from where it gets the inputs value and set the output ones.
+As per [Data Structure](Data-Structure) each logics (*TYPICAL*) is associated to a slot (one or more than one) from where it gets the inputs value and set the output ones.
 
 As general syntax is only required to specify the slot,
 

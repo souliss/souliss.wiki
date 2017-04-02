@@ -11,7 +11,7 @@ Souliss for Android is available on the official Google Play Market, it takes ab
 
 The configuration process is straightforward, in a couple of touchs you'll be able to control Souliss nodes with your smartphone or tablet.
 
-Once installed, use the options menu to set-up Souliss IP address of your gateway node. The private address is mandatory, since SoulissApp has to know it even when using non-local connection (es. 3G). The app will check for connectivity and then let you populate a local database containing all Souliss [Data Structure](Data Structure) in your network. To do this, just go to DB preferences and tap the relevant function; the local database will be produced and you'll be ready to go.
+Once installed, use the options menu to set-up Souliss IP address of your gateway node. The private address is mandatory, since SoulissApp has to know it even when using non-local connection (es. 3G). The app will check for connectivity and then let you populate a local database containing all Souliss [Data Structure](Data-Structure) in your network. To do this, just go to DB preferences and tap the relevant function; the local database will be produced and you'll be ready to go.
 
 Optionally, if you're at home, set your home location and activate background service (disabled by default). This will enable positional programs, and trigger commands when you leave/come back.
 

@@ -37,7 +37,7 @@ You can gain remote access in three different way:
 
 A protection to avoid that a device (e.g.: Android smartphone with SoulissApp) connected to your network can take control is the use of Lockdown. If the Lockdown is enabled, in the first five minutes from boot any user interface is allowed to record its access to the [Gateway](Gateway), once elapsed this time no additional user interfaces are accepted till a reboot.
 
-Once locked-down, the [user interfaces](User Interfaces) are recognized through their vNet address, so anyone that know that address is allowed to access. An user interface that guess a vNet address has its IP address black-listed till a reboot.
+Once locked-down, the [user interfaces](User-Interfaces) are recognized through their vNet address, so anyone that know that address is allowed to access. An user interface that guess a vNet address has its IP address black-listed till a reboot.
 
 To use the Lockdown just add the configuration file:
 

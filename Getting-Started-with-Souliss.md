@@ -19,7 +19,7 @@ The following checklist will help you getting started with Souliss, is generally
 
 ## Step 1 : Verify if your node is supported
 
-The Souliss *framework* is designed to run on multiple architectures and communication interfaces, so you should first verify which are the [supported hardware platforms](Supported Hardware Platform). If your hardware is listed, then you can move further.
+The Souliss *framework* is designed to run on multiple architectures and communication interfaces, so you should first verify which are the [supported hardware platforms](Supported-Hardware-Platform). If your hardware is listed, then you can move further.
 
 There are two main option, get a board that contains all the required hardware (like the ProDINO boards by KMP Electronics) or assemble by your self a node with one or multiple communication interfaces and I/O based on your needs.
 
@@ -29,7 +29,7 @@ The [Arduino IDE](http://www.arduino.cc/downloads) is a tool to write, compile a
 
 Consider that the Arduino IDE is shipped by default with support for some ATmega microcontrollers and others based on the official Arduino products, however some boards may require you to install additional cores to support specific microcontrollers (like Moteino boards and ESP8266 ones).
 
-Please refer to the [supported microcontrollers](Supported Hardware) section for details on required cores for the microcontroller used in Souliss.
+Please refer to the [supported microcontrollers](Supported-Hardware) section for details on required cores for the microcontroller used in Souliss.
 
 ## Step 3 : Verify the Blink example ##
 
@@ -61,6 +61,6 @@ If you are starting with a simple Arduino Ethernet (or compatible) you just have
 
 You are now ready, compile and load your code and you will be ready to play with Souliss and SoulissApp.
 
-If you feel that some more explanation is required, have a look at [Your First Upload](Your First Upload) to have a step-by-step description for a simple case with one Ethernet board.
+If you feel that some more explanation is required, have a look at [Your First Upload](Your-First-Upload) to have a step-by-step description for a simple case with one Ethernet board.
 
 You can ask for support using the [community](Community) mailing list.

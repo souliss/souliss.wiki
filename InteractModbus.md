@@ -58,7 +58,7 @@ The maximum addressing space is 0xFF so the MaCaco_NODES*MaCaco_SLOT should be l
 
 The configuration depend on the master used, here is shown the Wintech ModbusScan that is a Modbus for Windows PC, any other master can be used.
 
-In case of Modbus TCP  the parameters to set are the [IP address](QuickConfiguration ) and the TCP port (by standard 502)
+In case of Modbus TCP  the parameters to set are the [IP address](QuickConfiguration-) and the TCP port (by standard 502)
 
 ![](https://raw.githubusercontent.com/souliss/wiki-images/master/modbus/modbus1.png)
 

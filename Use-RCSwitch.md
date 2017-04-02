@@ -73,7 +73,7 @@ These socket are pretty cheap piece of hardware and doesn't support any readback
 
 So, the code send out periodically a command to align the socket. This will guarantee that in case of missed command or power lost, the socket get back to the desired state in few minutes, in all the other cases, the socket goes to the state in few seconds.
 
-[See it in action, YouTube video](http://youtu.be/uayn0qkfGN4 See Souliss in action with RCSwitch)
+[See it in action, YouTube video](http://youtu.be/uayn0qkfGN4-See-Souliss-in-action-with-RCSwitch)
 
 Following the complete code, you can run it directly
 

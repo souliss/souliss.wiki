@@ -19,7 +19,7 @@ The following intents are available
 
 **SEND_COMMAND**
 
-The *SEND_COMMAND* is used to issue a command through the *DATA URI* that should match the command as per [Voice Commands](SoulissApp VoiceCommands) as per below list:
+The *SEND_COMMAND* is used to issue a command through the *DATA URI* that should match the command as per [Voice Commands](SoulissApp-VoiceCommands) as per below list:
 
 *  ` [<toggle>|<turn on>|<turn off>|<open>|<close>] [deviceName+] [nodeName]`
 *  ` [sceneName]`

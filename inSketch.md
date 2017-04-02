@@ -1,6 +1,6 @@
 # inSketch Configuration Mode #
 
-The **inSketch** mode allow to define some configuration parameters directly into the sketch, overwriting the ones defined in the relevant configuration files, this method is used to define the [configuration](Framework Configuration) files. Generally the options that change node by node are available as inSketch, this gives the freedom to have the configuration settings directly into the sketch without have to change files at every node compiled.
+The **inSketch** mode allow to define some configuration parameters directly into the sketch, overwriting the ones defined in the relevant configuration files, this method is used to define the [configuration](Framework-Configuration) files. Generally the options that change node by node are available as inSketch, this gives the freedom to have the configuration settings directly into the sketch without have to change files at every node compiled.
 
 Parameters that has yet an *inSketch* option are defined as ```#ifndef parametername_INSKETCH``` as example from [ethCfg.h](https://github.com/souliss/souliss/blob/friariello/conf/eth/ethUsrCfg.h)
 

@@ -1,6 +1,6 @@
 # Introduction
 
-This is an example configuration that match the example [e01_HelloWorld](https://github.com/souliss/souliss/blob/friariello/examples/ethernet/e01_HelloWorld/e01_HelloWorld.ino) with a single Ethernet node, is a good starting point to use [openHAB](openHAB Binding) with a Souliss network.
+This is an example configuration that match the example [e01_HelloWorld](https://github.com/souliss/souliss/blob/friariello/examples/ethernet/e01_HelloWorld/e01_HelloWorld.ino) with a single Ethernet node, is a good starting point to use [openHAB](openHAB-Binding) with a Souliss network.
 
 ## Binding Configuration
 

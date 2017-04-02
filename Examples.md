@@ -8,7 +8,7 @@ In any case the first step is the setup of the IDE, the goal is be sure to have 
 
 ## How use the Souliss examples ##
 
-Examples are ordered in ascendent order starting from easiest to get more complex solutions, the description at begin of the example describe the hardware that shall be used, you can use different hardware solution changing the [configuration](Framework Configuration).
+Examples are ordered in ascendent order starting from easiest to get more complex solutions, the description at begin of the example describe the hardware that shall be used, you can use different hardware solution changing the [configuration](Framework-Configuration).
 
 Generally details that are common between different examples are reported only in first examples (the easiest) and omitted in the others.
 

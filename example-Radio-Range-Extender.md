@@ -126,7 +126,7 @@ void loop()
 
 ```
 
-A Souliss network needs a gateway node, this node keeps track of other nodes and acts as a gateway for interaction via interfaces, like the [SoulissApp](SoulissApp) or other [user interfaces](User Interfaces). It is therefore practical to have this node defined as both gateway and a bridge between different interfaces.
+A Souliss network needs a gateway node, this node keeps track of other nodes and acts as a gateway for interaction via interfaces, like the [SoulissApp](SoulissApp) or other [user interfaces](User-Interfaces). It is therefore practical to have this node defined as both gateway and a bridge between different interfaces.
 In the gateway code the remote nodes are defined statically in the setup routine, it is also possible to have them join dynamically, thus removing the need to have to change the code when there are changes in the node networks.
 This is done simply by commenting out the SetAsPeerNode calls in the setup routine and including a dynamic setup.
 You can mix statically defined nodes and dynamic nodes as you wish.

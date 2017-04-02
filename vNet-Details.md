@@ -1,6 +1,6 @@
 # Introduction
 
-vNet is the trasportation protocol used in Souliss, is used to bridge and route different communication media in [several architectures](Supported Network Architectures). It can be itself transported over others transportation protocols (like IPv4) or directly over a Layer 2 protocol (like IEEE 802.15.4), when combined with another transportation protocol a bind between the vNet address and the address of the underlying transportation protocol is required (or data shall be transported as broadcast).
+vNet is the trasportation protocol used in Souliss, is used to bridge and route different communication media in [several architectures](Supported-Network-Architectures). It can be itself transported over others transportation protocols (like IPv4) or directly over a Layer 2 protocol (like IEEE 802.15.4), when combined with another transportation protocol a bind between the vNet address and the address of the underlying transportation protocol is required (or data shall be transported as broadcast).
 
 ## Frame Structure
 

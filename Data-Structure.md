@@ -76,6 +76,6 @@ DigOut(9, Souliss_T1n_Coil, LIGHT2_NODE1);
 ```
 ### User Interfaces
 
-The [user interfaces](User Interfaces) read once the *TYPICALs* defined into the nodes, in this way is known for each node the available functionality (light, door and others) and this allow to build a list of devices and properties without additional configuration effort.
+The [user interfaces](User-Interfaces) read once the *TYPICALs* defined into the nodes, in this way is known for each node the available functionality (light, door and others) and this allow to build a list of devices and properties without additional configuration effort.
 
 Once that is known the *TYPICAL* the user interface expose to the user only the available commands and shows the relevant feedback states from the node.

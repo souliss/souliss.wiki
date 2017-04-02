@@ -2,7 +2,7 @@
 
 An HTTP Interface is designed to allow any HTTP enabled device to send command via simple GET request, in most of the cases any application that is able to call an URL (webpage) is able to control the node via this interface.
 
-Mostly this is used with application related to NFC tags or scheduler like Tasker. It use the same syntax of [HTTP/XML](openHAB Binding) Interface but has a lower RAM and FLASH consumption and runs on all supported boards.
+Mostly this is used with application related to NFC tags or scheduler like Tasker. It use the same syntax of [HTTP/XML](openHAB-Binding) Interface but has a lower RAM and FLASH consumption and runs on all supported boards.
 
 ## Configuration and Application Programming Interfaces (API)
 

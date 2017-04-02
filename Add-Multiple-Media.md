@@ -20,7 +20,7 @@ SetAddress(0x0011, 0xFF00, 0x0000);  // Ethernet
 SetAddress(0xCE01, 0xFF00, 0x0000);  // USART
 ```
 
-Note that addresses are restricted as per following table, more details are available on [Supported Network Architectures](Supported Network Architecture) page
+Note that addresses are restricted as per following table, more details are available on [Supported Network Architectures](Supported-Network-Architecture) page
 
 | Media | Range Start |  Range End |
 |---|---|---|
@@ -47,7 +47,7 @@ In this case Node 3 is out of listening range of Node 1, so it will route frames
 
 In case of multiple nodes, ensure that VNET_SUPERNODE option is active on the bridge node adding ```#include "conf/SuperNode.h"``` at the beginning of your sketch, this will enable routing capability in that node. Please note that *SuperNode* shall always have the first address in its subnet (ending with 0x01) and each *SuperNode* needs a dedicated subnet, refer to [addressing](Addressing) for more details.
 
-An example is available [here](example Radio range extender).
+An example is available [here](example-Radio-range-extender).
 
 ## Multi-hop routing configuration
 

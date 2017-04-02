@@ -1,9 +1,9 @@
-A detailed Wireshark capture of the communication between the [user interfaces](User Interfaces) and the [Gateway](Gateway) is described below, the goal is help people interested in the development of new user interfaces for Souliss with a simplified guide. This doesn't cover all the available functional codes, but gives an overview of the most used.
+A detailed Wireshark capture of the communication between the [user interfaces](User-Interfaces) and the [Gateway](Gateway) is described below, the goal is help people interested in the development of new user interfaces for Souliss with a simplified guide. This doesn't cover all the available functional codes, but gives an overview of the most used.
 
 You can found a complete description of the protocols used in Souliss in these two pages:
 
-* [MaCaco Lightweight Protocol](MaCaco Light-Data Protocol)
-* [vNet Transportation Protocol](vNet Details)
+* [MaCaco Lightweight Protocol](MaCaco-Light-Data-Protocol)
+* [vNet Transportation Protocol](vNet-Details)
 
 The **Wireshark file capture** can be *downloaded* at [this](https://github.com/souliss/wiki-images/blob/master/soulissapp_gateway_comm/SoulissApp%20vs%20Gateway.pcapng?raw=true) link. Please note that this doesn't cover the communication between nodes.
 
@@ -21,13 +21,13 @@ The string highlighted in blue is the vNet frame with MaCaco as payload, the fir
 
 The *0x17* is the vNet port used to transport MaCaco and is actually the only one used in the MaCaco implementation, following two bytes are the addresses of the vNet transportation: *0x0058* is the destination (Gateway) vNet address and the *0x43A2* is the source (User Interface) vNet address. The vNet addresses reserved for the user interfaces are in the range *0x0100 - 0x64FF* (details [here](Addressing)).
 
-Starting from this point, the other bytes are MaCaco ones, the first byte is the functional code *0x08* that is the ping one. All functional codes and relevant frame structure are described in the [MaCaco](MaCaco Light-Data Protocol) wiki page.
+Starting from this point, the other bytes are MaCaco ones, the first byte is the functional code *0x08* that is the ping one. All functional codes and relevant frame structure are described in the [MaCaco](MaCaco-Light-Data-Protocol) wiki page.
 
 Note that all the other frames are different only for the MaCaco frame, because the transportation is always IP based for this type of communication.
 
 ### Database Structure
 
-The [Database Structure](https://github.com/souliss/souliss/wiki/MaCaco%20Light-Data%20Protocol#database-structure) contains the information required to build the structure of the user interface database, this contains number of nodes and slots as per [Data Structure](Data Structure).
+The [Database Structure](https://github.com/souliss/souliss/wiki/MaCaco%20Light-Data%20Protocol#database-structure) contains the information required to build the structure of the user interface database, this contains number of nodes and slots as per [Data Structure](Data-Structure).
 
 ![](https://github.com/souliss/wiki-images/blob/master/soulissapp_gateway_comm/Database%20Structure.png?raw=true)
 

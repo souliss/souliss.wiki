@@ -1,6 +1,6 @@
 # Souliss Download #
 
-Here you can download directly the following parts of the Souliss project, if you need a *getting started* have a look [here](Getting Started with Souliss).
+Here you can download directly the following parts of the Souliss project, if you need a *getting started* have a look [here](Getting-Started-with-Souliss).
 
 * Souliss framework
 * SoulissApp for Android
@@ -27,11 +27,11 @@ Stable release | Souliss v7.2.1 | [Download](https://drive.google.com/folderview
 Latest code (may be unstable) | Souliss friariello | [Download](https://github.com/souliss/souliss/archive/friariello.zip)
 Older release | - | [Download](https://drive.google.com/folderview?id=0BzyjHRwlzov4SHFmVm9lTmhPVUU&usp=sharing#list)
 
-Please refer to the [hardware supported board](Supported Hardware Platform) or ask on the [Community](Community) for more details. Once downloaded, a starting point if you are a beginner is [the first upload guide](Your First Upload) and the [getting started guide](GettingStartedwithSouliss).
+Please refer to the [hardware supported board](Supported-Hardware-Platform) or ask on the [Community](Community) for more details. Once downloaded, a starting point if you are a beginner is [the first upload guide](Your-First-Upload) and the [getting started guide](GettingStartedwithSouliss).
 
 ## SoulissApp for Android ##
 
-The [SoulissApp](SoulissApp) code is available as opensource and can be downloaded via the [Git Repository](https://github.com/souliss/soulissapp). Follow the instructions in [Build SoulissApp](Build SoulissApp) to compile the code in Android Studio.
+The [SoulissApp](SoulissApp) code is available as opensource and can be downloaded via the [Git Repository](https://github.com/souliss/soulissapp). Follow the instructions in [Build SoulissApp](Build-SoulissApp) to compile the code in Android Studio.
 
 You can download the binary and install them directly into your smartphone via *Play Store* or use an older release:
 

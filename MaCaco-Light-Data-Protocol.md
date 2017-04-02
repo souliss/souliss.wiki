@@ -2,17 +2,17 @@
 
 MaCaco is a *binary* **event based** data protocol designed for microcontrollers with few bytes of RAM, it define the data structure and the protocol to exchange the data. It has a peer-to-peer structure and shall be transported over a peer-to-peer layer, however it can be used a master/slave protocol at the application level. MaCaco is almost a stateless protocol, means that while receiving a frame, it will include all the information to parse it and execute (if any) an action, is not required to store the history of the previous interaction.
 
-In Souliss MaCaco frames are transported over [vNet](vNet Details) using 0x17 as vNet port.
+In Souliss MaCaco frames are transported over [vNet](vNet-Details) using 0x17 as vNet port.
 
 ## Data Structure
 
 The Data Structure is an arrangement of the information defined into the node and exchanged with the MaCaco protocol, it drives the communication between different nodes and user interfaces. A value into a Data Structure assumes a different meaning depending on its position in the structure, giving a common interpretation to all other devices that has access to that data.
 
-A detail description of the data structure is available [here](Data Structure).
+A detail description of the data structure is available [here](Data-Structure).
 
 ## Frame Structure
 
-The MaCaco protocol need transportation protocol ([vNet](vNet Details) in case of Souliss, but any other is applicable) and so hasn't either an addressing or a port assignment, each frame has a fixed header and a variable payload. Partially the structure of MaCaco is similar to Modbus, but include modification to support peer-to-peer and event based interaction between nodes.
+The MaCaco protocol need transportation protocol ([vNet](vNet-Details) in case of Souliss, but any other is applicable) and so hasn't either an addressing or a port assignment, each frame has a fixed header and a variable payload. Partially the structure of MaCaco is similar to Modbus, but include modification to support peer-to-peer and event based interaction between nodes.
 
 The header of a MaCaco frame has 5 bytes length grouped as follow, due its peer-to-peer nature there is no difference between the header of a request and an answer. 
 
@@ -23,7 +23,7 @@ The  **Functional  Code**  is  an  identification  code,  while  parsing  the  f
 
 The **Put-in** is an identification code for the frame it-self, the node that starts the communication shall fill in that code and the answer will just echo that value. When receiving an incoming frame, the Put-in is used to link the received frame to the original request  issued.  Each  device  can  define  the  Put-in  independently.
 
-The **Start Offset** is the first slot of the [data area](Data Structure) of the node that will receive the request, is used to identify data to read or write on the node, the number of data is specified with **Number Of**. A request frame is the header itself, an answer is the header plus a payload that contains an amount of data equal to **Number Of**. 
+The **Start Offset** is the first slot of the [data area](Data-Structure) of the node that will receive the request, is used to identify data to read or write on the node, the number of data is specified with **Number Of**. A request frame is the header itself, an answer is the header plus a payload that contains an amount of data equal to **Number Of**. 
 
 Due to it peer-to-peer nature, each node could handle both answer and request, mostly of functional codes are paired and there is an hex relationship between paired answer and request functional codes. As example, pair (Read request, Read answer) is (0x01, 0x11).
 
@@ -393,7 +393,7 @@ Subnet request :
 | :---: | :---: | :---: | :---: |
 | 0x2A | 0xABCD | 0x02 | 0x00 |
 
-In this case the **Put in** is used as identifier of the request, if multiple nodes are requesting an address they should use different identifiers. The **Start Offset** refer the [media number](Supported Network Architectures) for the requested address
+In this case the **Put in** is used as identifier of the request, if multiple nodes are requesting an address they should use different identifiers. The **Start Offset** refer the [media number](Supported-Network-Architectures) for the requested address
 
 Subnet answer :
 
