@@ -37,7 +37,7 @@ You can download the binary and install them directly into your smartphone via *
 
 *Description* | *Name* | *Link* 
 ---|---|---
-Stable release | SoulissApp 1.8.3 | [Download from PlayStore](https://play.google.com/store/apps/details?id=it.angelic.soulissclient)
+Stable release | SoulissApp (see PlayStore) | [Download from PlayStore](https://play.google.com/store/apps/details?id=it.angelic.soulissclient)
 Older release | Previous than actual | [Download Binaries](https://drive.google.com/folderview?id=0BzyjHRwlzov4dmxZb3ozaWNzOVE&usp=sharing#list)
 
 ## openHAB Binding for Souliss ##
