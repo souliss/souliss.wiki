@@ -11,45 +11,11 @@ In this example we will look at a implementation of a Souliss network, where we 
 
 For all nodes is assumed the use of an AVR based Arduino like (UNO, Duemilanove, Mega, Leonardo, Mini or Micro) both W5100 and nRF24L01 use the SPI peripheral to communicate with the Arduino microcontroller, use pin 10 as CS for W5100 and pin 7 and 8 as EN and CS for nRF24L01.
 
-Lets begin with the gateway node. 
+The code below is an example and need additional headers where *...* are placed, this may change based on the release of the IDE, look for examples bundled with the library to complete the code.
 
 ## Gateway node:
 
 ```C
-/*
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation; either version 2 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston,
- * MA 02110-1301, USA.
- *
- */
-/**********************************************************************************
- *
- * This example is based on a setup of 4 nodes
- * The gateway node which has an ethernet and a rf24 interface
- * The range extender, which talks to the gateway node via rf24
- * The remote node which talks to the range extender node via rf24
- * A node which talks to the gateway via rf24
- *
- * Packages to the remote node is routed over the range extender node.
- *
- * This gateway is capable of using dynamic joining of nodes. The nodes contain code to
- * join the network.
- *
- *
- * Gateway
- * 2014 Kim Mølgaard kim(at)moelgaardssite.dk
- **********************************************************************************/
 
 // Configuration options
 #include "bconf/StandardArduino.h" 
@@ -57,9 +23,7 @@ Lets begin with the gateway node.
 #include "conf/nRF24L01.h"
 #include "conf/Gateway.h"
 
-#include "Souliss.h"
-#include "Typicals.h"
-#include <SPI.h>
+...
 
 // Define the network configuration according to your router settings
 uint8_t ip_address[4]  = {192, 168, 1, 77};
@@ -140,48 +104,11 @@ Now its time to add the nodes.
 A simple node on the same subnet of the gateway.
 
 ```C
-/*
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation; either version 2 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston,
- * MA 02110-1301, USA.
- *
- */
-/**********************************************************************************
- *
- * This example is based on a setup of 4 nodes
- * The gateway node which has an ethernet and a rf24 interface
- * The range extender, which talks to the gateway node via rf24
- * The remote node which talks to the range extender node via rf24
- * A node which talks to the gateway via rf24
- *
- * Packages to the remote node is routed over the range extender node.
- *
- *
- * Dynamic Node on the same subnet as the gateway
- *
- * 2014 Kim Mølgaard kim(at)moelgaardssite.dk
- * 
- **********************************************************************************/
-
- // Configuration options
+// Configuration options
 #include "bconf/StandardArduino.h" 
 #include "conf/nRF24L01.h"
 
-#include "Souliss.h"
-#include "Typicals.h"
-#include <SPI.h>
-
+...
 
 // define the shared memory map
 #define SWITCH_GATEWAY          0           // This is the memory slot used for a dummy switch
@@ -244,47 +171,12 @@ After uploading the sketch you will have a node with id=1.
 ## Range extender node: 
 
 ```C
-/*
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation; either version 2 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston,
- * MA 02110-1301, USA.
- *
- */
-/**********************************************************************************
- *
- * This example is based on a setup of 4 nodes
- * The gateway node which has an ethernet and a rf24 interface
- * The range extender, which talks to the gateway node via rf24
- * The remote node which talks to the range extender node via rf24
- *
- * Packages to the remote node is routed over the range extender node.
- *
- * This gateway is capable of using dynamic joining of nodes. The nodes contain code to
- * join the network.
- *
- * Range extender
- * 2014 Kim Mølgaard kim(at)moelgaardssite.dk
- **********************************************************************************/
-
 // Configuration options
 #include "bconf/StandardArduino.h" 
 #include "conf/nRF24L01.h"
 #include "conf/WirelessExtender.h"
 
-#include "Souliss.h"
-#include "Typicals.h"
-#include <SPI.h>
+...
 
 #define network_address         0x6601      // Local address must be the first address in the subnet
 #define network_my_subnet       0xFF00
@@ -340,48 +232,11 @@ This node will act as a relay between the gateway and the remote node. In order 
 ## Remote node:
 
 ```C
-/*
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation; either version 2 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston,
- * MA 02110-1301, USA.
- *
- */
-/**********************************************************************************
- *
- * This example is based on a setup of 4 nodes
- * The gateway node which has an ethernet and a rf24 interface
- * The range extender, which talks to the gateway node via rf24
- * The remote node which talks to the range extender node via rf24
- *
- * Packages to the remote node is routed over the range extender node.
- *
- * This gateway is capable of using dynamic joining of nodes. The nodes contain code to
- * join the network.
- *
- * Remote Node
- *
- * 2014 Kim Mølgaard kim(at)moelgaardssite.dk
- * 
- **********************************************************************************/
-
- // Configuration options
+// Configuration options
 #include "bconf/StandardArduino.h" 
 #include "conf/nRF24L01.h"
 
-#include "Souliss.h"
-#include "Typicals.h"
-#include <SPI.h>
+...
 
 // define the shared memory map
 #define SWITCH_GATEWAY          0           // This is the memory slot used for a dummy switch
