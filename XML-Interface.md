@@ -1,6 +1,6 @@
 # Introduction
 
-An HTML/XML interface can be added to Souliss' sketch, this is a polling based and works either with or without [Persistance](Gateway) mode active. It can be used with every external interface that allow the parsing of the HTTP/XML data. It can provide data from the whole network enabling the [Persistance](Gateway) mode.
+A raw (without any schema) HTML/XML interface can be added in the sketch, this is a polling based and works either with or without [Persistance](Gateway) mode active. It can be used with every external interface that allow the parsing of the HTTP/XML data. It can provide data from the whole network enabling the [Persistance](Gateway) mode.
 
 To enable the interface use ```#include "conf/XMLinterface.h"```
 
