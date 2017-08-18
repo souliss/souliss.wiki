@@ -152,3 +152,17 @@ As result, reading a T11 the output values will be available as 0 for lamp OFF a
 A special care in the user sketch should be used in order to avoid communication flood, as rule of thumb the number of frames per second should never be greater than 1 per second. Have always in mind that Souliss communication is *event-based* and all user code shall always publish or send commands on event basis.
 
 So for example, if you connect *SendData* or *publish* to a pushbutton, ensure that only on first press data are sent and avoid to send data for all long time while the button is press.
+
+A tricky way to avoid network flooding and ensure multiple transmission (to ensure communication) is to roll an 8 bit counter like in the below example
+
+```C
+uint8_t multiple_send=0;
+
+// Transmit 3 times
+if((...) && !multiple_send) multiple_send=-3;
+
+if(multiple_send) {
+	pblsh(Alarm);
+        multiple_send++;
+}
+```
