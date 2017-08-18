@@ -12,7 +12,7 @@ A node defined as *Runtime Gateway* is able to change its behavior at runtime, t
 #include "conf/DynamicAddressing.h"         // Use dynamically assigned addresses
 #include "conf/IPBroadcast.h"               // Use IP Broadcast for Ethernet/WiFi nodes without a static address
 
-#include "Souliss.h"
+...
 
 void setup()
 {
@@ -94,10 +94,7 @@ As result the Gateway will looks like
 #include "conf/DynamicAddressing.h"         // Use dynamic addresses
 #include "conf/IPBroadcast.h"               // Use IP Broadcast for Ethernet/WiFi nodes without a static address
 
-// Include framework code and libraries
-#include <SPI.h>
-#include "Souliss.h"
-#include "EEPROM.h"
+...
 
 void setup()
 {   
@@ -126,10 +123,7 @@ On the Peer will looks like
 #include "conf/DynamicAddressing.h"         // Use dynamic address
 #include "conf/IPBroadcast.h"               // This applies only for Ethernet/WiFi peers without a static or DHCP based IP address
 
-// Include framework code and libraries
-#include <SPI.h>
-#include <EEPROM.h>
-#include "Souliss.h"
+...
 
 void setup()
 {   
@@ -166,10 +160,7 @@ The *Gateway* shall be configured as per previous **Dynamic Addressing** example
 ```C
 #include "conf/DynamicAddressing.h"         // Use dynamic address
 
-// Include framework code and libraries
-#include <SPI.h>
-#include <EEPROM.h>
-#include "Souliss.h"
+...
 
 void setup()
 {   
