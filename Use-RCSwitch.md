@@ -83,9 +83,8 @@ Following the complete code, you can run it directly
 #include "conf/ethW5100.h"                  // Ethernet through Wiznet W5100
 #include "conf/Gateway.h"                   // The main node is the Gateway
 
-// Include framework code and libraries
-#include <SPI.h>
-#include "Souliss.h"
+...
+
 #include <RCSwitch.h>
 
 // Define the network configuration according to your router settings
