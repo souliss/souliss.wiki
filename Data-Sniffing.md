@@ -23,7 +23,7 @@ Running a capture software like WireShark let you sniff incoming and outgoing da
 
 There is a little lua script for WireShark (a "dissector"). Once installed, it allows WireShark to show some information about the vNet frames and MaCaco protocol on Souliss data packets. There are instructions of how to install it on the header of the file.
 
-![](https://raw.githubusercontent.com/souliss/wiki-images/master/misc/souliss.lua)
+![souliss.lua](https://raw.githubusercontent.com/souliss/wiki-images/master/misc/souliss.lua)
 
 ### MAC Broadcast
 
