@@ -21,6 +21,10 @@ Running a capture software like WireShark let you sniff incoming and outgoing da
 
 ![](https://raw.githubusercontent.com/souliss/wiki-images/master/misc/Catpure.png)
 
+There is a little lua script for WireShark (a "dissector"). Once installed, it allows WireShark to show some information about the vNet frames and MaCaco protocol on Souliss data packets. There are instructions of how to install it on the header of the file.
+
+![](https://raw.githubusercontent.com/souliss/wiki-images/master/misc/souliss.lua)
+
 ### MAC Broadcast
 
 A different approach that may not work on all switches is the use of **MAC Broadcast**, this is a set of addresses that router should threat as broadcast, so that can be sniffed on any other device on the broadcast domain (switch).
