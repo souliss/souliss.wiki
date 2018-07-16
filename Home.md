@@ -9,13 +9,13 @@ The wiki contains all the information needed to setup a Souliss network, it incl
 
 ## Brief about Souliss
 
-Souliss is build over three layers that builds a complete network of nodes with distributed logics and functionality, all nodes can exchange data in peer-to-peer and there is no need for a central node that coordinate logic and communications. Thanks to its scalable structure, the functionality of Souliss can be moved over different nodes or merged on a single one, the best solution can be oriented to the network size and requirements.
+Souliss is build over three layers that build a complete network of nodes with distributed logics and functionality; all nodes can exchange data in peer-to-peer and there is no need for a central node that coordinates logic and communications. Thanks to its scalable structure, the functionality of Souliss can be moved over different nodes or merged on a single one, the best solution can be oriented to the network size and requirements.
 
-If you already have a [compatible board](Supported-Hardware-Platform), you can start from any of the [Examples](Examples)
+If you already have a [compatible board](Supported-Hardware-Platform), you can start from any of the [Examples](Examples) to get hands on.
 
 ## Network Architecture and User Interfaces
 
-You can define an architecture that mix different communication media like Ethernet, Wireless point-to-point and RS485 as per your needs having all the data reported to a [Gateway](Gateway) node that acts as collector of data for [user interface](User-Interfaces) like [SoulissApp](SoulissApp) Android application or [openHAB](openHAB-Binding).
+You can define an architecture that mixes different communication media like Ethernet, Wireless point-to-point and RS485 as per your needs, having all the data reported to a [Gateway](Gateway) node that acts as collector of data for [user interface](User-Interfaces) like [SoulissApp](SoulissApp) Android application or [openHAB](openHAB-Binding).
 
 You can start from a single Ethernet node as [Gateway](Gateway) adding other nodes time by time.
 
