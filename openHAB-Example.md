@@ -167,6 +167,7 @@ Group TechnicView_Node3 	(All)
 
 Group Diagnostic 	(All)
 Group Health (All)
+Group T31 (All)
 
 Number HEALTHNodo0 "Health Node 0 [%1d]" <keyring> (Diagnostic, TechnicView_Node0, Health) {souliss="D98:0:998"}
 String TIMESTAMP_Nodo0 "Update Node 0 [%1$td.%1$tm.%1$tY %1$tk:%1$tM:%1$tS]" <keyring> (Diagnostic, TechnicView_Node0) {souliss="D99:0:999"}
