@@ -1,8 +1,6 @@
 # Introduction
 
-The Data Structure is an arrangement of the information  defined into the node and exchanged with the MaCaco protocol, it drives the communication between different nodes and user interfaces. A value into a Data Structure assumes a different meaning depending on its position in the structure, giving a common interpretation to all other devices that has access to that data.
-
-Souliss is based on MaCaco protocol that defines both an event-based communication and a data structure, this let all Souliss enabled devices to share their data and give an interpretation of such information.
+Souliss Data Structure is an arrangement of the information defined into the node and exchanged over [MaCaco](MaCaco-Light-Data-Protocol) protocol, that drives the communication between different nodes and user interfaces. A value into a Data Structure assumes a different meaning depending on its position in the structure, giving a common interpretation to all other devices that has access to that data. MaCaco defines both an event-based communication and a data structure, this let all Souliss enabled devices to share their data and give a consistent interpretation of such information.
 
 ## Data Structure Area
 
@@ -10,7 +8,7 @@ The data structure (also called *MaCaco Shared Memory Area*) from the user point
 
 ![](https://raw.githubusercontent.com/souliss/wiki-images/master/datastructure/overall.png)
 
-* TYPICAL LOGIC (in short TYPICAL) : It's a logic or a functionality that is standard for a generic type of device, representing a physical appliance (ie. sensors, lights, or a gate motor, etc.). It is addressed with an unique *identification number*. These identification numbers and the logic associated to a Typical are not defined in MaCaco, but at the application level. In the Data Structure an area for holding the defined Typicals is allocated.
+* TYPICAL LOGIC (in short TYPICAL) : It's a logic or a functionality that is _standard_ for a generic type of device, representing a physical appliance (ie. sensors, lights, or a gate motor, etc.). It is addressed with an unique *identification number*. These identification numbers and the logic associated to a Typical are not defined in MaCaco, but at the application level. In the Data Structure an area for holding the defined Typicals is allocated.
 
 If you are familiar with other automation protocols, the *TYPICAL* match the Zigbee profiles or the openHAB items.
 
@@ -20,7 +18,7 @@ If you are familiar with other automation protocols, the *TYPICAL* match the Zig
 
 * SLOT : A slot is a partition of the Data Structure, each sub-area (Typical, Input, Output) is split in SLOTs. At the application level slots are assigned to logics or functionality, mapping devices to each one of these slots. Complex typicals (like air-conditioners and RGB lights) require more than one SLOT.
 
-The previous diagrams shows the structure of the MaCaco Shared Memory Area and its interaction at the application level. The TYPICALs are defined by the application during ```setup()``` call, this declares which devices are located into that node at which SLOT. During sketch ```loop()``` main function, the INPUTs are written by the communication protocol (or the local IOs), are then processed by the logics, and the result is finally stored into the OUTPUT slots. Those are available through the communication protocol to any other node in the network. 
+Previous diagrams shows the structure of the MaCaco Shared Memory Area and its interaction at the application level. The TYPICALs are defined by the application during ```setup()``` call, this declares which devices are located on that node at which position (SLOT). During sketch ```loop()``` main function, the INPUTs are written by the communication protocol (or the local IOs), are then processed by the logics, and the result is finally stored into the OUTPUT slots. Those are available through the communication protocol to any other node in the network. 
 
 ![](https://raw.githubusercontent.com/souliss/wiki-images/master/datastructure/data_structure.png)
 
