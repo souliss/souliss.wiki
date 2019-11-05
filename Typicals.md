@@ -1,10 +1,10 @@
 # Introduction
 
-In Souliss the logics that drive your lights, curtains, LED, and others are pre-configured into so called Typicals. **A Typical is an abstracted device with a predefined set of input and output commands and a well-known behavior**. They are used to standardize the user interface and have a configuration-less behavior. Typicals are a logical interface between run-time souliss framework and clients/app.
+In Souliss the logics driving your lights, curtains, LED, and other appliances are pre-configured into so called _Typicals_. **A Typical is an abstracted device with a predefined set of input and output commands and a well-known behavior**. They are used to standardize the user interface and have a configuration-less behavior. Typicals are a logical interface between run-time souliss framework and clients/app.
 
 Once an user interface is started, it usually asks the full list of Typicals; each node replies with a list of available ones in the current setup, so that the user interface will discover the supported set of functionalities/commands. [SoulissApp](SoulissApp) collects the Typicals at time of building the database, after a list of all functionality are available for remote control.
 
-The node has a [data structure](Data Structure) build in *SLOT* and each *TYPICAL* is associated to one or more *SLOT*. Once assigned the logic of the *TYPICAL* reads periodically from the input *SLOT* and write back in the relevant output.
+The node has a [data structure](Data-Structure) build in *SLOT* and each *TYPICAL* is associated to one or more *SLOT*. Once assigned the logic of the *TYPICAL* reads periodically from the input *SLOT* and write back in the relevant output in order to drive the physical attached device.
 
 ![](https://raw.githubusercontent.com/souliss/wiki-images/master/datastructure/data_structure_2.png)
 
@@ -12,7 +12,7 @@ Each *TYPICAL* has a predefined set of acceptable input commands and relevant ou
 
 **NEVER FORGET**
 
-Souliss SLOT are related to the node itself, as example, you can have two **Typicals** with SLOT 0 in the same **souliss network**, but you can't have two **Typicals** with SLOT 0 in the same node.
+Souliss SLOTs are related to the node itself, as example, you can have two **Typicals** with SLOT 0 in the same **souliss network**, but you can't have two **Typicals** with SLOT 0 in the same node.
 
 Be careful that each **Typical** (as you can see below) use one or more slots, ensure that you never overlap *slots*. As example: *T11* use only **one slot**, *T16* **use four slot** and *T19* **two slot**. 
 
