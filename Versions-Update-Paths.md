@@ -1,6 +1,6 @@
 # Introduction #
 
-In some cases there isn't the opportunity to upgrade all nodes of a deployed installation to the last Souliss release available. The following guide provides details on compatibility between different releases.
+In some case there isn't the opportunity to upgrade all nodes of a deployed installation to the last Souliss release available. The following guide provides details on Souliss' compatibility between different releases.
 
 ## General Compatibility ##
 
