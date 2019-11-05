@@ -4,7 +4,7 @@ In Souliss the logics driving your lights, curtains, LED, and other appliances a
 
 Once an user interface is started, it usually asks the full list of Typicals; each node replies with a list of available ones in the current setup, so that the user interface will discover the supported set of functionalities/commands. [SoulissApp](SoulissApp) collects the Typicals at time of building the database, after a list of all functionality are available for remote control.
 
-The node has a [data structure](Data-Structure) build in *SLOT* and each *TYPICAL* is associated to one or more *SLOT*. Once assigned the logic of the *TYPICAL* reads periodically from the input *SLOT* and write back in the relevant output in order to drive the physical attached device.
+The node has a [data structure](Data-Structure) build in *SLOT* and each *TYPICAL* is associated to one or more *SLOT*. Once assigned the logic of the *TYPICAL* reads periodically from the input *SLOT* and write back in the relevant output in order to drive the physical attached device. There can be **up to 24 slots on each node**, but the numer will likely be limited by hardware PINs available.
 
 ![](https://raw.githubusercontent.com/souliss/wiki-images/master/datastructure/data_structure_2.png)
 
