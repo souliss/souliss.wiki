@@ -8,7 +8,7 @@ The data structure (also called *MaCaco Shared Memory Area*) from the user point
 
 ![](https://raw.githubusercontent.com/souliss/wiki-images/master/datastructure/overall.png)
 
-* TYPICAL LOGIC (in short TYPICAL) : It's a logic or a functionality that is _standard_ for a generic type of device, representing a physical appliance (ie. sensors, lights, or a gate motor, etc.). It is addressed with an unique *identification number*. These identification numbers and the logic associated to a Typical are not defined in MaCaco, but at the application level. In the Data Structure an area for holding the defined Typicals is allocated.
+* [TYPICALs](Typicals) LOGIC (in short TYPICAL) : It's a logic or a functionality that is _standard_ for a generic type of device, representing a physical appliance (ie. sensors, lights, or a gate motor, etc.). It is addressed with an unique *identification number*. These identification numbers and the logic associated to a Typical are not defined in MaCaco, but at the application level. In the Data Structure an area for holding the defined Typicals is allocated.
 
 If you are familiar with other automation protocols, the *TYPICAL* match the Zigbee profiles or the openHAB items.
 
