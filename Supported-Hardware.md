@@ -82,6 +82,6 @@ Verify the supported Arduino.cc IDE release and relevant cores for the Souliss r
 | ESP8266 | 1.6.5 | [1.6.5-1160-gef26c5f](http://arduino.esp8266.com/versions/2.0.0-rc2/package_esp8266com_index.json) | [ESP8266 Team](https://github.com/esp8266/Arduino) | v7.1.x |
 | ESP8266 | 1.6.12 | [2.3.0](http://arduino.esp8266.com/stable/package_esp8266com_index.json) | [ESP8266 Team](https://github.com/esp8266/Arduino) | v7.2.x |
 | ESP8266 | 1.8.10 | [2.6.3](http://arduino.esp8266.com/stable/package_esp8266com_index.json) | [ESP8266 Team](https://github.com/esp8266/Arduino) | v7.3.x |
-| ESP32 | 1.8.10 | [1.0.4](https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json) | [ESP8266 Team](https://github.com/espressif/arduino-esp32) | v7.3.x |
+| ESP32 | 1.8.10 | [1.0.4](https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json) | [ESP32 Team](https://github.com/espressif/arduino-esp32) | v7.3.x |
 
 Previous release of Souliss compiles in Arduino IDE 1.6.x and 1.5.x.
