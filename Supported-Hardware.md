@@ -4,6 +4,7 @@ Souliss is written in C++ and is partially based on the Arduino [cores](http://w
 
 * Arduino AVR Boards with supported network transceiver
 * Expressif ESP8266 WiFi (code running directly over ESP8266)
+* Expressif ESP32   WiFi (code running directly over ESP32, no Bluetooth support)
 
 You can mix the following microntroller and transceiver to get a full network node running Souliss. The code has been written to compile with the Arduino IDE, ensure that cores relevant the microcontroller of your interest are included in your IDE.
 
@@ -46,12 +47,22 @@ The following ATmega microcontroller are not included in the Arduino IDE and can
 
 The ESP8266 is a SoC that include a microcontroller and a WiFi radio, board based on this IC doesn't need additional transceiver. 
 
-* Expressif ESP8266 (ESP8266 Core, [install instruction](https://github.com/esp8266/Arduino))
+* Expressif ESP32 (ESP32 Core, [install instruction](https://github.com/esp8266/Arduino))
 
 Drivers for listed **network transceiver** are provided in the framework 
 
 * ESP8266 embedded WiFi radio
 * Any differential RS485 transceiver (through USART)
+
+## Expressif ESP32 based board
+
+The ESP32 is a multi-core SoC that include a microcontroller a WiFi radio and multiple other interfaces, board based on this IC doesn't need additional transceiver. Actually only the WiFi radio is supported and there is no plan to extend to other interfaces supported in the SoC.
+
+* Expressif ESP32 (ESP32 Core, [install instruction](https://github.com/espressif/arduino-esp32))
+
+Drivers for listed **network transceiver** are provided in the framework 
+
+* ESP32 embedded WiFi radio
 
 # Supported Cores
 
@@ -71,5 +82,6 @@ Verify the supported Arduino.cc IDE release and relevant cores for the Souliss r
 | ESP8266 | 1.6.5 | [1.6.5-1160-gef26c5f](http://arduino.esp8266.com/versions/2.0.0-rc2/package_esp8266com_index.json) | [ESP8266 Team](https://github.com/esp8266/Arduino) | v7.1.x |
 | ESP8266 | 1.6.12 | [2.3.0](http://arduino.esp8266.com/stable/package_esp8266com_index.json) | [ESP8266 Team](https://github.com/esp8266/Arduino) | v7.2.x |
 | ESP8266 | 1.8.10 | [2.6.3](http://arduino.esp8266.com/stable/package_esp8266com_index.json) | [ESP8266 Team](https://github.com/esp8266/Arduino) | v7.3.x |
+| ESP32 | 1.8.10 | [1.0.4](https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json) | [ESP8266 Team](https://github.com/espressif/arduino-esp32) | v7.3.x |
 
 Previous release of Souliss compiles in Arduino IDE 1.6.x and 1.5.x.
