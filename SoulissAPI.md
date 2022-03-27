@@ -237,6 +237,19 @@ This method recognize a single short and long press, keeping pressed the button 
 U8 DigKeepHold(U8 pin, U8 value_state1, U8 value_state2, U8 slot);
 ```
 
+### DigInHold2
+
+Similar to DigInHold, but controls two different slots.
+
+Single press ->  value_state1 -> slot1
+
+Long press ->  value_state2 -> slot2
+
+```C
+U8 DigInHold2(U8 pin, U8 value_state1, U8 value_state2, U8 slot1, U8 slot2);
+```
+
+
 ### LowDigInHold 
 
 As LowDigInHold but active on LOW input values. With single long press detection
@@ -250,6 +263,15 @@ and multiple long press detection,
 ```C
 U8 LowDigKeepHold(U8 pin, U8 value_state1, U8 value_state2, U8 slot);
 ```
+
+### LowDigInHold2
+
+Similar to DigInHold2, but active on LOW input values.
+
+```C
+U8 LowDigInHold2(U8 pin, U8 value_state1, U8 value_state2, U8 slot1, U8 slot2);
+```
+
 
 ### DigOut 
 
