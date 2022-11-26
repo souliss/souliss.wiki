@@ -19,13 +19,7 @@ The Arduino IDE has a Library Manager that you can use to download Arduino libra
 ### Standard Download
 Install Souliss manually using the **Add .ZIP Library** option, you can download the latest release as *zip* archive from the following links.
 
-You can download the library via [Google Drive folder](https://drive.google.com/folderview?id=0BzyjHRwlzov4SmFkUXNNcFJ0LTg&usp=sharing#list) or via [GitHub release](https://github.com/souliss/souliss/releases).
-
-*Description* | *Name* | *Link*
----|---|---
-Stable release | Souliss v7.2.1 | [Download](https://drive.google.com/folderview?id=0BzyjHRwlzov4SmFkUXNNcFJ0LTg&usp=sharing#list)
-Latest code (may be unstable) | Souliss friariello | [Download](https://github.com/souliss/souliss/archive/friariello.zip)
-Older release | - | [Download](https://drive.google.com/folderview?id=0BzyjHRwlzov4SHFmVm9lTmhPVUU&usp=sharing#list)
+You can download the library via [GitHub release](https://github.com/souliss/souliss/releases).
 
 Please refer to the [hardware supported board](Supported-Hardware-Platform) or ask on the [Community](Community) for more details. Once downloaded, a starting point if you are a beginner is [the first upload guide](Your-First-Upload) and the [getting started guide](GettingStartedwithSouliss).
 
@@ -33,20 +27,10 @@ Please refer to the [hardware supported board](Supported-Hardware-Platform) or a
 
 The [SoulissApp](SoulissApp) code is available as opensource and can be downloaded via the [Git Repository](https://github.com/souliss/soulissapp). Follow the instructions in [Build SoulissApp](Build-SoulissApp) to compile the code in Android Studio.
 
-You can download the binary and install them directly into your smartphone via *Play Store* or use an older release:
-
-*Description* | *Name* | *Link* 
----|---|---
-Stable release | SoulissApp (see PlayStore) | [Download from PlayStore](https://play.google.com/store/apps/details?id=it.angelic.soulissclient)
-Older release | Previous than actual | [Download Binaries](https://drive.google.com/folderview?id=0BzyjHRwlzov4dmxZb3ozaWNzOVE&usp=sharing#list)
+You can download the binary and install them directly into your smartphone [from here](https://github.com/souliss/soulissapp/releases/tag/2.3.3)
 
 ## openHAB Binding for Souliss ##
 
 The source code is available as opensource from the [Git Repository](https://github.com/souliss/bindingopenhab)
 
-The binaries are distributed togheter with openHAB v.1.7 or greater or directly from our [Google Drive](https://drive.google.com/folderview?id=0BzyjHRwlzov4WlgtSG0tejJ3aE0&usp=sharing#list) folder. 
-
-*Description* | *Name* | *Link* 
----|---|---
-Stable release | Bundled with openHAB | [Download](http://www.openhab.org/downloads.html)
-All other release | Available as binaries  | [Download Binaries](https://drive.google.com/folderview?id=0BzyjHRwlzov4WlgtSG0tejJ3aE0&usp=sharing#list)
+The binaries are distributed togheter with openHAB v.1.7 or greater. 
